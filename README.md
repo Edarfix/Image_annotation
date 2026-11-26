@@ -24,11 +24,17 @@ The full specification is [docs/BRIEF.md](docs/BRIEF.md); the choices made since
 | Milestone | Content | State |
 |---|---|---|
 | M0 | Skeleton, core contract, papers and reading notes | done ([recap](docs/milestones/M0.md)) |
-| M1 | Datasets (RF100-VL, task 1 benchmark), official evaluation, sanity tests; evaluation frozen | RF100-VL and evaluation done; task 1 and freeze open ([recap](docs/milestones/M1-M3.md)) |
-| M2 | Model serving, wrappers, call cache | done for Qwen3-VL and SAM 3 (SAM 3 weights pending access) |
+| M1 | Datasets (RF100-VL, task 1 benchmark), official evaluation, sanity tests; evaluation frozen | done; evaluation frozen 2026-11-26 ([recap](docs/milestones/M1-M3.md)) |
+| M2 | Model serving, wrappers, call cache | done for Qwen3-VL, Qwen3.5/3.6, SAM 3 and SigLIP 2 |
 | M3 | Runner; first pipelines on the dev subset; first leaderboard | runner, p00, p01, leaderboard script done |
 | M4 | Concept-card and verifier pipelines; error analysis | |
 | M5 | Final RF100-VL test run and report | |
+
+Since 2026-10-31 the work has moved to the **RF100-VL state-of-the-art hunt** in
+[`research/rf100vl_sota/`](research/rf100vl_sota/), with scripts in `scripts/sota/`. On the full
+test the best zero-shot pipeline scores 27.68 mAP, against 15.7 published, and the best 10-shot
+pipeline 40.97, against 41.9 published ([leaderboard](results/leaderboard.md)). Start with its
+[HANDOFF.md](research/rf100vl_sota/HANDOFF.md).
 
 ## Quickstart
 
@@ -61,6 +67,7 @@ them and runs it (see [serving/](serving/)). Then `uv run python scripts/make_le
 | [`serving/`](serving/) | Scripts that serve models on the cluster |
 | [`scripts/`](scripts/) | Every command that produces a reported number or artefact |
 | [`results/`](results/) | Versioned metrics, concept cards, leaderboard, reports |
+| [`research/`](research/) | Research campaigns outside the pipeline framework (RF100-VL SOTA hunt: logs, results JSONs, reports) |
 | [`tests/`](tests/) | Unit tests, evaluation sanity tests, pipeline contract and smoke tests |
 
 ## Reading the leaderboard
@@ -83,8 +90,8 @@ at M3).
 
 ## Data and confidentiality
 
-Datasets, model weights, caches and run outputs never enter git. `data/` is a symlink to the
-cluster storage, and only `metrics.json` and the resolved config of each run are versioned.
+Datasets, model weights, caches and run outputs never enter git. `data/` is a git-ignored
+directory inside the repo (RF100-VL, ELEVATER, `zeroshot_sirpa_private/`), and only `metrics.json` and the resolved config of each run are versioned.
 Proprietary datasets are processed by local models only, and everything about them (loaders'
 outputs, runs, concept cards, reports) lives in folders whose name ends with `_private`, which
 git ignores.
