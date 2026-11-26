@@ -1,0 +1,49 @@
+{
+ "_doc": "RF100-VL full test (100 datasets, mean mAP) state of the art, rendered into results/leaderboard.md by scripts/make_leaderboard.py. 'published': numbers read in the papers (research/rf100vl_sota/literature.md); 'ours': result files of scripts/sota/evaluate.py, the mAP is read from them. Only test numbers belong here.",
+ "settings": {
+  "zero_shot": {
+   "title": "zero-shot (class names only)",
+   "published": [
+    {"method": "MM-Grounding-DINO-L", "mAP": 15.7, "source": "[RF100-VL paper](https://arxiv.org/abs/2505.20612); [FT-FSOD](https://arxiv.org/abs/2603.28182) Tab. 3"},
+    {"method": "SAM 3", "mAP": 15.2, "note": "14.3 in FT-FSOD's run", "source": "SAM 3 paper; FT-FSOD Tab. 3"},
+    {"method": "Gemini 2.5 Pro", "mAP": 13.3, "note": "11.6 in the RF100-VL paper", "source": "Roboflow blog; RF100-VL paper"},
+    {"method": "Detic (Swin-L)", "mAP": 9.5, "source": "FT-FSOD Tab. 3"},
+    {"method": "Qwen2.5-VL-72B", "mAP": 5.6, "source": "RF100-VL paper"}
+   ],
+   "ours": [
+    {"method": "`five` re-scored by the Qwen3.5-122B crop verifier + Qwen3.5-122B + Mistral Large 4 v2 + GLM 5.3 flash v2 MLLM boxes, WBF 5:1:1:1 (top; images sent to the Mistral API)", "result": "zs_top_q122_4way_all_test.json"},
+    {"method": "`five` + Qwen3.5-122B + Mistral Large 4 v2 + GLM 5.3 flash v2 MLLM boxes, WBF 5:1:1:1 (images sent to the Mistral API)", "result": "zs_five_q122_ml4v2_glmv2_all_test.json"},
+    {"method": "`five` + Qwen3.5-122B + Mistral Large 4 v2 MLLM boxes, WBF 5:1:1 (images sent to the Mistral API)", "result": "zs_five_q122_ml4v2_all_test.json"},
+    {"method": "`five` + Mistral Large 4 v2 MLLM boxes, WBF 5:1 (images sent to the Mistral API)", "result": "zs_five_mllmml4v2_all_test.json"},
+    {"method": "`five` + Qwen3.5-122B MLLM boxes (best open-models-only)", "result": "zs_five_mllmq122_all_test.json"},
+    {"method": "`eff3` + Qwen3.5-9B MLLM boxes", "result": "zs_eff3_mllmq9_all_test.json"},
+    {"method": "`five`: WBF of SAM 3, MM-GDINO-L, MM-GDINO-B + LLM-expanded names", "result": "zs_five_all_test.json"},
+    {"method": "`eff3`: WBF of 3 sources (efficient)", "result": "zs_eff3_all_test.json"},
+    {"method": "`sam3_mx`: SAM 3 with LLM-expanded names (efficient, one model)", "result": "zs_sam3_mx_all_test.json"},
+    {"method": "Mistral Large 4 v2 alone (API, one call per image)", "result": "zs_mllm_ml4v2_all_test.json"},
+    {"method": "Qwen3.5-122B alone (one call per image)", "result": "zs_mllm_q122_all_test.json"},
+    {"method": "Distilled MM-GDINO-B student, τ 0.3 (separate setting: zero-shot + unlabelled train images)", "result": "zs_distill5q_t0.3_all_test.json"},
+    {"method": "MM-GDINO-L raw (reproduction)", "result": "zs_mmgdino_l_all_test.json"},
+    {"method": "SAM 3 raw (reproduction)", "result": "zs_sam3_all_test.json"},
+    {"method": "MM-GDINO-B raw", "result": "zs_mmgdino_b_all_test.json"}
+   ]
+  },
+  "few_shot": {
+   "title": "10-shot (class names + 10 labelled shots per class)",
+   "published": [
+    {"method": "FT-FSOD (MM-GDINO-L, progressive fine-tuning + hybrid ensemble decoder)", "mAP": 41.9, "source": "[FT-FSOD](https://arxiv.org/abs/2603.28182) Tab. 3"},
+    {"method": "SAM 3 fine-tuned", "mAP": 36.5, "note": "35.7 in FT-FSOD's run", "source": "SAM 3 paper; FT-FSOD Tab. 3"},
+    {"method": "MM-Grounding-DINO-L fine-tuned", "mAP": 33.6, "source": "FT-FSOD Tab. 3"},
+    {"method": "Detic (Swin-L) fine-tuned", "mAP": 22.8, "source": "FT-FSOD Tab. 3"}
+   ],
+   "ours": [
+    {"method": "WBF ft-MM-GDINO-B + ft-MM-GDINO-L + `five`, 2:2:1 (top)", "result": "fs_bl_five_all_test.json"},
+    {"method": "WBF ft-MM-GDINO-B + ft-MM-GDINO-L", "result": "fs_bl_0.7_all_test.json"},
+    {"method": "WBF ft-MM-GDINO-B + `eff3`, 4:1 (efficient)", "result": "fs_b_eff3_4_all_test.json"},
+    {"method": "ft-MM-GDINO-L v2 (per-dataset fine-tuning)", "result": "fs_ft_l_v2_all_test.json"},
+    {"method": "ft-MM-GDINO-B v2", "result": "fs_ft_b_v2_all_test.json"}
+   ]
+  }
+ },
+ "context": "Fully supervised (full training sets, not a comparable setting): RF-DETR 57.7 (N) to 63.2 (2XL), SAM 3 full fine-tuning 61.6 ([RF-DETR](https://arxiv.org/abs/2511.09554)). There is no official RF100-VL leaderboard: [rf100-vl.org](https://rf100-vl.org) links to an [EvalAI challenge](https://eval.ai/web/challenges/challenge-page/2459/leaderboard) on the 20-dataset subset RF20-VL, not comparable. Pipelines measured on dev only, and test runs in progress, are in [research/rf100vl_sota/README.md](../research/rf100vl_sota/README.md)."
+}
