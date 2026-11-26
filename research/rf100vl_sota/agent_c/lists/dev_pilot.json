@@ -1,0 +1,32 @@
+{
+ "ufba-425": [
+  "valid/72",
+  "valid/50",
+  "valid/35",
+  "valid/97"
+ ],
+ "apoce-aerial-photographs-for-object-detection-of-construction-equipment": [
+  "valid/5",
+  "valid/19",
+  "valid/18",
+  "valid/41"
+ ],
+ "2024-frc": [
+  "valid/70",
+  "valid/88",
+  "valid/14",
+  "valid/55"
+ ],
+ "into-the-vale": [
+  "valid/2",
+  "valid/6",
+  "valid/35",
+  "valid/16"
+ ],
+ "paper-parts": [
+  "valid/36",
+  "valid/10",
+  "valid/65",
+  "valid/54"
+ ]
+}

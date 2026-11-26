@@ -1,0 +1,249 @@
+{
+ "summary": {
+  "n_datasets": 39,
+  "mAP": 33.21317123161474,
+  "AP50": 51.626575812586665,
+  "mAP_heldout": 32.273765941367415,
+  "per_domain": {
+   "Aerial": 30.947664734550063,
+   "Document": 19.324787573883672,
+   "Flora/Fauna": 42.31341612300484
+  }
+ },
+ "per_dataset": {
+  "aerial-airport": {
+   "mAP": 0.35013818969423843,
+   "AP50": 0.8460432886684264,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aerial-cows": {
+   "mAP": 0.10556420069075481,
+   "AP50": 0.3325293323395987,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aerial-sheep": {
+   "mAP": 0.2714050931192021,
+   "AP50": 0.7510954392142511,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+   "mAP": 0.31576916024935825,
+   "AP50": 0.41844517785111845,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "electric-pylon-detection-in-rsi": {
+   "mAP": 0.14633474776049032,
+   "AP50": 0.46742574257425734,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "floating-waste": {
+   "mAP": 0.22933168316831684,
+   "AP50": 0.34405940594059403,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "human-detection-in-floods": {
+   "mAP": 0.24261321589086973,
+   "AP50": 0.5127438918873409,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "sssod": {
+   "mAP": 0.7819141914191419,
+   "AP50": 1.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "uavdet-small": {
+   "mAP": 0.1980050365086892,
+   "AP50": 0.34181914182961975,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "wildfire-smoke": {
+   "mAP": 0.42805280528052797,
+   "AP50": 0.7359735973597358,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "zebrasatasturias": {
+   "mAP": 0.3351147970189176,
+   "AP50": 0.790784960849026,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "activity-diagrams": {
+   "mAP": 0.13528702239953047,
+   "AP50": 0.2291885920940205,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "all-elements": {
+   "mAP": 0.393416098496616,
+   "AP50": 0.5317561698030268,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "circuit-voltages": {
+   "mAP": 0.016831683168316826,
+   "AP50": 0.0935093509350935,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "invoice-processing": {
+   "mAP": 0.015946782178217822,
+   "AP50": 0.025495049504950497,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "label-printing-defect-version-2": {
+   "mAP": 0.28759075907590753,
+   "AP50": 0.3221122112211221,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "macro-segmentation": {
+   "mAP": 0.13905390539053905,
+   "AP50": 0.2222222222222222,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "paper-parts": {
+   "mAP": 0.03366336633663366,
+   "AP50": 0.04809052333804808,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "signatures": {
+   "mAP": 0.7418316831683168,
+   "AP50": 1.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "speech-bubbles-detection": {
+   "mAP": 0.05797579757975797,
+   "AP50": 0.0748074807480748,
+   "n_images": 4,
+   "missing_images": 0
+  },
+  "wine-labels": {
+   "mAP": 0.11088165959453086,
+   "AP50": 0.152993870815653,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aquarium-combined": {
+   "mAP": 0.37868206463503495,
+   "AP50": 0.4737567506750675,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "bees": {
+   "mAP": 0.3576143328618576,
+   "AP50": 0.7128712871287128,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "deepfruits": {
+   "mAP": 0.43667434228034224,
+   "AP50": 0.79320716459915,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "exploratorium-daphnia": {
+   "mAP": 0.061944124645022636,
+   "AP50": 0.10111290198787319,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "grapes-5": {
+   "mAP": 0.8444154129035194,
+   "AP50": 0.9504950495049505,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "grass-weeds": {
+   "mAP": 0.4181248124812481,
+   "AP50": 0.9306930693069307,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "gwhd2021": {
+   "mAP": 0.14061947541217668,
+   "AP50": 0.34507854199822985,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "into-the-vale": {
+   "mAP": 0.9851485148514851,
+   "AP50": 1.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "jellyfish": {
+   "mAP": 0.01638325061131474,
+   "AP50": 0.11612240171385559,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "marine-sharks": {
+   "mAP": 0.1504950495049505,
+   "AP50": 0.2871287128712871,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "orgharvest": {
+   "mAP": 0.1240457416306628,
+   "AP50": 0.32532989592566075,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "peixos-fish": {
+   "mAP": 0.15149370628132072,
+   "AP50": 0.27408472011644,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "penguin-finder-seg": {
+   "mAP": 0.7141536039557307,
+   "AP50": 0.8143915475620911,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "pig-detection": {
+   "mAP": 0.2357295104510451,
+   "AP50": 0.43117436743674364,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "roboflow-trained-dataset": {
+   "mAP": 0.6700495049504951,
+   "AP50": 1.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "sea-cucumbers-new-tiles": {
+   "mAP": 0.44866323686288345,
+   "AP50": 0.58039696431137,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "thermal-cheetah": {
+   "mAP": 0.697029702970297,
+   "AP50": 0.8564356435643564,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "tomatoes-2": {
+   "mAP": 0.7851485148514852,
+   "AP50": 0.900990099009901,
+   "n_images": 2,
+   "missing_images": 0
+  }
+ }
+}

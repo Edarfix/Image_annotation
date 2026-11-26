@@ -1,0 +1,452 @@
+[
+ {
+  "id": 0,
+  "crop": "crops/000.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"26\" (red circle with right arrow; no right turn sign; red circle with black right arrow)? Answer with yes or no."
+ },
+ {
+  "id": 1,
+  "crop": "crops/001.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"14\" (triangular warning sign with right curve; red border triangle with right arrow; sharp right turn warning)? Answer with yes or no."
+ },
+ {
+  "id": 2,
+  "crop": "crops/002.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"42\" (blue rectangle with H; hospital sign; blue rectangle with white H)? Answer with yes or no."
+ },
+ {
+  "id": 3,
+  "crop": "crops/003.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"35\" (blue circle with down-left arrow; keep left sign; blue circle with diagonal arrow)? Answer with yes or no."
+ },
+ {
+  "id": 4,
+  "crop": "crops/004.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"34\" (blue circle with U-turn arrow; mandatory U-turn sign; blue circle with white U-turn)? Answer with yes or no."
+ },
+ {
+  "id": 5,
+  "crop": "crops/005.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"17\" (triangular warning sign with pedestrian; red border triangle with person symbol; pedestrian crossing warning)? Answer with yes or no."
+ },
+ {
+  "id": 6,
+  "crop": "crops/006.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"33\" (blue circle with up arrow; go straight sign; blue circle with white up arrow)? Answer with yes or no."
+ },
+ {
+  "id": 7,
+  "crop": "crops/007.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"22\" (red circle with blue and slash; no parking sign; red circle with blue center)? Answer with yes or no."
+ },
+ {
+  "id": 8,
+  "crop": "crops/008.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"16\" (triangular warning sign with narrow road; red border triangle with narrowing lines; road narrows warning)? Answer with yes or no."
+ },
+ {
+  "id": 9,
+  "crop": "crops/009.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"44\" (blue rectangle with bed; hotel sign; blue rectangle with white bed)? Answer with yes or no."
+ },
+ {
+  "id": 10,
+  "crop": "crops/010.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"tower-crane\" (tall fixed crane with jib; construction crane with horizontal arm; tower crane with counter-jib)? Answer with yes or no."
+ },
+ {
+  "id": 11,
+  "crop": "crops/011.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"dump-truck\" (truck with open cargo bed; tipper truck with dump bed; heavy truck with hinged rear bed)? Answer with yes or no."
+ },
+ {
+  "id": 12,
+  "crop": "crops/012.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"excavator\" (machine with articulated arm and bucket; tracked digger with hydraulic arm; excavator with metal digging bucket)? Answer with yes or no."
+ },
+ {
+  "id": 13,
+  "crop": "crops/013.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"concrete-mixer\" (truck with rotating drum; cement mixing drum vehicle; concrete drum on truck)? Answer with yes or no."
+ },
+ {
+  "id": 14,
+  "crop": "crops/014.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"dump-truck\" (truck with open cargo bed; tipper truck with dump bed; heavy truck with hinged rear bed)? Answer with yes or no."
+ },
+ {
+  "id": 15,
+  "crop": "crops/015.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"excavator\" (machine with articulated arm and bucket; tracked digger with hydraulic arm; excavator with metal digging bucket)? Answer with yes or no."
+ },
+ {
+  "id": 16,
+  "crop": "crops/016.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"bulldozer\" (tracked vehicle with front blade; heavy tractor with wide blade; earthmoving machine with metal shovel)? Answer with yes or no."
+ },
+ {
+  "id": 17,
+  "crop": "crops/017.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"concrete-mixer\" (truck with rotating drum; cement mixing drum vehicle; concrete drum on truck)? Answer with yes or no."
+ },
+ {
+  "id": 18,
+  "crop": "crops/018.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"concrete-mixer\" (truck with rotating drum; cement mixing drum vehicle; concrete drum on truck)? Answer with yes or no."
+ },
+ {
+  "id": 19,
+  "crop": "crops/019.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"tower-crane\" (tall fixed crane with jib; construction crane with horizontal arm; tower crane with counter-jib)? Answer with yes or no."
+ },
+ {
+  "id": 20,
+  "crop": "crops/020.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"tower-crane\" (tall fixed crane with jib; construction crane with horizontal arm; tower crane with counter-jib)? Answer with yes or no."
+ },
+ {
+  "id": 21,
+  "crop": "crops/021.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"dump-truck\" (truck with open cargo bed; tipper truck with dump bed; heavy truck with hinged rear bed)? Answer with yes or no."
+ },
+ {
+  "id": 22,
+  "crop": "crops/022.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"concrete-mixer\" (truck with rotating drum; cement mixing drum vehicle; concrete drum on truck)? Answer with yes or no."
+ },
+ {
+  "id": 23,
+  "crop": "crops/023.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"lifting-equipment\" (mobile crane with hook; truck mounted crane boom; portable hoist with cable)? Answer with yes or no."
+ },
+ {
+  "id": 24,
+  "crop": "crops/024.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"lifting-equipment\" (mobile crane with hook; truck mounted crane boom; portable hoist with cable)? Answer with yes or no."
+ },
+ {
+  "id": 25,
+  "crop": "crops/025.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"bulldozer\" (tracked vehicle with front blade; heavy tractor with wide blade; earthmoving machine with metal shovel)? Answer with yes or no."
+ },
+ {
+  "id": 26,
+  "crop": "crops/026.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"bulldozer\" (tracked vehicle with front blade; heavy tractor with wide blade; earthmoving machine with metal shovel)? Answer with yes or no."
+ },
+ {
+  "id": 27,
+  "crop": "crops/027.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"lifting-equipment\" (mobile crane with hook; truck mounted crane boom; portable hoist with cable)? Answer with yes or no."
+ },
+ {
+  "id": 28,
+  "crop": "crops/028.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"dump-truck\" (truck with open cargo bed; tipper truck with dump bed; heavy truck with hinged rear bed)? Answer with yes or no."
+ },
+ {
+  "id": 29,
+  "crop": "crops/029.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"concrete-mixer\" (truck with rotating drum; cement mixing drum vehicle; concrete drum on truck)? Answer with yes or no."
+ },
+ {
+  "id": 30,
+  "crop": "crops/030.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"blue_display\" (blue screen; blue display panel; blue monitor)? Answer with yes or no."
+ },
+ {
+  "id": 31,
+  "crop": "crops/031.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"blue_display\" (blue screen; blue display panel; blue monitor)? Answer with yes or no."
+ },
+ {
+  "id": 32,
+  "crop": "crops/032.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"black_robot\" (black robot; dark robotic device; black mechanical unit)? Answer with yes or no."
+ },
+ {
+  "id": 33,
+  "crop": "crops/033.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"subwoofer_blue\" (blue subwoofer; large blue speaker; blue bass speaker)? Answer with yes or no."
+ },
+ {
+  "id": 34,
+  "crop": "crops/034.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_display\" (red screen; red display panel; red monitor)? Answer with yes or no."
+ },
+ {
+  "id": 35,
+  "crop": "crops/035.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"black_robot\" (black robot; dark robotic device; black mechanical unit)? Answer with yes or no."
+ },
+ {
+  "id": 36,
+  "crop": "crops/036.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"subwoofer_blue\" (blue subwoofer; large blue speaker; blue bass speaker)? Answer with yes or no."
+ },
+ {
+  "id": 37,
+  "crop": "crops/037.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_robot\" (red robot; red robotic device; crimson robot)? Answer with yes or no."
+ },
+ {
+  "id": 38,
+  "crop": "crops/038.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_display\" (red screen; red display panel; red monitor)? Answer with yes or no."
+ },
+ {
+  "id": 39,
+  "crop": "crops/039.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_display\" (red screen; red display panel; red monitor)? Answer with yes or no."
+ },
+ {
+  "id": 40,
+  "crop": "crops/040.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_display\" (red screen; red display panel; red monitor)? Answer with yes or no."
+ },
+ {
+  "id": 41,
+  "crop": "crops/041.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"speaker_blue\" (blue speaker; blue loudspeaker; blue audio box)? Answer with yes or no."
+ },
+ {
+  "id": 42,
+  "crop": "crops/042.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"subwoofer_blue\" (blue subwoofer; large blue speaker; blue bass speaker)? Answer with yes or no."
+ },
+ {
+  "id": 43,
+  "crop": "crops/043.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"note\" (single sticky note; yellow paper note; small paper label)? Answer with yes or no."
+ },
+ {
+  "id": 44,
+  "crop": "crops/044.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"black_robot\" (black robot; dark robotic device; black mechanical unit)? Answer with yes or no."
+ },
+ {
+  "id": 45,
+  "crop": "crops/045.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"blue_display\" (blue screen; blue display panel; blue monitor)? Answer with yes or no."
+ },
+ {
+  "id": 46,
+  "crop": "crops/046.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_display\" (red screen; red display panel; red monitor)? Answer with yes or no."
+ },
+ {
+  "id": 47,
+  "crop": "crops/047.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"subwoofer_red\" (red subwoofer; large red speaker; red bass speaker)? Answer with yes or no."
+ },
+ {
+  "id": 48,
+  "crop": "crops/048.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"red_robot\" (red robot; red robotic device; crimson robot)? Answer with yes or no."
+ },
+ {
+  "id": 49,
+  "crop": "crops/049.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"note\" (single sticky note; yellow paper note; small paper label)? Answer with yes or no."
+ },
+ {
+  "id": 50,
+  "crop": "crops/050.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlers\" (deer antlers; branching antlers; bony antler rack)? Answer with yes or no."
+ },
+ {
+  "id": 51,
+  "crop": "crops/051.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Buck\" (male deer with antlers; antlered deer; buck with antlers)? Answer with yes or no."
+ },
+ {
+  "id": 52,
+  "crop": "crops/052.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlerless\" (deer without antlers; antlerless deer; female deer)? Answer with yes or no."
+ },
+ {
+  "id": 53,
+  "crop": "crops/053.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Buck\" (male deer with antlers; antlered deer; buck with antlers)? Answer with yes or no."
+ },
+ {
+  "id": 54,
+  "crop": "crops/054.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Human\" (standing person; human figure; upright human)? Answer with yes or no."
+ },
+ {
+  "id": 55,
+  "crop": "crops/055.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlerless\" (deer without antlers; antlerless deer; female deer)? Answer with yes or no."
+ },
+ {
+  "id": 56,
+  "crop": "crops/056.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlers\" (deer antlers; branching antlers; bony antler rack)? Answer with yes or no."
+ },
+ {
+  "id": 57,
+  "crop": "crops/057.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Buck\" (male deer with antlers; antlered deer; buck with antlers)? Answer with yes or no."
+ },
+ {
+  "id": 58,
+  "crop": "crops/058.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlerless\" (deer without antlers; antlerless deer; female deer)? Answer with yes or no."
+ },
+ {
+  "id": 59,
+  "crop": "crops/059.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Coyote\" (wild coyote; coyote canine; bushy tailed canine)? Answer with yes or no."
+ },
+ {
+  "id": 60,
+  "crop": "crops/060.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Coyote\" (wild coyote; coyote canine; bushy tailed canine)? Answer with yes or no."
+ },
+ {
+  "id": 61,
+  "crop": "crops/061.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Coyote\" (wild coyote; coyote canine; bushy tailed canine)? Answer with yes or no."
+ },
+ {
+  "id": 62,
+  "crop": "crops/062.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Human\" (standing person; human figure; upright human)? Answer with yes or no."
+ },
+ {
+  "id": 63,
+  "crop": "crops/063.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Human\" (standing person; human figure; upright human)? Answer with yes or no."
+ },
+ {
+  "id": 64,
+  "crop": "crops/064.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Buck\" (male deer with antlers; antlered deer; buck with antlers)? Answer with yes or no."
+ },
+ {
+  "id": 65,
+  "crop": "crops/065.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlers\" (deer antlers; branching antlers; bony antler rack)? Answer with yes or no."
+ },
+ {
+  "id": 66,
+  "crop": "crops/066.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Antlers\" (deer antlers; branching antlers; bony antler rack)? Answer with yes or no."
+ },
+ {
+  "id": 67,
+  "crop": "crops/067.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Coyote\" (wild coyote; coyote canine; bushy tailed canine)? Answer with yes or no."
+ },
+ {
+  "id": 68,
+  "crop": "crops/068.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Coyote\" (wild coyote; coyote canine; bushy tailed canine)? Answer with yes or no."
+ },
+ {
+  "id": 69,
+  "crop": "crops/069.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"Buck\" (male deer with antlers; antlered deer; buck with antlers)? Answer with yes or no."
+ },
+ {
+  "id": 70,
+  "crop": "crops/070.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"reference text\" (bibliography entry text; reference list item; citation line in references)? Answer with yes or no."
+ },
+ {
+  "id": 71,
+  "crop": "crops/071.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"list of content text\" (contents list entries; toc chapter lines; contents item text)? Answer with yes or no."
+ },
+ {
+  "id": 72,
+  "crop": "crops/072.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"equation\" (mathematical formula display; centered math equation; displayed formula block)? Answer with yes or no."
+ },
+ {
+  "id": 73,
+  "crop": "crops/073.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"reference text\" (bibliography entry text; reference list item; citation line in references)? Answer with yes or no."
+ },
+ {
+  "id": 74,
+  "crop": "crops/074.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"reference text\" (bibliography entry text; reference list item; citation line in references)? Answer with yes or no."
+ },
+ {
+  "id": 75,
+  "crop": "crops/075.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"chapter\" (chapter heading text; large chapter title; chapter number heading)? Answer with yes or no."
+ },
+ {
+  "id": 76,
+  "crop": "crops/076.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"paragraph\" (body text block; main text paragraph; text block lines)? Answer with yes or no."
+ },
+ {
+  "id": 77,
+  "crop": "crops/077.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"paragraph\" (body text block; main text paragraph; text block lines)? Answer with yes or no."
+ },
+ {
+  "id": 78,
+  "crop": "crops/078.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"title\" (document main title; title at top; main heading text)? Answer with yes or no."
+ },
+ {
+  "id": 79,
+  "crop": "crops/079.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"paragraph\" (body text block; main text paragraph; text block lines)? Answer with yes or no."
+ },
+ {
+  "id": 80,
+  "crop": "crops/080.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"reference text\" (bibliography entry text; reference list item; citation line in references)? Answer with yes or no."
+ },
+ {
+  "id": 81,
+  "crop": "crops/081.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"reference text\" (bibliography entry text; reference list item; citation line in references)? Answer with yes or no."
+ },
+ {
+  "id": 82,
+  "crop": "crops/082.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"paragraph\" (body text block; main text paragraph; text block lines)? Answer with yes or no."
+ },
+ {
+  "id": 83,
+  "crop": "crops/083.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"equation\" (mathematical formula display; centered math equation; displayed formula block)? Answer with yes or no."
+ },
+ {
+  "id": 84,
+  "crop": "crops/084.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"list of content heading\" (contents heading title; table of contents header; toc section title)? Answer with yes or no."
+ },
+ {
+  "id": 85,
+  "crop": "crops/085.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"section\" (section heading text; main section title; numbered section header)? Answer with yes or no."
+ },
+ {
+  "id": 86,
+  "crop": "crops/086.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"reference text\" (bibliography entry text; reference list item; citation line in references)? Answer with yes or no."
+ },
+ {
+  "id": 87,
+  "crop": "crops/087.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"page number\" (page corner number; footer page digit; page number at bottom)? Answer with yes or no."
+ },
+ {
+  "id": 88,
+  "crop": "crops/088.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"list of content text\" (contents list entries; toc chapter lines; contents item text)? Answer with yes or no."
+ },
+ {
+  "id": 89,
+  "crop": "crops/089.jpg",
+  "question": "The red rectangle marks one region of an image. Is the object inside the red rectangle a \"title\" (document main title; title at top; main heading text)? Answer with yes or no."
+ }
+]

@@ -1,0 +1,3022 @@
+{
+ "d000": {
+  "airplane": [
+   "airplane",
+   "aircraft",
+   "passenger jet plane"
+  ]
+ },
+ "d001": {
+  "cow": [
+   "cow",
+   "cattle",
+   "dairy cow"
+  ]
+ },
+ "d002": {
+  "sheep": [
+   "sheep",
+   "woolly sheep",
+   "lamb"
+  ]
+ },
+ "d003": {
+  "bulldozer": [
+   "bulldozer with front blade",
+   "crawler dozer",
+   "tracked earthmover"
+  ],
+  "concrete-mixer": [
+   "concrete mixer truck",
+   "cement mixer truck",
+   "truck with rotating drum"
+  ],
+  "dump-truck": [
+   "dump truck",
+   "tipper truck",
+   "truck with open dump bed"
+  ],
+  "excavator": [
+   "excavator",
+   "digger with bucket arm",
+   "tracked hydraulic excavator"
+  ],
+  "lifting-equipment": [
+   "mobile crane",
+   "truck-mounted crane",
+   "lifting machine with boom"
+  ],
+  "piling-machine": [
+   "piling rig",
+   "pile driver machine",
+   "tall drilling rig mast"
+  ],
+  "tower-crane": [
+   "tower crane",
+   "tall construction crane",
+   "lattice crane with jib"
+  ]
+ },
+ "d004": {
+  "pylon": [
+   "electricity pylon",
+   "power transmission tower",
+   "steel lattice power tower"
+  ]
+ },
+ "d005": {
+  "bottle": [
+   "bottle",
+   "plastic bottle",
+   "glass bottle"
+  ],
+  "can": [
+   "metal can",
+   "aluminum drink can",
+   "tin can"
+  ],
+  "carton": [
+   "carton box",
+   "drink carton",
+   "cardboard packaging"
+  ],
+  "paper": [
+   "paper waste",
+   "crumpled paper",
+   "sheet of paper"
+  ],
+  "plastic": [
+   "plastic waste",
+   "plastic bag",
+   "plastic packaging"
+  ]
+ },
+ "d006": {
+  "human": [
+   "person",
+   "person on paddle board",
+   "human"
+  ],
+  "wind-sup-board": [
+   "windsurf board",
+   "stand up paddle board",
+   "board with sail"
+  ]
+ },
+ "d007": {
+  "plane": [
+   "airplane",
+   "aircraft seen from above",
+   "plane"
+  ],
+  "ship": [
+   "ship",
+   "boat",
+   "vessel on water"
+  ]
+ },
+ "d008": {
+  "bicycle": [
+   "bicycle",
+   "bike",
+   "cyclist on bicycle"
+  ],
+  "bus": [
+   "bus",
+   "city bus",
+   "coach bus"
+  ],
+  "car": [
+   "car",
+   "passenger car",
+   "sedan"
+  ],
+  "human": [
+   "person",
+   "pedestrian",
+   "human"
+  ],
+  "motorbike": [
+   "motorcycle",
+   "motorbike",
+   "scooter"
+  ],
+  "truck": [
+   "truck",
+   "lorry",
+   "cargo truck"
+  ],
+  "van": [
+   "van",
+   "minivan",
+   "delivery van"
+  ]
+ },
+ "d009": {
+  "smoke": [
+   "smoke",
+   "smoke plume",
+   "wildfire smoke"
+  ]
+ },
+ "d010": {
+  "zebra-cross": [
+   "zebra crossing",
+   "pedestrian crosswalk",
+   "white striped road crossing"
+  ]
+ },
+ "d011": {
+  "action": [
+   "rounded rectangle action box",
+   "action node",
+   "activity step box"
+  ],
+  "activity": [
+   "activity frame",
+   "large rounded rectangle",
+   "activity diagram boundary"
+  ],
+  "commeent": [
+   "comment note",
+   "folded corner note box",
+   "annotation note"
+  ],
+  "control flow": [
+   "arrow",
+   "flow arrow",
+   "directed arrow line"
+  ],
+  "decision node": [
+   "diamond shape",
+   "decision diamond",
+   "rhombus node"
+  ],
+  "final node": [
+   "circle with inner dot",
+   "bullseye end node",
+   "filled circle with ring"
+  ],
+  "fork": [
+   "thick black fork bar",
+   "bar splitting into arrows",
+   "synchronization bar"
+  ],
+  "merge": [
+   "join bar",
+   "black bar with incoming arrows",
+   "synchronization join"
+  ],
+  "merge node": [
+   "merge diamond",
+   "diamond with incoming arrows",
+   "merge rhombus"
+  ],
+  "object": [
+   "object rectangle",
+   "rectangle object node",
+   "square box"
+  ],
+  "start node": [
+   "filled black circle",
+   "initial node",
+   "solid black dot"
+  ],
+  "text": [
+   "text label",
+   "handwritten text",
+   "word"
+  ]
+ },
+ "d012": {
+  "Button": [
+   "button",
+   "clickable button",
+   "rectangular ui button"
+  ],
+  "Check box": [
+   "unchecked checkbox",
+   "empty square checkbox",
+   "checkbox"
+  ],
+  "Checked Radio button": [
+   "selected radio button",
+   "filled circle radio button",
+   "checked radio button"
+  ],
+  "Checked box": [
+   "checked checkbox",
+   "square with checkmark",
+   "ticked checkbox"
+  ],
+  "Dropdown box": [
+   "dropdown menu",
+   "select box",
+   "combo box"
+  ],
+  "Dropdown expand": [
+   "expanded dropdown list",
+   "open dropdown menu",
+   "dropdown options list"
+  ],
+  "Icon": [
+   "icon",
+   "small app icon",
+   "pictogram"
+  ],
+  "Radio button": [
+   "empty radio button",
+   "unselected round radio button",
+   "hollow circle option"
+  ],
+  "Scroll bar": [
+   "scroll bar",
+   "scrollbar slider",
+   "vertical scroll bar"
+  ],
+  "Text box": [
+   "text input box",
+   "text field",
+   "input field"
+  ]
+ },
+ "d013": {
+  "IDC": [
+   "current source symbol",
+   "circle with arrow inside",
+   "independent current source"
+  ],
+  "R": [
+   "resistor symbol",
+   "zigzag resistor",
+   "resistor"
+  ],
+  "VDC": [
+   "voltage source symbol",
+   "circle with plus minus",
+   "DC voltage source"
+  ]
+ },
+ "d014": {
+  "address": [
+   "address text block",
+   "postal address",
+   "address lines"
+  ],
+  "billto": [
+   "bill to section",
+   "billing address block",
+   "customer address"
+  ],
+  "company": [
+   "company name",
+   "company logo",
+   "vendor name header"
+  ],
+  "date": [
+   "date text",
+   "invoice date",
+   "date field"
+  ],
+  "invoice_number": [
+   "invoice number",
+   "invoice id text",
+   "invoice no field"
+  ],
+  "payment_info": [
+   "payment information",
+   "bank details text",
+   "payment terms block"
+  ],
+  "table": [
+   "line items table",
+   "table",
+   "itemized table"
+  ],
+  "total": [
+   "total amount",
+   "grand total",
+   "total price text"
+  ]
+ },
+ "d015": {
+  "Defect": [
+   "defect",
+   "damaged area",
+   "flaw on surface"
+  ],
+  "No Defect": [
+   "normal part",
+   "defect-free item",
+   "intact object"
+  ]
+ },
+ "d016": {
+  "Graphic": [
+   "illustration",
+   "printed image",
+   "engraving"
+  ],
+  "Graphic Decoration": [
+   "decorative ornament",
+   "ornamental border",
+   "printer's ornament"
+  ],
+  "Graphic Head": [
+   "decorative headpiece",
+   "ornamental header",
+   "header illustration"
+  ],
+  "Main Entry": [
+   "catalogue entry",
+   "numbered entry text",
+   "entry text block"
+  ],
+  "Main Entry Continued": [
+   "continued entry text",
+   "entry text at page top",
+   "text block continuation"
+  ],
+  "Main Head": [
+   "main heading",
+   "page heading",
+   "large title text"
+  ],
+  "Main List": [
+   "list",
+   "itemized list",
+   "list of items"
+  ],
+  "Main Paragraph": [
+   "paragraph",
+   "text paragraph",
+   "body text block"
+  ],
+  "Main Paragraph Catalogue Description": [
+   "catalogue description paragraph",
+   "descriptive text block",
+   "item description paragraph"
+  ],
+  "Margin Text Manuscript Addendum": [
+   "handwritten margin note",
+   "manuscript annotation",
+   "handwriting in margin"
+  ],
+  "Margin Text Note": [
+   "printed margin note",
+   "marginal note",
+   "side note text"
+  ],
+  "Numbering": [
+   "page number",
+   "number",
+   "numeral"
+  ],
+  "Running Title": [
+   "running header",
+   "page header text",
+   "running title"
+  ],
+  "Stamp": [
+   "ink stamp",
+   "library stamp",
+   "round stamp"
+  ],
+  "Stamp Sticker": [
+   "sticker label",
+   "library sticker",
+   "paper label"
+  ],
+  "Title Page": [
+   "title page",
+   "book title page",
+   "cover page"
+  ]
+ },
+ "d017": {
+  "author": [
+   "author name",
+   "author line",
+   "names under title"
+  ],
+  "chapter": [
+   "chapter heading",
+   "chapter title",
+   "large chapter header"
+  ],
+  "equation": [
+   "equation",
+   "math formula",
+   "mathematical expression"
+  ],
+  "equation number": [
+   "equation number",
+   "number in parentheses",
+   "equation label"
+  ],
+  "figure": [
+   "figure",
+   "chart or diagram",
+   "image"
+  ],
+  "figure caption": [
+   "figure caption",
+   "caption below figure",
+   "fig label text"
+  ],
+  "footnote": [
+   "footnote",
+   "small text at page bottom",
+   "footnote text"
+  ],
+  "list of content heading": [
+   "contents heading",
+   "table of contents title",
+   "contents header"
+  ],
+  "list of content text": [
+   "list of figures entry",
+   "list of tables text",
+   "contents list line"
+  ],
+  "page number": [
+   "page number",
+   "number at page corner",
+   "page numeral"
+  ],
+  "paragraph": [
+   "paragraph",
+   "body text block",
+   "text paragraph"
+  ],
+  "reference text": [
+   "bibliography entry",
+   "reference list text",
+   "citation entry"
+  ],
+  "section": [
+   "section heading",
+   "numbered heading",
+   "section title"
+  ],
+  "subsection": [
+   "subsection heading",
+   "smaller numbered heading",
+   "subsection title"
+  ],
+  "subsubsection": [
+   "subsubsection heading",
+   "minor heading",
+   "small bold heading"
+  ],
+  "table": [
+   "table",
+   "data table",
+   "grid table"
+  ],
+  "table caption": [
+   "table caption",
+   "caption above table",
+   "table label text"
+  ],
+  "table of contents text": [
+   "table of contents entry",
+   "contents line with page number",
+   "toc entry"
+  ],
+  "title": [
+   "document title",
+   "main title",
+   "large title text"
+  ]
+ },
+ "d018": {
+  "signature": [
+   "signature",
+   "handwritten signature",
+   "signed name"
+  ]
+ },
+ "d019": {
+  "Elipse": [
+   "oval speech balloon",
+   "elliptical speech bubble",
+   "round word balloon"
+  ],
+  "cloude": [
+   "cloud-shaped thought bubble",
+   "fluffy cloud speech balloon",
+   "thought bubble"
+  ],
+  "other": [
+   "irregular speech balloon",
+   "other speech bubble",
+   "unusual word balloon"
+  ],
+  "rectangle": [
+   "rectangular speech box",
+   "square caption box",
+   "rectangle text box"
+  ],
+  "sea_uchirin": [
+   "spiky burst speech balloon",
+   "sea urchin shaped bubble",
+   "starburst balloon with spikes"
+  ],
+  "thorn": [
+   "jagged speech balloon",
+   "balloon with sharp thorns",
+   "shouting speech bubble"
+  ]
+ },
+ "d020": {
+  "AlcoholPercentage": [
+   "alcohol percentage text",
+   "abv text",
+   "% vol text"
+  ],
+  "Appellation AOC DOC AVARegion": [
+   "appellation region text",
+   "wine region name",
+   "AOC appellation text"
+  ],
+  "Appellation QualityLevel": [
+   "quality level text",
+   "grand cru text",
+   "wine classification text"
+  ],
+  "CountryCountry": [
+   "country name text",
+   "country of origin text",
+   "product of text"
+  ],
+  "Distinct Logo": [
+   "wine label logo",
+   "emblem",
+   "crest logo"
+  ],
+  "Established YearYear": [
+   "established year text",
+   "since year text",
+   "founding date"
+  ],
+  "Maker-Name": [
+   "winery name",
+   "producer name",
+   "chateau name text"
+  ],
+  "Sustainable": [
+   "organic certification logo",
+   "sustainable label badge",
+   "eco certification mark"
+  ],
+  "Sweetness-Brut-SecSweetness-Brut-Sec": [
+   "sweetness level text",
+   "brut text",
+   "sec or demi-sec text"
+  ],
+  "TypeWine Type": [
+   "wine type text",
+   "red wine text",
+   "grape variety text"
+  ],
+  "VintageYear": [
+   "vintage year",
+   "year number on label",
+   "harvest year text"
+  ]
+ },
+ "d021": {
+  "fish": [
+   "fish",
+   "swimming fish",
+   "small fish"
+  ],
+  "jellyfish": [
+   "jellyfish",
+   "translucent jellyfish",
+   "medusa"
+  ],
+  "penguin": [
+   "penguin",
+   "black and white penguin",
+   "swimming penguin"
+  ],
+  "puffin": [
+   "puffin",
+   "seabird with orange beak",
+   "atlantic puffin"
+  ],
+  "shark": [
+   "shark",
+   "swimming shark",
+   "shark with dorsal fin"
+  ],
+  "starfish": [
+   "starfish",
+   "sea star",
+   "five-armed sea star"
+  ],
+  "stingray": [
+   "stingray",
+   "flat ray fish",
+   "ray with long tail"
+  ]
+ },
+ "d022": {
+  "bees": [
+   "bee",
+   "honeybee",
+   "flying insect"
+  ]
+ },
+ "d023": {
+  "Mango": [
+   "mango",
+   "mango fruit",
+   "green mango on tree"
+  ]
+ },
+ "d024": {
+  "Antenna": [
+   "daphnia antenna",
+   "branched swimming antenna",
+   "feathery antenna"
+  ],
+  "Baby": [
+   "daphnia embryo",
+   "baby daphnia in brood pouch",
+   "juvenile water flea"
+  ],
+  "Brain": [
+   "daphnia brain",
+   "small dark ganglion",
+   "brain near eye"
+  ],
+  "Digestive System": [
+   "digestive tract",
+   "dark gut tube",
+   "intestine"
+  ],
+  "Egg": [
+   "egg",
+   "round egg in brood chamber",
+   "oval egg"
+  ],
+  "Eye": [
+   "black compound eye",
+   "dark eye spot",
+   "daphnia eye"
+  ],
+  "Heart": [
+   "daphnia heart",
+   "small heart above gut",
+   "beating heart organ"
+  ],
+  "Legs": [
+   "thoracic legs",
+   "small legs",
+   "filtering limbs"
+  ],
+  "Microplastic Bead": [
+   "microplastic bead",
+   "small round plastic sphere",
+   "tiny bead"
+  ],
+  "Plastic fiber": [
+   "plastic fiber",
+   "thin microfiber strand",
+   "thread fragment"
+  ],
+  "Spirulina": [
+   "spirulina",
+   "green spiral filament",
+   "spiral algae"
+  ],
+  "Tail Spike": [
+   "tail spine",
+   "long tail spike",
+   "apical spine"
+  ],
+  "algae": [
+   "algae",
+   "green algae cells",
+   "algal clump"
+  ]
+ },
+ "d025": {
+  "grapes": [
+   "grape bunch",
+   "bunch of grapes",
+   "grape cluster"
+  ],
+  "packing": [
+   "packaging",
+   "grape packing box",
+   "plastic clamshell container"
+  ]
+ },
+ "d026": {
+  "ridderzuring": [
+   "broad-leaved dock plant",
+   "large dock weed leaves",
+   "rumex weed in grass"
+  ]
+ },
+ "d027": {
+  "Wheat Head": [
+   "wheat head",
+   "wheat ear",
+   "wheat spike"
+  ]
+ },
+ "d028": {
+  "Antlerless": [
+   "antlerless deer",
+   "doe",
+   "deer without antlers"
+  ],
+  "Antlers": [
+   "deer antlers",
+   "antler rack",
+   "antlers on head"
+  ],
+  "Buck": [
+   "buck",
+   "male deer with antlers",
+   "stag"
+  ],
+  "Coyote": [
+   "coyote",
+   "wild dog",
+   "grey canine"
+  ],
+  "Human": [
+   "person",
+   "human",
+   "hunter"
+  ],
+  "Raccoon": [
+   "raccoon",
+   "masked raccoon",
+   "small grey mammal"
+  ]
+ },
+ "d029": {
+  "Jellyfish": [
+   "jellyfish",
+   "translucent jellyfish",
+   "medusa"
+  ]
+ },
+ "d030": {
+  "boat": [
+   "boat",
+   "small boat",
+   "vessel"
+  ],
+  "person": [
+   "person",
+   "swimmer",
+   "surfer"
+  ],
+  "sealion": [
+   "sea lion",
+   "seal",
+   "marine mammal"
+  ],
+  "shark": [
+   "shark",
+   "shark silhouette in water",
+   "swimming shark"
+  ]
+ },
+ "d031": {
+  "Unripe": [
+   "unripe fruit",
+   "green unripe fruit",
+   "immature fruit"
+  ],
+  "harvest": [
+   "ripe fruit ready for harvest",
+   "mature fruit",
+   "ripe harvestable fruit"
+  ]
+ },
+ "d032": {
+  "peix": [
+   "fish",
+   "whole fish",
+   "fish body"
+  ],
+  "taca": [
+   "stain",
+   "dark spot",
+   "blemish on fish"
+  ]
+ },
+ "d033": {
+  "Penguin": [
+   "penguin",
+   "black and white penguin",
+   "standing penguin"
+  ]
+ },
+ "d034": {
+  "Berkshire": [
+   "black pig with white feet",
+   "berkshire pig",
+   "black pig"
+  ],
+  "Duroc": [
+   "reddish brown pig",
+   "duroc pig",
+   "ginger pig"
+  ],
+  "Landrace": [
+   "white pig with droopy ears",
+   "landrace pig",
+   "long white pig"
+  ],
+  "Pietrain": [
+   "spotted pig",
+   "white pig with black spots",
+   "pietrain pig"
+  ]
+ },
+ "d035": {
+  "Bobcat": [
+   "bobcat",
+   "wild cat",
+   "spotted lynx"
+  ],
+  "Cattle": [
+   "cattle",
+   "cow",
+   "cows"
+  ],
+  "Ocelot": [
+   "ocelot",
+   "spotted wild cat",
+   "small leopard-like cat"
+  ],
+  "Opossum": [
+   "opossum",
+   "grey possum",
+   "white-faced opossum"
+  ]
+ },
+ "d036": {
+  "Sea Cucumber": [
+   "sea cucumber",
+   "holothurian",
+   "elongated sea creature on seabed"
+  ]
+ },
+ "d037": {
+  "cheetah": [
+   "cheetah",
+   "spotted big cat",
+   "cheetah running"
+  ]
+ },
+ "d038": {
+  "green tomatoes": [
+   "green tomato",
+   "unripe tomato",
+   "green tomato on vine"
+  ],
+  "red tomatoes": [
+   "red tomato",
+   "ripe tomato",
+   "red tomato on vine"
+  ]
+ },
+ "d039": {
+  "Deer": [
+   "deer",
+   "white-tailed deer",
+   "deer at night"
+  ],
+  "Hog": [
+   "wild hog",
+   "feral pig",
+   "wild boar"
+  ]
+ },
+ "d040": {
+  "echinus": [
+   "sea urchin",
+   "spiny sea urchin",
+   "black spiky urchin"
+  ],
+  "holothurian": [
+   "sea cucumber",
+   "holothurian",
+   "elongated sea cucumber"
+  ],
+  "scallop": [
+   "scallop",
+   "scallop shell",
+   "bivalve shell"
+  ],
+  "starfish": [
+   "starfish",
+   "sea star",
+   "five-armed starfish"
+  ],
+  "waterweeds": [
+   "seaweed",
+   "water weeds",
+   "aquatic plants"
+  ]
+ },
+ "d041": {
+  "varroa_mite": [
+   "varroa mite",
+   "reddish brown mite on bee",
+   "small oval mite"
+  ]
+ },
+ "d042": {
+  "Adult": [
+   "adult pig",
+   "large sow",
+   "grown pig"
+  ],
+  "Juvenile": [
+   "juvenile pig",
+   "young pig",
+   "weaner pig"
+  ],
+  "Piglet": [
+   "piglet",
+   "newborn piglet",
+   "small baby pig"
+  ]
+ },
+ "d043": {
+  "Billygoat weed": [
+   "billygoat weed",
+   "ageratum plant",
+   "weed with fuzzy leaves"
+  ],
+  "Carrots": [
+   "carrot seedling",
+   "carrot plant",
+   "feathery carrot leaves"
+  ],
+  "Cynodon dactylon": [
+   "bermuda grass",
+   "creeping grass weed",
+   "cynodon grass"
+  ],
+  "Dandelion": [
+   "dandelion",
+   "dandelion rosette leaves",
+   "toothed leaf weed"
+  ],
+  "Large crabgrass": [
+   "crabgrass",
+   "large crabgrass weed",
+   "broad grass weed"
+  ]
+ },
+ "d044": {
+  "hammer": [
+   "hammer",
+   "hammer-shaped damper",
+   "hammer head part"
+  ],
+  "hanger bar": [
+   "hanger bar",
+   "horizontal hanging bar",
+   "suspension rod"
+  ],
+  "hook": [
+   "hook",
+   "metal hook",
+   "hanging hook"
+  ],
+  "pedestal": [
+   "pedestal",
+   "base support",
+   "concrete pedestal"
+  ],
+  "pillar": [
+   "pillar",
+   "vertical pole",
+   "support column"
+  ],
+  "pillar with bracket": [
+   "pole with bracket arm",
+   "pillar with cantilever bracket",
+   "column with mounting bracket"
+  ],
+  "safety joint": [
+   "safety joint",
+   "coupling joint",
+   "connection fitting"
+  ]
+ },
+ "d045": {
+  "Corner-spalling": [
+   "corner spalling",
+   "broken concrete slab corner",
+   "chipped pavement corner"
+  ]
+ },
+ "d046": {
+  "black_robot": [
+   "black robot",
+   "dark robot toy",
+   "black humanoid robot"
+  ],
+  "blue_display": [
+   "blue display screen",
+   "blue monitor",
+   "blue screen"
+  ],
+  "blue_robot": [
+   "blue robot",
+   "blue robot toy",
+   "blue humanoid robot"
+  ],
+  "note": [
+   "musical note",
+   "music note symbol",
+   "single note"
+  ],
+  "notes": [
+   "musical notes",
+   "group of music notes",
+   "beamed notes"
+  ],
+  "red_display": [
+   "red display screen",
+   "red monitor",
+   "red screen"
+  ],
+  "red_robot": [
+   "red robot",
+   "red robot toy",
+   "red humanoid robot"
+  ],
+  "speaker_blue": [
+   "blue speaker",
+   "blue loudspeaker",
+   "blue speaker box"
+  ],
+  "speaker_red": [
+   "red speaker",
+   "red loudspeaker",
+   "red speaker box"
+  ],
+  "subwoofer_blue": [
+   "blue subwoofer",
+   "large blue bass speaker",
+   "blue woofer box"
+  ],
+  "subwoofer_red": [
+   "red subwoofer",
+   "large red bass speaker",
+   "red woofer box"
+  ]
+ },
+ "d047": {
+  "Aircraft": [
+   "aircraft",
+   "airplane at gate",
+   "parked airliner"
+  ],
+  "Cargo Loading Equipment": [
+   "cargo loader",
+   "belt loader",
+   "baggage loading vehicle"
+  ],
+  "Connected Bridge": [
+   "jet bridge connected to aircraft",
+   "passenger boarding bridge",
+   "airport gate jetway"
+  ],
+  "Connected Catering Truck": [
+   "catering truck at aircraft door",
+   "raised catering truck",
+   "catering high-loader truck"
+  ],
+  "Connected Pushback Tug": [
+   "pushback tug attached to aircraft",
+   "aircraft tow tractor",
+   "airport tug vehicle"
+  ]
+ },
+ "d048": {
+  "Alligator crack": [
+   "alligator crack",
+   "web of interconnected cracks",
+   "fatigue cracking pavement"
+  ],
+  "Longitudinal crack": [
+   "longitudinal crack",
+   "crack along road direction",
+   "lengthwise pavement crack"
+  ],
+  "Oblique crack": [
+   "oblique crack",
+   "diagonal pavement crack",
+   "slanted crack"
+  ],
+  "Pothole": [
+   "pothole",
+   "hole in road",
+   "road pothole"
+  ],
+  "Repair": [
+   "patched pavement",
+   "road repair patch",
+   "asphalt patch"
+  ],
+  "Transverse crack": [
+   "transverse crack",
+   "crack across road",
+   "horizontal pavement crack"
+  ]
+ },
+ "d049": {
+  "break": [
+   "broken insulator",
+   "damaged insulator disc",
+   "missing insulator piece"
+  ],
+  "thunderbolt": [
+   "flashover burn mark",
+   "lightning damage on insulator",
+   "scorched insulator"
+  ]
+ },
+ "d050": {
+  "T-shirt": [
+   "t-shirt",
+   "tee shirt",
+   "short-sleeve shirt"
+  ]
+ },
+ "d051": {
+  "Normal Panel": [
+   "solar panel",
+   "photovoltaic panel",
+   "normal solar module"
+  ]
+ },
+ "d052": {
+  "copper": [
+   "spurious copper",
+   "extra copper blob",
+   "leftover copper spot"
+  ],
+  "mousebite": [
+   "mouse bite",
+   "notched trace edge",
+   "bitten edge on trace"
+  ],
+  "open": [
+   "open circuit",
+   "broken trace",
+   "gap in copper trace"
+  ],
+  "pin-hole": [
+   "pin hole",
+   "tiny hole in copper",
+   "small void"
+  ],
+  "short": [
+   "short circuit",
+   "bridge between traces",
+   "joined copper traces"
+  ],
+  "spur": [
+   "spur",
+   "protruding copper spike",
+   "thin copper protrusion"
+  ]
+ },
+ "d053": {
+  "defective fishplate": [
+   "damaged fishplate",
+   "broken rail joint bar",
+   "defective rail splice plate"
+  ],
+  "fastener": [
+   "rail fastener",
+   "rail clip",
+   "track bolt clip"
+  ],
+  "missing fastener": [
+   "missing rail fastener",
+   "empty fastener hole",
+   "absent rail clip"
+  ],
+  "non defective fishplate": [
+   "intact fishplate",
+   "rail joint bar",
+   "bolted rail splice plate"
+  ]
+ },
+ "d054": {
+  "Later beoordelen": [
+   "uncertain root vegetable",
+   "unclear object to review",
+   "ambiguous vegetable"
+  ],
+  "Pastinaak": [
+   "parsnip",
+   "white root vegetable",
+   "cream-colored parsnip"
+  ],
+  "Pastinaak half op beeld": [
+   "partially visible parsnip",
+   "parsnip cut off at image edge",
+   "half parsnip in view"
+  ],
+  "Peen": [
+   "carrot",
+   "orange root vegetable",
+   "whole carrot"
+  ],
+  "Wortel": [
+   "carrot",
+   "orange carrot root",
+   "carrot vegetable"
+  ],
+  "Wortel half op beeld": [
+   "partially visible carrot",
+   "carrot cut off at image edge",
+   "half carrot in view"
+  ],
+  "trash": [
+   "debris",
+   "dirt clump",
+   "waste piece"
+  ]
+ },
+ "d055": {
+  "arrester": [
+   "surge arrester",
+   "lightning arrester",
+   "ribbed arrester column"
+  ],
+  "breaker": [
+   "circuit breaker",
+   "high-voltage breaker",
+   "substation breaker"
+  ],
+  "bushing": [
+   "bushing",
+   "porcelain bushing",
+   "transformer bushing"
+  ],
+  "clamp": [
+   "clamp",
+   "cable clamp",
+   "connector fitting"
+  ],
+  "current-transformer": [
+   "current transformer",
+   "instrument transformer",
+   "CT on insulator column"
+  ],
+  "disconnector": [
+   "disconnector switch",
+   "isolator switch",
+   "open air switch"
+  ],
+  "disconnector2": [
+   "disconnect switch variant",
+   "pantograph disconnector",
+   "vertical break isolator"
+  ],
+  "insulator": [
+   "insulator",
+   "porcelain insulator string",
+   "ribbed insulator"
+  ],
+  "transformer": [
+   "power transformer",
+   "large transformer tank",
+   "substation transformer"
+  ]
+ },
+ "d056": {
+  "bluetooth": [
+   "bluetooth signal burst",
+   "short bright spectrogram blip",
+   "bluetooth packet"
+  ],
+  "drone": [
+   "drone control signal",
+   "drone RF signal",
+   "wide band signal stripe"
+  ],
+  "weak_bluetooth": [
+   "faint bluetooth signal",
+   "weak dim signal blip",
+   "low power bluetooth burst"
+  ]
+ },
+ "d057": {
+  "Rail Crack": [
+   "rail crack",
+   "crack in rail",
+   "fractured rail"
+  ],
+  "Rail Screw Break": [
+   "broken rail screw",
+   "damaged rail bolt",
+   "snapped screw spike"
+  ],
+  "Rail Surface Break": [
+   "rail surface damage",
+   "spalled rail head",
+   "chipped rail surface"
+  ],
+  "Splice Bar": [
+   "splice bar",
+   "rail joint bar",
+   "fishplate"
+  ],
+  "Splice Bar Missing Screw": [
+   "splice bar missing bolt",
+   "joint bar with empty bolt hole",
+   "incomplete fishplate"
+  ],
+  "Wood Crossties Break": [
+   "broken wooden sleeper",
+   "cracked wood crosstie",
+   "split railroad tie"
+  ],
+  "e-Clip Break": [
+   "broken e-clip",
+   "damaged rail clip",
+   "fractured elastic clip"
+  ],
+  "e-Clip Covered": [
+   "covered e-clip",
+   "rail clip covered by ballast",
+   "hidden rail clip"
+  ]
+ },
+ "d058": {
+  "center": [
+   "gauge needle center",
+   "needle pivot",
+   "dial center hub"
+  ],
+  "max": [
+   "maximum scale mark",
+   "max value mark",
+   "end of scale"
+  ],
+  "meter": [
+   "analog gauge",
+   "pressure gauge dial",
+   "meter face"
+  ],
+  "min": [
+   "minimum scale mark",
+   "zero mark",
+   "start of scale"
+  ],
+  "pointer tip": [
+   "needle tip",
+   "pointer tip",
+   "end of gauge needle"
+  ]
+ },
+ "d059": {
+  "aggregate": [
+   "aggregate",
+   "gravel and rubble",
+   "crushed stone"
+  ],
+  "cardboard": [
+   "cardboard",
+   "cardboard box",
+   "brown cardboard piece"
+  ],
+  "hard plastic": [
+   "hard plastic",
+   "rigid plastic piece",
+   "plastic pipe"
+  ],
+  "metal": [
+   "metal scrap",
+   "metal piece",
+   "steel bar"
+  ],
+  "soft plastic": [
+   "soft plastic",
+   "plastic film",
+   "plastic bag"
+  ],
+  "timber": [
+   "timber",
+   "wood plank",
+   "wooden board"
+  ]
+ },
+ "d060": {
+  "Hex Washer Screw": [
+   "hex washer head screw",
+   "hexagon head with flange",
+   "hex flange screw"
+  ],
+  "Hexagonal Bolt": [
+   "hexagonal bolt",
+   "hex head bolt",
+   "six-sided bolt head"
+  ],
+  "Philips Screw": [
+   "phillips screw",
+   "cross head screw",
+   "plus slot screw"
+  ],
+  "Pozidriv Screw": [
+   "pozidriv screw",
+   "cross head with extra lines",
+   "pz screw head"
+  ],
+  "Torx Screw": [
+   "torx screw",
+   "star head screw",
+   "six-point star socket screw"
+  ]
+ },
+ "d061": {
+  "Capacitor": [
+   "capacitor",
+   "electrolytic capacitor",
+   "cylindrical capacitor"
+  ],
+  "Capacitor Footprint": [
+   "capacitor footprint",
+   "empty capacitor pads",
+   "capacitor silkscreen outline"
+  ],
+  "IC Bottom": [
+   "ic chip underside",
+   "bottom of integrated circuit",
+   "ic pins from below"
+  ],
+  "IC Footprint": [
+   "ic footprint",
+   "empty chip pads",
+   "ic solder pad pattern"
+  ],
+  "IC Top": [
+   "ic chip",
+   "black integrated circuit",
+   "microchip top view"
+  ],
+  "LED Bottom": [
+   "led underside",
+   "led leads from below",
+   "bottom of led"
+  ],
+  "LED Footprint": [
+   "led footprint",
+   "empty led pads",
+   "led silkscreen outline"
+  ],
+  "LED Top": [
+   "led",
+   "light emitting diode",
+   "round led top"
+  ],
+  "Resistor Bottom": [
+   "resistor underside",
+   "resistor leads from below",
+   "bottom of resistor"
+  ],
+  "Resistor Footprint": [
+   "resistor footprint",
+   "empty resistor pads",
+   "resistor silkscreen outline"
+  ],
+  "Resistor Top": [
+   "resistor",
+   "color banded resistor",
+   "resistor top view"
+  ]
+ },
+ "d062": {
+  "otr_chassis_loaded": [
+   "chassis trailer with container",
+   "loaded container truck",
+   "truck carrying shipping container"
+  ],
+  "otr_chassis_unloaded": [
+   "empty chassis trailer",
+   "truck with empty trailer",
+   "container truck without container"
+  ],
+  "otr_chassis_working": [
+   "truck being loaded",
+   "container truck under crane",
+   "chassis during container handling"
+  ],
+  "person": [
+   "person",
+   "worker",
+   "dock worker"
+  ],
+  "stacker": [
+   "reach stacker",
+   "container handler",
+   "container forklift"
+  ]
+ },
+ "d063": {
+  "15ml_cap": [
+   "15 ml tube cap",
+   "small screw cap",
+   "conical tube cap"
+  ],
+  "15ml_tube": [
+   "15 ml conical tube",
+   "small centrifuge tube",
+   "falcon tube"
+  ],
+  "50ml_cap": [
+   "50 ml tube cap",
+   "large screw cap",
+   "wide tube cap"
+  ],
+  "50ml_tube": [
+   "50 ml conical tube",
+   "large centrifuge tube",
+   "wide falcon tube"
+  ],
+  "5ml_cap": [
+   "5 ml tube cap",
+   "tiny tube cap",
+   "small vial cap"
+  ]
+ },
+ "d064": {
+  "0": [
+   "digit 0",
+   "number zero",
+   "handwritten digit 0"
+  ],
+  "1": [
+   "digit 1",
+   "number one",
+   "handwritten digit 1"
+  ],
+  "2": [
+   "digit 2",
+   "number two",
+   "handwritten digit 2"
+  ],
+  "3": [
+   "digit 3",
+   "number three",
+   "handwritten digit 3"
+  ],
+  "4": [
+   "digit 4",
+   "number four",
+   "handwritten digit 4"
+  ],
+  "5": [
+   "digit 5",
+   "number five",
+   "handwritten digit 5"
+  ],
+  "6": [
+   "digit 6",
+   "number six",
+   "handwritten digit 6"
+  ],
+  "7": [
+   "digit 7",
+   "number seven",
+   "handwritten digit 7"
+  ],
+  "8": [
+   "digit 8",
+   "number eight",
+   "handwritten digit 8"
+  ],
+  "9": [
+   "digit 9",
+   "number nine",
+   "handwritten digit 9"
+  ]
+ },
+ "d065": {
+  "Cracks-Scratches": [
+   "crack on wheel",
+   "scratch on wheel surface",
+   "wheel tread crack"
+  ],
+  "Discoloration": [
+   "discolored wheel area",
+   "heat discoloration",
+   "dark stain on wheel"
+  ],
+  "Shelling": [
+   "wheel shelling",
+   "flaked tread surface",
+   "metal flaking on wheel"
+  ],
+  "Wheel": [
+   "train wheel",
+   "railway wheel",
+   "steel wheel"
+  ]
+ },
+ "d066": {
+  "L1-L2": [
+   "L1-L2 intervertebral disc",
+   "uppermost lumbar disc",
+   "disc between L1 and L2"
+  ],
+  "L2-L3": [
+   "L2-L3 intervertebral disc",
+   "upper lumbar disc",
+   "disc between L2 and L3"
+  ],
+  "L3-L4": [
+   "L3-L4 intervertebral disc",
+   "mid lumbar disc",
+   "disc between L3 and L4"
+  ],
+  "L4-L5": [
+   "L4-L5 intervertebral disc",
+   "lower lumbar disc",
+   "disc between L4 and L5"
+  ],
+  "L5-S1": [
+   "L5-S1 intervertebral disc",
+   "lumbosacral disc",
+   "disc above sacrum"
+  ]
+ },
+ "d067": {
+  "brain": [
+   "brain",
+   "brain mri scan",
+   "brain slice"
+  ],
+  "glioma": [
+   "glioma tumor",
+   "irregular brain tumor",
+   "infiltrative brain mass"
+  ],
+  "meningioma": [
+   "meningioma",
+   "tumor at brain surface",
+   "round extra-axial mass"
+  ],
+  "pitiutary": [
+   "pituitary tumor",
+   "mass at skull base",
+   "sellar region tumor"
+  ]
+ },
+ "d068": {
+  "Cavity": [
+   "dental cavity",
+   "tooth decay dark spot",
+   "caries"
+  ],
+  "Fillings": [
+   "dental filling",
+   "bright white filling",
+   "restoration in tooth"
+  ],
+  "Impacted Tooth": [
+   "impacted tooth",
+   "tilted wisdom tooth",
+   "unerupted tooth"
+  ],
+  "Implant": [
+   "dental implant",
+   "metal screw implant",
+   "bright implant post"
+  ]
+ },
+ "d069": {
+  "Breast Mass": [
+   "breast mass",
+   "breast lump",
+   "dense mass on mammogram"
+  ]
+ },
+ "d070": {
+  "ballooning": [
+   "ballooned hepatocyte",
+   "swollen pale liver cell",
+   "enlarged clear cell"
+  ],
+  "fibrosis": [
+   "fibrosis",
+   "fibrous tissue strands",
+   "collagen scar tissue"
+  ],
+  "inflammation": [
+   "inflammatory cell cluster",
+   "lymphocyte infiltrate",
+   "dense purple cell cluster"
+  ],
+  "steatosis": [
+   "fat vacuole",
+   "round white fat droplet",
+   "fatty liver vacuoles"
+  ]
+ },
+ "d071": {
+  "Atelectasis": [
+   "atelectasis",
+   "collapsed lung area",
+   "dense lung opacity"
+  ],
+  "Cardiomegaly": [
+   "enlarged heart",
+   "cardiomegaly",
+   "large heart shadow"
+  ],
+  "Effusion": [
+   "pleural effusion",
+   "fluid at lung base",
+   "blunted costophrenic angle"
+  ],
+  "Infiltrate": [
+   "lung infiltrate",
+   "hazy lung opacity",
+   "patchy opacity"
+  ],
+  "Mass": [
+   "lung mass",
+   "large round opacity",
+   "lung tumor"
+  ],
+  "Nodule": [
+   "lung nodule",
+   "small round spot",
+   "small round opacity"
+  ],
+  "Pneumonia": [
+   "pneumonia",
+   "consolidation in lung",
+   "cloudy lung area"
+  ],
+  "Pneumothorax": [
+   "pneumothorax",
+   "collapsed lung with air",
+   "dark area without lung markings"
+  ]
+ },
+ "d072": {
+  "Osteophytes": [
+   "osteophyte",
+   "bone spur",
+   "vertebral edge spur"
+  ],
+  "Surgical implant": [
+   "surgical implant",
+   "metal spinal screws",
+   "bright metal rod"
+  ],
+  "Vertebral collapse": [
+   "vertebral collapse",
+   "compressed vertebra",
+   "flattened vertebral body"
+  ]
+ },
+ "d073": {
+  "close": [
+   "closed eye",
+   "shut eyelid",
+   "closed"
+  ],
+  "open": [
+   "open eye",
+   "eye wide open",
+   "open"
+  ]
+ },
+ "d074": {
+  "black stain": [
+   "black stain on tooth",
+   "dark tooth stain",
+   "black line on enamel"
+  ],
+  "decayed tooth": [
+   "decayed tooth",
+   "tooth with caries",
+   "brown cavity tooth"
+  ]
+ },
+ "d075": {
+  "11": [
+   "upper right central incisor",
+   "tooth 11",
+   "central incisor upper right jaw"
+  ],
+  "12": [
+   "upper right lateral incisor",
+   "tooth 12",
+   "lateral incisor upper right jaw"
+  ],
+  "13": [
+   "upper right canine",
+   "tooth 13",
+   "canine upper right jaw"
+  ],
+  "14": [
+   "upper right first premolar",
+   "tooth 14",
+   "first premolar upper right jaw"
+  ],
+  "15": [
+   "upper right second premolar",
+   "tooth 15",
+   "second premolar upper right jaw"
+  ],
+  "16": [
+   "upper right first molar",
+   "tooth 16",
+   "first molar upper right jaw"
+  ],
+  "17": [
+   "upper right second molar",
+   "tooth 17",
+   "second molar upper right jaw"
+  ],
+  "18": [
+   "upper right third molar",
+   "tooth 18",
+   "third molar upper right jaw"
+  ],
+  "21": [
+   "upper left central incisor",
+   "tooth 21",
+   "central incisor upper left jaw"
+  ],
+  "22": [
+   "upper left lateral incisor",
+   "tooth 22",
+   "lateral incisor upper left jaw"
+  ],
+  "23": [
+   "upper left canine",
+   "tooth 23",
+   "canine upper left jaw"
+  ],
+  "24": [
+   "upper left first premolar",
+   "tooth 24",
+   "first premolar upper left jaw"
+  ],
+  "25": [
+   "upper left second premolar",
+   "tooth 25",
+   "second premolar upper left jaw"
+  ],
+  "26": [
+   "upper left first molar",
+   "tooth 26",
+   "first molar upper left jaw"
+  ],
+  "27": [
+   "upper left second molar",
+   "tooth 27",
+   "second molar upper left jaw"
+  ],
+  "28": [
+   "upper left third molar",
+   "tooth 28",
+   "third molar upper left jaw"
+  ],
+  "31": [
+   "lower left central incisor",
+   "tooth 31",
+   "central incisor lower left jaw"
+  ],
+  "32": [
+   "lower left lateral incisor",
+   "tooth 32",
+   "lateral incisor lower left jaw"
+  ],
+  "33": [
+   "lower left canine",
+   "tooth 33",
+   "canine lower left jaw"
+  ],
+  "34": [
+   "lower left first premolar",
+   "tooth 34",
+   "first premolar lower left jaw"
+  ],
+  "35": [
+   "lower left second premolar",
+   "tooth 35",
+   "second premolar lower left jaw"
+  ],
+  "36": [
+   "lower left first molar",
+   "tooth 36",
+   "first molar lower left jaw"
+  ],
+  "37": [
+   "lower left second molar",
+   "tooth 37",
+   "second molar lower left jaw"
+  ],
+  "38": [
+   "lower left third molar",
+   "tooth 38",
+   "third molar lower left jaw"
+  ],
+  "41": [
+   "lower right central incisor",
+   "tooth 41",
+   "central incisor lower right jaw"
+  ],
+  "42": [
+   "lower right lateral incisor",
+   "tooth 42",
+   "lateral incisor lower right jaw"
+  ],
+  "43": [
+   "lower right canine",
+   "tooth 43",
+   "canine lower right jaw"
+  ],
+  "44": [
+   "lower right first premolar",
+   "tooth 44",
+   "first premolar lower right jaw"
+  ],
+  "45": [
+   "lower right second premolar",
+   "tooth 45",
+   "second premolar lower right jaw"
+  ],
+  "46": [
+   "lower right first molar",
+   "tooth 46",
+   "first molar lower right jaw"
+  ],
+  "47": [
+   "lower right second molar",
+   "tooth 47",
+   "second molar lower right jaw"
+  ],
+  "48": [
+   "lower right third molar",
+   "tooth 48",
+   "third molar lower right jaw"
+  ]
+ },
+ "d076": {
+  "cast": [
+   "urinary cast",
+   "cylindrical cast",
+   "tube-shaped cast"
+  ],
+  "epith": [
+   "epithelial cell",
+   "large flat squamous cell",
+   "epithelial cell with nucleus"
+  ],
+  "eryth": [
+   "red blood cell",
+   "erythrocyte",
+   "small round disc cell"
+  ],
+  "leuko": [
+   "white blood cell",
+   "leukocyte",
+   "granular round cell"
+  ],
+  "mycete": [
+   "yeast cell",
+   "budding fungus",
+   "fungal cell"
+  ]
+ },
+ "d077": {
+  "DIP": [
+   "distal interphalangeal joint",
+   "fingertip joint",
+   "DIP finger joint"
+  ],
+  "MCP": [
+   "metacarpophalangeal joint",
+   "knuckle joint",
+   "MCP joint"
+  ],
+  "PIP": [
+   "proximal interphalangeal joint",
+   "middle finger joint",
+   "PIP joint"
+  ],
+  "Radius": [
+   "radius bone",
+   "distal radius",
+   "forearm bone thumb side"
+  ],
+  "Ulna": [
+   "ulna bone",
+   "distal ulna",
+   "forearm bone pinky side"
+  ],
+  "Wrist": [
+   "wrist",
+   "carpal bones",
+   "wrist joint"
+  ]
+ },
+ "d078": {
+  "Fracture": [
+   "bone fracture",
+   "fracture line",
+   "broken bone"
+  ]
+ },
+ "d079": {
+  "black-buoy": [
+   "black buoy",
+   "dark floating buoy",
+   "black marker buoy"
+  ],
+  "blue-buoy": [
+   "blue buoy",
+   "blue floating buoy",
+   "blue marker ball"
+  ],
+  "green-buoy": [
+   "green buoy",
+   "round green buoy",
+   "green floating marker"
+  ],
+  "green-column-buoy": [
+   "green column buoy",
+   "tall green pillar buoy",
+   "green spar buoy"
+  ],
+  "red-buoy": [
+   "red buoy",
+   "round red buoy",
+   "red floating marker"
+  ],
+  "red-column-buoy": [
+   "red column buoy",
+   "tall red pillar buoy",
+   "red spar buoy"
+  ],
+  "yellow-buoy": [
+   "yellow buoy",
+   "yellow floating buoy",
+   "yellow marker ball"
+  ]
+ },
+ "d080": {
+  "suzuki": [
+   "suzuki car",
+   "suzuki logo",
+   "suzuki vehicle"
+  ],
+  "tata": [
+   "tata vehicle",
+   "tata truck",
+   "tata logo"
+  ]
+ },
+ "d081": {
+  "Ally Barbarian": [
+   "blue barbarian troop",
+   "mustached barbarian with sword",
+   "ally barbarian"
+  ],
+  "Ally Battle Ram": [
+   "blue battle ram",
+   "barbarians carrying log ram",
+   "ally battle ram"
+  ],
+  "Ally Bomber": [
+   "blue skeleton bomber",
+   "skeleton holding bomb",
+   "ally bomber"
+  ],
+  "Ally Executioner": [
+   "blue executioner",
+   "masked axe thrower",
+   "ally executioner"
+  ],
+  "Ally Firecracker": [
+   "blue firecracker",
+   "girl with firework launcher",
+   "ally firecracker"
+  ],
+  "Ally Goblin": [
+   "blue goblin",
+   "small green goblin",
+   "ally goblin"
+  ],
+  "Ally Goblin Brawler": [
+   "blue goblin brawler",
+   "muscular goblin",
+   "ally goblin brawler"
+  ],
+  "Ally Goblin Cage": [
+   "blue goblin cage",
+   "wooden cage building",
+   "ally goblin cage"
+  ],
+  "Ally Knight": [
+   "blue knight",
+   "armored knight with sword",
+   "ally knight"
+  ],
+  "Ally Mini Pekka": [
+   "blue mini pekka",
+   "small armored robot with sword",
+   "ally mini pekka"
+  ],
+  "Ally Minion": [
+   "blue minion",
+   "small winged blue creature",
+   "ally minion"
+  ],
+  "Ally Pekka": [
+   "blue pekka",
+   "large armored knight robot",
+   "ally pekka"
+  ],
+  "Ally Ram Rider": [
+   "blue ram rider",
+   "girl riding a ram",
+   "ally ram rider"
+  ],
+  "Ally Skeleton": [
+   "blue skeleton",
+   "small skeleton warrior",
+   "ally skeleton"
+  ],
+  "Ally Spear Goblin": [
+   "blue spear goblin",
+   "goblin throwing spear",
+   "ally spear goblin"
+  ],
+  "Ally Tombstone": [
+   "blue tombstone",
+   "gravestone building",
+   "ally tombstone"
+  ],
+  "Enemy Archer": [
+   "red archer",
+   "archer girl with bow",
+   "enemy archer"
+  ],
+  "Enemy Bat": [
+   "red bat",
+   "small flying bat",
+   "enemy bat"
+  ],
+  "Enemy Cannon": [
+   "red cannon",
+   "cannon building",
+   "enemy cannon"
+  ],
+  "Enemy Closed Tesla": [
+   "red tesla hidden underground",
+   "closed tesla tower",
+   "enemy closed tesla"
+  ],
+  "Enemy Evo Archers": [
+   "red evolved archers",
+   "glowing archer girls",
+   "enemy evo archers"
+  ],
+  "Enemy Evo Barbarians": [
+   "red evolved barbarians",
+   "glowing barbarians",
+   "enemy evo barbarians"
+  ],
+  "Enemy Executioner": [
+   "red executioner",
+   "masked axe thrower",
+   "enemy executioner"
+  ],
+  "Enemy Fire Spirit": [
+   "red fire spirit",
+   "small fireball creature",
+   "enemy fire spirit"
+  ],
+  "Enemy Flying Machine": [
+   "red flying machine",
+   "goblin flying contraption",
+   "enemy flying machine"
+  ],
+  "Enemy Furnace": [
+   "red furnace",
+   "fire spirit furnace building",
+   "enemy furnace"
+  ],
+  "Enemy Goblin": [
+   "red goblin",
+   "small green goblin",
+   "enemy goblin"
+  ],
+  "Enemy Knight": [
+   "red knight",
+   "armored knight with sword",
+   "enemy knight"
+  ],
+  "Enemy Log": [
+   "rolling log",
+   "red team log spell",
+   "enemy log"
+  ],
+  "Enemy Minion": [
+   "red minion",
+   "small winged creature",
+   "enemy minion"
+  ],
+  "Enemy Mortar": [
+   "red mortar",
+   "mortar building",
+   "enemy mortar"
+  ],
+  "Enemy Musketeer": [
+   "red musketeer",
+   "musketeer with rifle",
+   "enemy musketeer"
+  ],
+  "Enemy Open Tesla": [
+   "red tesla tower raised",
+   "open tesla coil tower",
+   "enemy open tesla"
+  ],
+  "Enemy Skeleton": [
+   "red skeleton",
+   "small skeleton warrior",
+   "enemy skeleton"
+  ]
+ },
+ "d082": {
+  "enemy": [
+   "enemy player",
+   "enemy soldier",
+   "game character"
+  ],
+  "head": [
+   "enemy head",
+   "character head",
+   "player head"
+  ]
+ },
+ "d083": {
+  "pill": [
+   "pill",
+   "tablet",
+   "capsule"
+  ]
+ },
+ "d084": {
+  "Nestle every day dairy creamer 450g": [
+   "nestle everyday creamer 450g pack",
+   "dairy creamer pouch",
+   "creamer package"
+  ],
+  "Nestle every day dairy whitener 19g": [
+   "small whitener sachet",
+   "nestle everyday 19g sachet",
+   "tiny whitener packet"
+  ],
+  "Nestle every day dairy whitener 1kg": [
+   "nestle everyday 1kg pack",
+   "large whitener pouch",
+   "big milk powder bag"
+  ],
+  "Nestle every day dairy whitener 200g": [
+   "nestle everyday 200g pack",
+   "medium whitener pouch",
+   "small milk powder pack"
+  ],
+  "Nestle every day dairy whitener 400g": [
+   "nestle everyday 400g pack",
+   "whitener pouch 400g",
+   "medium-large milk powder pack"
+  ]
+ },
+ "d085": {
+  "bicycle": [
+   "bicycle",
+   "bike",
+   "cycle"
+  ],
+  "car": [
+   "car",
+   "automobile",
+   "vehicle"
+  ],
+  "dog": [
+   "dog",
+   "pet dog",
+   "puppy"
+  ],
+  "person": [
+   "person",
+   "pedestrian",
+   "human"
+  ]
+ },
+ "d086": {
+  "enemy": [
+   "enemy soldier",
+   "enemy character",
+   "hostile player"
+  ],
+  "enemy-head": [
+   "enemy head",
+   "head of enemy soldier",
+   "enemy player head"
+  ],
+  "friendly": [
+   "friendly soldier",
+   "teammate character",
+   "ally player"
+  ],
+  "friendly-head": [
+   "friendly head",
+   "teammate head",
+   "ally player head"
+  ]
+ },
+ "d087": {
+  "Bamboo 1": [
+   "one of bamboo mahjong tile",
+   "mahjong tile with bird",
+   "bamboo suit tile one"
+  ],
+  "Bamboo 2": [
+   "two of bamboo mahjong tile",
+   "mahjong tile with two bamboo sticks",
+   "bamboo suit tile two"
+  ],
+  "Bamboo 3": [
+   "three of bamboo mahjong tile",
+   "mahjong tile with three bamboo sticks",
+   "bamboo suit tile three"
+  ],
+  "Bamboo 4": [
+   "four of bamboo mahjong tile",
+   "mahjong tile with four bamboo sticks",
+   "bamboo suit tile four"
+  ],
+  "Bamboo 5": [
+   "five of bamboo mahjong tile",
+   "mahjong tile with five bamboo sticks",
+   "bamboo suit tile five"
+  ],
+  "Bamboo 6": [
+   "six of bamboo mahjong tile",
+   "mahjong tile with six bamboo sticks",
+   "bamboo suit tile six"
+  ],
+  "Bamboo 7": [
+   "seven of bamboo mahjong tile",
+   "mahjong tile with seven bamboo sticks",
+   "bamboo suit tile seven"
+  ],
+  "Bamboo 8": [
+   "eight of bamboo mahjong tile",
+   "mahjong tile with eight bamboo sticks",
+   "bamboo suit tile eight"
+  ],
+  "Bamboo 9": [
+   "nine of bamboo mahjong tile",
+   "mahjong tile with nine bamboo sticks",
+   "bamboo suit tile nine"
+  ],
+  "Character 1": [
+   "one of characters mahjong tile",
+   "mahjong tile with chinese numeral one",
+   "character suit tile one"
+  ],
+  "Character 2": [
+   "two of characters mahjong tile",
+   "mahjong tile with chinese numeral two",
+   "character suit tile two"
+  ],
+  "Character 3": [
+   "three of characters mahjong tile",
+   "mahjong tile with chinese numeral three",
+   "character suit tile three"
+  ],
+  "Character 4": [
+   "four of characters mahjong tile",
+   "mahjong tile with chinese numeral four",
+   "character suit tile four"
+  ],
+  "Character 5": [
+   "five of characters mahjong tile",
+   "mahjong tile with chinese numeral five",
+   "character suit tile five"
+  ],
+  "Character 6": [
+   "six of characters mahjong tile",
+   "mahjong tile with chinese numeral six",
+   "character suit tile six"
+  ],
+  "Character 7": [
+   "seven of characters mahjong tile",
+   "mahjong tile with chinese numeral seven",
+   "character suit tile seven"
+  ],
+  "Character 8": [
+   "eight of characters mahjong tile",
+   "mahjong tile with chinese numeral eight",
+   "character suit tile eight"
+  ],
+  "Character 9": [
+   "nine of characters mahjong tile",
+   "mahjong tile with chinese numeral nine",
+   "character suit tile nine"
+  ],
+  "Circle 1": [
+   "one of circles mahjong tile",
+   "mahjong tile with one dots",
+   "dots suit tile one"
+  ],
+  "Circle 2": [
+   "two of circles mahjong tile",
+   "mahjong tile with two dots",
+   "dots suit tile two"
+  ],
+  "Circle 3": [
+   "three of circles mahjong tile",
+   "mahjong tile with three dots",
+   "dots suit tile three"
+  ],
+  "Circle 4": [
+   "four of circles mahjong tile",
+   "mahjong tile with four dots",
+   "dots suit tile four"
+  ],
+  "Circle 5": [
+   "five of circles mahjong tile",
+   "mahjong tile with five dots",
+   "dots suit tile five"
+  ],
+  "Circle 6": [
+   "six of circles mahjong tile",
+   "mahjong tile with six dots",
+   "dots suit tile six"
+  ],
+  "Circle 7": [
+   "seven of circles mahjong tile",
+   "mahjong tile with seven dots",
+   "dots suit tile seven"
+  ],
+  "Circle 8": [
+   "eight of circles mahjong tile",
+   "mahjong tile with eight dots",
+   "dots suit tile eight"
+  ],
+  "Circle 9": [
+   "nine of circles mahjong tile",
+   "mahjong tile with nine dots",
+   "dots suit tile nine"
+  ],
+  "East": [
+   "east wind mahjong tile",
+   "mahjong tile with 東 character",
+   "east wind tile"
+  ],
+  "Green": [
+   "green dragon mahjong tile",
+   "tile with green 發 character",
+   "green dragon tile"
+  ],
+  "North": [
+   "north wind mahjong tile",
+   "mahjong tile with 北 character",
+   "north wind tile"
+  ],
+  "Red": [
+   "red dragon mahjong tile",
+   "tile with red 中 character",
+   "red dragon tile"
+  ],
+  "South": [
+   "south wind mahjong tile",
+   "mahjong tile with 南 character",
+   "south wind tile"
+  ],
+  "West": [
+   "west wind mahjong tile",
+   "mahjong tile with 西 character",
+   "west wind tile"
+  ],
+  "White": [
+   "white dragon mahjong tile",
+   "blank tile with blue frame",
+   "white dragon tile"
+  ]
+ },
+ "d088": {
+  "Crack": [
+   "crack in wood",
+   "wood split",
+   "fissure in board"
+  ],
+  "Dead knot": [
+   "dead knot",
+   "dark loose knot",
+   "black knot in wood"
+  ],
+  "Holes": [
+   "hole in wood",
+   "wormhole",
+   "small hole"
+  ],
+  "Live knot": [
+   "live knot",
+   "light tight knot",
+   "sound knot in wood"
+  ],
+  "knot with crack": [
+   "cracked knot",
+   "knot with split",
+   "knot with crack"
+  ]
+ },
+ "d089": {
+  "Candy Boom": [
+   "candy boom package",
+   "candy pack",
+   "colorful candy bag"
+  ],
+  "Chocopie Dark": [
+   "chocopie dark box",
+   "dark chocolate pie pack",
+   "dark chocopie package"
+  ],
+  "Chocopie Nor": [
+   "chocopie original box",
+   "red chocopie package",
+   "regular chocopie pack"
+  ],
+  "Marine Boy": [
+   "marine boy snack pack",
+   "fish-shaped snack package",
+   "marine boy bag"
+  ],
+  "OStar Red": [
+   "red o'star chips bag",
+   "red potato chip bag",
+   "o'star red package"
+  ],
+  "OStar Yellow": [
+   "yellow o'star chips bag",
+   "yellow potato chip bag",
+   "o'star yellow package"
+  ],
+  "Swing Maxx": [
+   "swing maxx chips bag",
+   "swing maxx snack pack",
+   "potato snack bag maxx"
+  ],
+  "Swing Nor": [
+   "swing original chips bag",
+   "swing snack pack",
+   "regular swing package"
+  ]
+ },
+ "d090": {
+  "Light Front": [
+   "light reflection on blister",
+   "bright glare spot",
+   "lit blister front"
+  ],
+  "No Pill Back": [
+   "empty blister pocket back side",
+   "foil with pushed-out hole",
+   "empty cavity back"
+  ],
+  "No Pill Front": [
+   "empty blister pocket",
+   "empty plastic cavity",
+   "blister without pill"
+  ],
+  "Pill Back": [
+   "filled blister back foil",
+   "sealed foil pocket",
+   "intact blister back"
+  ],
+  "Pill Front": [
+   "pill in blister pocket",
+   "tablet in plastic cavity",
+   "filled blister front"
+  ]
+ },
+ "d091": {
+  "coca-cola": [
+   "coca-cola bottle",
+   "red coca-cola can",
+   "cola drink"
+  ],
+  "fanta": [
+   "fanta bottle",
+   "orange fanta can",
+   "orange soda"
+  ],
+  "sprite": [
+   "sprite bottle",
+   "green sprite can",
+   "lemon-lime soda"
+  ]
+ },
+ "d092": {
+  "Aluminium foil": [
+   "aluminium foil",
+   "crumpled foil",
+   "shiny metal foil"
+  ],
+  "Broken glass": [
+   "broken glass",
+   "glass shard",
+   "glass fragment"
+  ],
+  "Cigarette": [
+   "cigarette butt",
+   "cigarette",
+   "cigarette filter"
+  ],
+  "Clear plastic bottle": [
+   "clear plastic bottle",
+   "transparent water bottle",
+   "pet bottle"
+  ],
+  "Corrugated carton": [
+   "corrugated cardboard",
+   "cardboard box",
+   "brown carton"
+  ],
+  "Disposable plastic cup": [
+   "disposable plastic cup",
+   "plastic cup",
+   "clear party cup"
+  ],
+  "Drink can": [
+   "drink can",
+   "soda can",
+   "aluminium can"
+  ],
+  "Glass bottle": [
+   "glass bottle",
+   "beer bottle",
+   "green glass bottle"
+  ],
+  "Metal bottle cap": [
+   "metal bottle cap",
+   "crown cap",
+   "beer cap"
+  ],
+  "Normal paper": [
+   "paper",
+   "paper sheet",
+   "crumpled paper"
+  ],
+  "Other carton": [
+   "paper carton",
+   "drink carton",
+   "egg carton"
+  ],
+  "Other plastic": [
+   "plastic piece",
+   "plastic fragment",
+   "plastic object"
+  ],
+  "Other plastic wrapper": [
+   "plastic wrapper",
+   "snack wrapper",
+   "candy wrapper"
+  ],
+  "Paper cup": [
+   "paper cup",
+   "coffee cup",
+   "disposable paper cup"
+  ],
+  "Plastic bottle cap": [
+   "plastic bottle cap",
+   "screw cap",
+   "plastic lid of bottle"
+  ],
+  "Plastic film": [
+   "plastic film",
+   "thin plastic sheet",
+   "cling film"
+  ],
+  "Plastic lid": [
+   "plastic lid",
+   "cup lid",
+   "container lid"
+  ],
+  "Plastic straw": [
+   "plastic straw",
+   "drinking straw",
+   "straw"
+  ],
+  "Pop tab": [
+   "pop tab",
+   "can pull tab",
+   "ring pull"
+  ],
+  "Single-use carrier bag": [
+   "plastic carrier bag",
+   "shopping bag",
+   "plastic grocery bag"
+  ],
+  "Styrofoam piece": [
+   "styrofoam piece",
+   "white foam piece",
+   "polystyrene"
+  ],
+  "Unlabeled litter": [
+   "litter",
+   "trash item",
+   "rubbish"
+  ]
+ },
+ "d093": {
+  "Dreidel": [
+   "dreidel",
+   "spinning top",
+   "four-sided top"
+  ],
+  "Gimel": [
+   "dreidel showing gimel",
+   "hebrew letter gimel",
+   "gimel side"
+  ],
+  "Hay": [
+   "dreidel showing hey",
+   "hebrew letter hey",
+   "hey side"
+  ],
+  "Nun": [
+   "dreidel showing nun",
+   "hebrew letter nun",
+   "nun side"
+  ],
+  "Shin": [
+   "dreidel showing shin",
+   "hebrew letter shin",
+   "shin side"
+  ],
+  "Spinning Dreidel": [
+   "spinning dreidel",
+   "blurred spinning top",
+   "dreidel in motion"
+  ]
+ },
+ "d094": {
+  "Attack": [
+   "player spiking ball",
+   "volleyball attack",
+   "jumping hitter"
+  ],
+  "Block": [
+   "players blocking at net",
+   "volleyball block",
+   "jumping blockers arms up"
+  ],
+  "Defense": [
+   "player digging ball",
+   "defensive receive",
+   "player bumping ball"
+  ],
+  "Serve": [
+   "player serving",
+   "volleyball serve",
+   "server tossing ball"
+  ],
+  "Set": [
+   "player setting ball",
+   "setter overhead pass",
+   "volleyball set"
+  ],
+  "ball": [
+   "volleyball",
+   "ball",
+   "volleyball in air"
+  ]
+ },
+ "d095": {
+  "black hat": [
+   "black cap player",
+   "water polo player in black cap",
+   "dark swim cap"
+  ],
+  "person at surface": [
+   "swimmer at surface",
+   "player head above water",
+   "person in pool"
+  ],
+  "person underwater": [
+   "underwater swimmer",
+   "submerged person",
+   "person below water"
+  ],
+  "umpire": [
+   "referee",
+   "umpire",
+   "official at poolside"
+  ],
+  "white hat": [
+   "white cap player",
+   "water polo player in white cap",
+   "white swim cap"
+  ]
+ },
+ "d096": {
+  "1 ball": [
+   "solid yellow billiard ball",
+   "1 ball",
+   "yellow pool ball number 1"
+  ],
+  "10 ball": [
+   "blue striped billiard ball",
+   "10 ball",
+   "blue stripe pool ball 10"
+  ],
+  "11 ball": [
+   "red striped billiard ball",
+   "11 ball",
+   "red stripe pool ball 11"
+  ],
+  "12 ball": [
+   "purple striped billiard ball",
+   "12 ball",
+   "purple stripe pool ball 12"
+  ],
+  "13 ball": [
+   "orange striped billiard ball",
+   "13 ball",
+   "orange stripe pool ball 13"
+  ],
+  "14 ball": [
+   "green striped billiard ball",
+   "14 ball",
+   "green stripe pool ball 14"
+  ],
+  "15 ball": [
+   "maroon striped billiard ball",
+   "15 ball",
+   "maroon stripe pool ball 15"
+  ],
+  "2 ball": [
+   "solid blue billiard ball",
+   "2 ball",
+   "blue pool ball number 2"
+  ],
+  "3 ball": [
+   "solid red billiard ball",
+   "3 ball",
+   "red pool ball number 3"
+  ],
+  "4 ball": [
+   "solid purple billiard ball",
+   "4 ball",
+   "purple pool ball number 4"
+  ],
+  "5 ball": [
+   "solid orange billiard ball",
+   "5 ball",
+   "orange pool ball number 5"
+  ],
+  "6 ball": [
+   "solid green billiard ball",
+   "6 ball",
+   "green pool ball number 6"
+  ],
+  "7 ball": [
+   "solid maroon billiard ball",
+   "7 ball",
+   "maroon pool ball number 7"
+  ],
+  "8 ball": [
+   "solid black billiard ball",
+   "8 ball",
+   "black pool ball number 8"
+  ],
+  "9 ball": [
+   "yellow striped billiard ball",
+   "9 ball",
+   "yellow stripe pool ball 9"
+  ],
+  "bag": [
+   "table pocket",
+   "billiard pocket",
+   "pocket net"
+  ],
+  "cue ball": [
+   "white cue ball",
+   "plain white ball",
+   "cue ball"
+  ],
+  "flag": [
+   "flag",
+   "small flag",
+   "pennant"
+  ]
+ },
+ "d097": {
+  "Tag-Number": [
+   "tag number",
+   "number tag",
+   "numbered label"
+  ]
+ },
+ "d098": {
+  "football": [
+   "football",
+   "soccer ball",
+   "ball"
+  ],
+  "player": [
+   "football player",
+   "soccer player",
+   "athlete"
+  ]
+ },
+ "d099": {
+  "Goalie": [
+   "lacrosse goalie",
+   "goalkeeper with large stick head",
+   "goalie in crease"
+  ],
+  "Longpole": [
+   "defender with long pole",
+   "lacrosse long stick player",
+   "long pole defenseman"
+  ],
+  "Referee": [
+   "referee",
+   "striped shirt official",
+   "umpire"
+  ],
+  "Shortstick": [
+   "player with short stick",
+   "short stick lacrosse player",
+   "lacrosse attacker"
+  ]
+ }
+}

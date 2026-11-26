@@ -1,0 +1,22 @@
+{
+ "sam3": {
+  "fasteval_mAP": 15.373334112340991,
+  "evaluate_py_mAP": 15.373334112340991,
+  "max_abs_diff_per_dataset": 5.551115123125783e-17
+ },
+ "mmgdino_l": {
+  "fasteval_mAP": 15.860954311085854,
+  "evaluate_py_mAP": 15.860952846347987,
+  "max_abs_diff_per_dataset": 3.464854037182885e-06
+ },
+ "five": {
+  "fasteval_mAP": 21.558333190093837,
+  "evaluate_py_mAP": 21.558333190093837,
+  "max_abs_diff_per_dataset": 1.1102230246251565e-16
+ },
+ "fs_bl_five": {
+  "fasteval_mAP": 40.96777199904297,
+  "evaluate_py_mAP": 40.96777316871635,
+  "max_abs_diff_per_dataset": 1.1696733784871682e-06
+ }
+}

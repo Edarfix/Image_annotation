@@ -1,0 +1,369 @@
+{
+ "aerial-airport": [
+  "test/22",
+  "test/30"
+ ],
+ "aerial-cows": [
+  "test/34",
+  "test/82"
+ ],
+ "aerial-sheep": [
+  "test/16",
+  "test/7"
+ ],
+ "apoce-aerial-photographs-for-object-detection-of-construction-equipment": [
+  "test/39",
+  "test/24"
+ ],
+ "electric-pylon-detection-in-rsi": [
+  "test/133",
+  "test/5"
+ ],
+ "floating-waste": [
+  "test/259",
+  "test/162"
+ ],
+ "human-detection-in-floods": [
+  "test/15",
+  "test/16"
+ ],
+ "sssod": [
+  "test/19",
+  "test/29"
+ ],
+ "uavdet-small": [
+  "test/50",
+  "test/27"
+ ],
+ "wildfire-smoke": [
+  "test/29",
+  "test/38"
+ ],
+ "zebrasatasturias": [
+  "test/16",
+  "test/3"
+ ],
+ "activity-diagrams": [
+  "test/14",
+  "test/32"
+ ],
+ "all-elements": [
+  "test/8",
+  "test/50"
+ ],
+ "circuit-voltages": [
+  "test/12",
+  "test/7"
+ ],
+ "invoice-processing": [
+  "test/6",
+  "test/9"
+ ],
+ "label-printing-defect-version-2": [
+  "test/3",
+  "test/45"
+ ],
+ "macro-segmentation": [
+  "test/59",
+  "test/25"
+ ],
+ "paper-parts": [
+  "test/33",
+  "test/401"
+ ],
+ "signatures": [
+  "test/14",
+  "test/2"
+ ],
+ "speech-bubbles-detection": [
+  "test/165",
+  "test/132"
+ ],
+ "wine-labels": [
+  "test/115",
+  "test/111"
+ ],
+ "aquarium-combined": [
+  "test/7",
+  "test/61"
+ ],
+ "bees": [
+  "test/47",
+  "test/302"
+ ],
+ "deepfruits": [
+  "test/7",
+  "test/10"
+ ],
+ "exploratorium-daphnia": [
+  "test/1",
+  "test/11"
+ ],
+ "grapes-5": [
+  "test/28",
+  "test/6"
+ ],
+ "grass-weeds": [
+  "test/62",
+  "test/226"
+ ],
+ "gwhd2021": [
+  "test/455",
+  "test/399"
+ ],
+ "into-the-vale": [
+  "test/66",
+  "test/111"
+ ],
+ "jellyfish": [
+  "test/46",
+  "test/13"
+ ],
+ "marine-sharks": [
+  "test/304",
+  "test/144"
+ ],
+ "orgharvest": [
+  "test/10",
+  "test/20"
+ ],
+ "peixos-fish": [
+  "test/97",
+  "test/55"
+ ],
+ "penguin-finder-seg": [
+  "test/32",
+  "test/7"
+ ],
+ "pig-detection": [
+  "test/325",
+  "test/162"
+ ],
+ "roboflow-trained-dataset": [
+  "test/2",
+  "test/135"
+ ],
+ "sea-cucumbers-new-tiles": [
+  "test/0",
+  "test/141"
+ ],
+ "thermal-cheetah": [
+  "test/11",
+  "test/2"
+ ],
+ "tomatoes-2": [
+  "test/67",
+  "test/91"
+ ],
+ "trail-camera": [
+  "test/21",
+  "test/127"
+ ],
+ "underwater-objects": [
+  "test/303",
+  "test/13"
+ ],
+ "varroa-mites-detection--test-set": [
+  "test/34",
+  "test/21"
+ ],
+ "wb-prova": [
+  "test/72",
+  "test/79"
+ ],
+ "weeds4": [
+  "test/7",
+  "test/5"
+ ],
+ "-grccs": [
+  "test/87",
+  "test/36"
+ ],
+ "13-lkc01": [
+  "test/33",
+  "test/13"
+ ],
+ "2024-frc": [
+  "test/54",
+  "test/108"
+ ],
+ "aircraft-turnaround-dataset": [
+  "test/6",
+  "test/81"
+ ],
+ "asphaltdistressdetection": [
+  "test/288",
+  "test/101"
+ ],
+ "cable-damage": [
+  "test/55",
+  "test/32"
+ ],
+ "conveyor-t-shirts": [
+  "test/20",
+  "test/2"
+ ],
+ "dataconvert": [
+  "test/3",
+  "test/6"
+ ],
+ "deeppcb": [
+  "test/12",
+  "test/144"
+ ],
+ "defect-detection": [
+  "test/39",
+  "test/38"
+ ],
+ "fruitjes": [
+  "test/54",
+  "test/25"
+ ],
+ "infraredimageofpowerequipment": [
+  "test/2",
+  "test/69"
+ ],
+ "ism-band-packet-detection": [
+  "test/37",
+  "test/32"
+ ],
+ "l10ul502": [
+  "test/93",
+  "test/94"
+ ],
+ "needle-base-tip-min-max": [
+  "test/22",
+  "test/125"
+ ],
+ "recode-waste": [
+  "test/192",
+  "test/54"
+ ],
+ "screwdetectclassification": [
+  "test/18",
+  "test/2"
+ ],
+ "smd-components": [
+  "test/174",
+  "test/86"
+ ],
+ "truck-movement": [
+  "test/69",
+  "test/3"
+ ],
+ "tube": [
+  "test/31",
+  "test/1"
+ ],
+ "water-meter": [
+  "test/69",
+  "test/31"
+ ],
+ "wheel-defect-detection": [
+  "test/11",
+  "test/1"
+ ],
+ "canalstenosis": [
+  "test/37",
+  "test/15"
+ ],
+ "crystal-clean-brain-tumors-mri-dataset": [
+  "test/19",
+  "test/7"
+ ],
+ "dentalai": [
+  "test/89",
+  "test/121"
+ ],
+ "inbreast": [
+  "test/50",
+  "test/61"
+ ],
+ "liver-disease": [
+  "test/307",
+  "test/149"
+ ],
+ "nih-xray": [
+  "test/21",
+  "test/48"
+ ],
+ "spinefrxnormalvindr": [
+  "test/18",
+  "test/7"
+ ],
+ "stomata-cells": [
+  "test/45",
+  "test/140"
+ ],
+ "train": [
+  "test/23",
+  "test/21"
+ ],
+ "ufba-425": [
+  "test/38",
+  "test/44"
+ ],
+ "urine-analysis1": [
+  "test/3",
+  "test/13"
+ ],
+ "x-ray-id": [
+  "test/382",
+  "test/310"
+ ],
+ "xray": [
+  "test/61",
+  "test/32"
+ ],
+ "buoy-onboarding": [
+  "test/29",
+  "test/37"
+ ],
+ "car-logo-detection": [
+  "test/7",
+  "test/0"
+ ],
+ "clashroyalechardetector": [
+  "test/120",
+  "test/112"
+ ],
+ "cod-mw-warzone": [
+  "test/223",
+  "test/110"
+ ],
+ "countingpills": [
+  "test/203",
+  "test/66"
+ ],
+ "everdaynew": [
+  "test/1",
+  "test/27"
+ ],
+ "flir-camera-objects": [
+  "test/433",
+  "test/54"
+ ],
+ "halo-infinite-angel-videogame": [
+  "test/9",
+  "test/51"
+ ],
+ "mahjong": [
+  "test/191"
+ ],
+ "new-defects-in-wood": [
+  "test/50",
+  "test/46"
+ ],
+ "orionproducts": [
+  "test/6",
+  "test/45"
+ ],
+ "pill": [
+  "test/115",
+  "test/22"
+ ],
+ "soda-bottles": [
+  "test/0",
+  "test/216"
+ ]
+}

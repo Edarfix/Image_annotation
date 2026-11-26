@@ -1,0 +1,5 @@
+Image size: {width}x{height} pixels.
+Classes ({n_classes}): {classes_json}
+Candidate detections ({n_prior}; id, class, box, detector score):
+{prior_list}
+Review the candidates, find missed objects, then call submit.

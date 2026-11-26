@@ -1,0 +1,3585 @@
+{
+ "ufba-425": [
+  [
+   "11",
+   "triangular warning sign with cross",
+   "red border triangle with black cross",
+   "crossroad warning sign"
+  ],
+  [
+   "12",
+   "triangular warning sign with T junction",
+   "red border triangle with black T",
+   "T-junction warning sign"
+  ],
+  [
+   "13",
+   "triangular warning sign with left curve",
+   "red border triangle with left arrow",
+   "sharp left turn warning"
+  ],
+  [
+   "14",
+   "triangular warning sign with right curve",
+   "red border triangle with right arrow",
+   "sharp right turn warning"
+  ],
+  [
+   "15",
+   "triangular warning sign with steep hill",
+   "red border triangle with slope symbol",
+   "steep hill warning sign"
+  ],
+  [
+   "16",
+   "triangular warning sign with narrow road",
+   "red border triangle with narrowing lines",
+   "road narrows warning"
+  ],
+  [
+   "17",
+   "triangular warning sign with pedestrian",
+   "red border triangle with person symbol",
+   "pedestrian crossing warning"
+  ],
+  [
+   "18",
+   "triangular warning sign with children",
+   "red border triangle with two figures",
+   "school zone warning"
+  ],
+  [
+   "21",
+   "red circular sign with white bar",
+   "no entry sign",
+   "red circle with horizontal white line"
+  ],
+  [
+   "22",
+   "red circle with blue and slash",
+   "no parking sign",
+   "red circle with blue center"
+  ],
+  [
+   "23",
+   "red circle with blue and X",
+   "no stopping sign",
+   "red circle with red X"
+  ],
+  [
+   "24",
+   "red circle with U-turn arrow",
+   "no U-turn sign",
+   "red circle with black U-turn"
+  ],
+  [
+   "25",
+   "red circle with left arrow",
+   "no left turn sign",
+   "red circle with black left arrow"
+  ],
+  [
+   "26",
+   "red circle with right arrow",
+   "no right turn sign",
+   "red circle with black right arrow"
+  ],
+  [
+   "27",
+   "red circular speed limit sign",
+   "speed limit sign with number",
+   "red border circle with number"
+  ],
+  [
+   "28",
+   "red circle with two cars",
+   "no overtaking sign",
+   "red circle with car symbols"
+  ],
+  [
+   "31",
+   "blue circle with left arrow",
+   "mandatory left turn sign",
+   "blue circle with white left arrow"
+  ],
+  [
+   "32",
+   "blue circle with right arrow",
+   "mandatory right turn sign",
+   "blue circle with white right arrow"
+  ],
+  [
+   "33",
+   "blue circle with up arrow",
+   "go straight sign",
+   "blue circle with white up arrow"
+  ],
+  [
+   "34",
+   "blue circle with U-turn arrow",
+   "mandatory U-turn sign",
+   "blue circle with white U-turn"
+  ],
+  [
+   "35",
+   "blue circle with down-left arrow",
+   "keep left sign",
+   "blue circle with diagonal arrow"
+  ],
+  [
+   "36",
+   "blue circle with down-right arrow",
+   "keep right sign",
+   "blue circle with diagonal right arrow"
+  ],
+  [
+   "37",
+   "blue circle with roundabout arrows",
+   "roundabout sign",
+   "blue circle with circular arrows"
+  ],
+  [
+   "38",
+   "blue circle with bus symbol",
+   "bus lane sign",
+   "blue circle with white bus"
+  ],
+  [
+   "41",
+   "blue rectangle with P",
+   "parking sign",
+   "blue rectangular sign with P"
+  ],
+  [
+   "42",
+   "blue rectangle with H",
+   "hospital sign",
+   "blue rectangle with white H"
+  ],
+  [
+   "43",
+   "blue rectangle with fuel pump",
+   "gas station sign",
+   "blue rectangle with white pump"
+  ],
+  [
+   "44",
+   "blue rectangle with bed",
+   "hotel sign",
+   "blue rectangle with white bed"
+  ],
+  [
+   "45",
+   "blue rectangle with fork and knife",
+   "restaurant sign",
+   "blue rectangle with cutlery"
+  ],
+  [
+   "46",
+   "blue rectangle with phone",
+   "telephone sign",
+   "blue rectangle with white phone"
+  ],
+  [
+   "47",
+   "blue rectangle with cross",
+   "first aid sign",
+   "blue rectangle with white cross"
+  ],
+  [
+   "48",
+   "blue rectangle with i",
+   "information sign",
+   "blue rectangle with white i"
+  ]
+ ],
+ "apoce-aerial-photographs-for-object-detection-of-construction-equipment": [
+  [
+   "bulldozer",
+   "tracked vehicle with front blade",
+   "heavy tractor with wide blade",
+   "earthmoving machine with metal shovel"
+  ],
+  [
+   "concrete-mixer",
+   "truck with rotating drum",
+   "cement mixing drum vehicle",
+   "concrete drum on truck"
+  ],
+  [
+   "dump-truck",
+   "truck with open cargo bed",
+   "tipper truck with dump bed",
+   "heavy truck with hinged rear bed"
+  ],
+  [
+   "excavator",
+   "machine with articulated arm and bucket",
+   "tracked digger with hydraulic arm",
+   "excavator with metal digging bucket"
+  ],
+  [
+   "lifting-equipment",
+   "mobile crane with hook",
+   "truck mounted crane boom",
+   "portable hoist with cable"
+  ],
+  [
+   "piling-machine",
+   "pile driving rig with vertical hammer",
+   "foundation drilling rig with tall mast",
+   "piling rig with impact hammer"
+  ],
+  [
+   "tower-crane",
+   "tall fixed crane with jib",
+   "construction crane with horizontal arm",
+   "tower crane with counter-jib"
+  ]
+ ],
+ "2024-frc": [
+  [
+   "black_robot",
+   "black robot",
+   "dark robotic device",
+   "black mechanical unit"
+  ],
+  [
+   "blue_display",
+   "blue screen",
+   "blue display panel",
+   "blue monitor"
+  ],
+  [
+   "blue_robot",
+   "blue robot",
+   "blue robotic device",
+   "azure robot"
+  ],
+  [
+   "note",
+   "single sticky note",
+   "yellow paper note",
+   "small paper label"
+  ],
+  [
+   "notes",
+   "multiple sticky notes",
+   "stack of paper notes",
+   "cluster of notes"
+  ],
+  [
+   "red_display",
+   "red screen",
+   "red display panel",
+   "red monitor"
+  ],
+  [
+   "red_robot",
+   "red robot",
+   "red robotic device",
+   "crimson robot"
+  ],
+  [
+   "speaker_blue",
+   "blue speaker",
+   "blue loudspeaker",
+   "blue audio box"
+  ],
+  [
+   "speaker_red",
+   "red speaker",
+   "red loudspeaker",
+   "red audio box"
+  ],
+  [
+   "subwoofer_blue",
+   "blue subwoofer",
+   "large blue speaker",
+   "blue bass speaker"
+  ],
+  [
+   "subwoofer_red",
+   "red subwoofer",
+   "large red speaker",
+   "red bass speaker"
+  ]
+ ],
+ "into-the-vale": [
+  [
+   "Antlerless",
+   "deer without antlers",
+   "antlerless deer",
+   "female deer"
+  ],
+  [
+   "Antlers",
+   "deer antlers",
+   "branching antlers",
+   "bony antler rack"
+  ],
+  [
+   "Buck",
+   "male deer with antlers",
+   "antlered deer",
+   "buck with antlers"
+  ],
+  [
+   "Coyote",
+   "wild coyote",
+   "coyote canine",
+   "bushy tailed canine"
+  ],
+  [
+   "Human",
+   "standing person",
+   "human figure",
+   "upright human"
+  ],
+  [
+   "Raccoon",
+   "masked raccoon",
+   "ring tailed mammal",
+   "raccoon with mask"
+  ]
+ ],
+ "paper-parts": [
+  [
+   "author",
+   "writer name text",
+   "byline under title",
+   "author name line"
+  ],
+  [
+   "chapter",
+   "chapter heading text",
+   "large chapter title",
+   "chapter number heading"
+  ],
+  [
+   "equation",
+   "mathematical formula display",
+   "centered math equation",
+   "displayed formula block"
+  ],
+  [
+   "equation number",
+   "equation tag number",
+   "formula number right",
+   "equation identifier in parentheses"
+  ],
+  [
+   "figure",
+   "illustration image block",
+   "diagram in document",
+   "figure image"
+  ],
+  [
+   "figure caption",
+   "caption below figure",
+   "image description text",
+   "figure label underneath"
+  ],
+  [
+   "footnote",
+   "text at page bottom",
+   "footnote block bottom",
+   "note separated by line"
+  ],
+  [
+   "list of content heading",
+   "contents heading title",
+   "table of contents header",
+   "toc section title"
+  ],
+  [
+   "list of content text",
+   "contents list entries",
+   "toc chapter lines",
+   "contents item text"
+  ],
+  [
+   "page number",
+   "page corner number",
+   "footer page digit",
+   "page number at bottom"
+  ],
+  [
+   "paragraph",
+   "body text block",
+   "main text paragraph",
+   "text block lines"
+  ],
+  [
+   "reference text",
+   "bibliography entry text",
+   "reference list item",
+   "citation line in references"
+  ],
+  [
+   "section",
+   "section heading text",
+   "main section title",
+   "numbered section header"
+  ],
+  [
+   "subsection",
+   "subsection heading text",
+   "subheading title",
+   "secondary section header"
+  ],
+  [
+   "subsubsection",
+   "third level heading",
+   "sub subsubsection title",
+   "minor section title"
+  ],
+  [
+   "table",
+   "data table grid",
+   "tabular data block",
+   "table with cells"
+  ],
+  [
+   "table caption",
+   "caption above table",
+   "table title text",
+   "table description label"
+  ],
+  [
+   "table of contents text",
+   "toc entries with page numbers",
+   "contents lines with dots",
+   "table of contents body text"
+  ],
+  [
+   "title",
+   "document main title",
+   "title at top",
+   "main heading text"
+  ]
+ ],
+ "aerial-airport": [
+  [
+   "airplane",
+   "fixed-wing aircraft",
+   "passenger jet",
+   "commercial airliner"
+  ]
+ ],
+ "aerial-cows": [
+  [
+   "cow",
+   "horned bovine livestock",
+   "spotted black and white animal",
+   "grazing cattle in field"
+  ]
+ ],
+ "aerial-sheep": [
+  [
+   "sheep",
+   "woolly white farm animal",
+   "grazing animal with wool",
+   "four-legged woolly livestock"
+  ]
+ ],
+ "electric-pylon-detection-in-rsi": [
+  [
+   "pylon",
+   "orange traffic cone",
+   "road cone",
+   "construction cone"
+  ]
+ ],
+ "floating-waste": [
+  [
+   "bottle",
+   "container with narrow neck",
+   "capped cylindrical bottle",
+   "tall bottle with cap"
+  ],
+  [
+   "can",
+   "metal cylindrical can",
+   "aluminum beverage can",
+   "tin can with rim"
+  ],
+  [
+   "carton",
+   "paperboard milk carton",
+   "rectangular juice box",
+   "folded top carton"
+  ],
+  [
+   "paper",
+   "flat paper sheet",
+   "crumpled paper",
+   "newspaper page"
+  ],
+  [
+   "plastic",
+   "plastic shopping bag",
+   "clear plastic wrap",
+   "plastic film sheet"
+  ]
+ ],
+ "human-detection-in-floods": [
+  [
+   "human",
+   "human figure",
+   "standing person",
+   "upright human"
+  ],
+  [
+   "wind-sup-board",
+   "windsurfing board",
+   "board with sail",
+   "sailboard with mast"
+  ]
+ ],
+ "sssod": [
+  [
+   "plane",
+   "fixed-wing aircraft",
+   "airplane with wings",
+   "plane on tarmac"
+  ],
+  [
+   "ship",
+   "vessel in water",
+   "ship at sea",
+   "boat in harbor"
+  ]
+ ],
+ "uavdet-small": [
+  [
+   "bicycle",
+   "pedal bike",
+   "two wheeled cycle",
+   "human powered bicycle"
+  ],
+  [
+   "bus",
+   "large city bus",
+   "public transit bus",
+   "passenger transport bus"
+  ],
+  [
+   "car",
+   "private car",
+   "passenger automobile",
+   "four door car"
+  ],
+  [
+   "human",
+   "standing person",
+   "walking pedestrian",
+   "human figure"
+  ],
+  [
+   "motorbike",
+   "motorized bike",
+   "engine powered cycle",
+   "two wheeled motorbike"
+  ],
+  [
+   "truck",
+   "large cargo truck",
+   "freight transport truck",
+   "heavy goods vehicle"
+  ],
+  [
+   "van",
+   "enclosed cargo van",
+   "panel van",
+   "box shaped van"
+  ]
+ ],
+ "wildfire-smoke": [
+  [
+   "smoke",
+   "rising smoke plume",
+   "gray smoke cloud",
+   "white smoke haze"
+  ]
+ ],
+ "zebrasatasturias": [
+  [
+   "zebra-cross",
+   "pedestrian crosswalk markings",
+   "striped road crossing",
+   "white striped crosswalk"
+  ]
+ ],
+ "activity-diagrams": [
+  [
+   "action",
+   "rounded rectangle node",
+   "action box",
+   "rounded activity box"
+  ],
+  [
+   "activity",
+   "activity diagram frame",
+   "composite activity box",
+   "swimlane partition"
+  ],
+  [
+   "commeent",
+   "note with folded corner",
+   "comment box",
+   "annotation note"
+  ],
+  [
+   "control flow",
+   "directed arrow",
+   "flow edge",
+   "connecting arrow"
+  ],
+  [
+   "decision node",
+   "diamond shape",
+   "decision diamond",
+   "rhombus node"
+  ],
+  [
+   "final node",
+   "bullseye symbol",
+   "circle with filled center",
+   "final node ring"
+  ],
+  [
+   "fork",
+   "thick synchronization bar",
+   "fork bar",
+   "parallel split bar"
+  ],
+  [
+   "merge",
+   "thick join bar",
+   "merge synchronization bar",
+   "parallel merge bar"
+  ],
+  [
+   "merge node",
+   "merge diamond",
+   "converging diamond",
+   "diamond with multiple inputs"
+  ],
+  [
+   "object",
+   "object node rectangle",
+   "sharp cornered rectangle",
+   "object box"
+  ],
+  [
+   "start node",
+   "solid black circle",
+   "filled circle",
+   "initial node dot"
+  ],
+  [
+   "text",
+   "text label",
+   "written text",
+   "text annotation"
+  ]
+ ],
+ "all-elements": [
+  [
+   "Button",
+   "rectangular clickable button",
+   "push button control",
+   "clickable UI button"
+  ],
+  [
+   "Check box",
+   "empty square checkbox",
+   "unchecked square box",
+   "small empty checkbox"
+  ],
+  [
+   "Checked Radio button",
+   "filled radio circle",
+   "selected radio button",
+   "radio button with dot"
+  ],
+  [
+   "Checked box",
+   "square with checkmark",
+   "ticked checkbox",
+   "checked square box"
+  ],
+  [
+   "Dropdown box",
+   "dropdown field with arrow",
+   "rectangular dropdown control",
+   "combo box field"
+  ],
+  [
+   "Dropdown expand",
+   "expanded dropdown list",
+   "open dropdown menu",
+   "dropdown arrow button"
+  ],
+  [
+   "Icon",
+   "small graphical symbol",
+   "pictogram icon",
+   "small image button"
+  ],
+  [
+   "Radio button",
+   "empty radio circle",
+   "unselected radio button",
+   "small circle option"
+  ],
+  [
+   "Scroll bar",
+   "vertical scroll track",
+   "scrollbar slider",
+   "sliding scroll bar"
+  ],
+  [
+   "Text box",
+   "rectangular text field",
+   "text input box",
+   "editable text area"
+  ]
+ ],
+ "circuit-voltages": [
+  [
+   "IDC",
+   "ribbon cable connector",
+   "IDC pin header",
+   "insulation displacement connector"
+  ],
+  [
+   "R",
+   "color-banded resistor",
+   "SMD resistor chip",
+   "resistor component"
+  ],
+  [
+   "VDC",
+   "VDC test point",
+   "voltage test pad",
+   "printed VDC label"
+  ]
+ ],
+ "invoice-processing": [
+  [
+   "address",
+   "customer postal address",
+   "street and city text",
+   "mailing address block"
+  ],
+  [
+   "billto",
+   "bill to section",
+   "billing address label",
+   "recipient details block"
+  ],
+  [
+   "company",
+   "vendor name header",
+   "company logo text",
+   "business name at top"
+  ],
+  [
+   "date",
+   "invoice date line",
+   "issue date text",
+   "date field near top"
+  ],
+  [
+   "invoice_number",
+   "invoice number field",
+   "document reference number",
+   "invoice id text"
+  ],
+  [
+   "payment_info",
+   "bank details block",
+   "payment instructions text",
+   "remittance info section"
+  ],
+  [
+   "table",
+   "line items grid",
+   "itemized table",
+   "product list table"
+  ],
+  [
+   "total",
+   "grand total amount",
+   "total due line",
+   "final sum text"
+  ]
+ ],
+ "label-printing-defect-version-2": [
+  [
+   "Defect",
+   "surface damage",
+   "visible flaw",
+   "material blemish"
+  ],
+  [
+   "No Defect",
+   "clean surface",
+   "intact area",
+   "normal material"
+  ]
+ ],
+ "macro-segmentation": [
+  [
+   "Graphic",
+   "illuminated miniature",
+   "manuscript illustration",
+   "decorative drawing"
+  ],
+  [
+   "Graphic Decoration",
+   "ornamental border",
+   "decorative flourish",
+   "illuminated frame"
+  ],
+  [
+   "Graphic Head",
+   "decorative initial",
+   "illuminated capital",
+   "ornate heading"
+  ],
+  [
+   "Main Entry",
+   "main entry block",
+   "primary catalogue entry",
+   "main record text"
+  ],
+  [
+   "Main Entry Continued",
+   "continued entry text",
+   "entry continuation",
+   "overflow text block"
+  ],
+  [
+   "Main Head",
+   "entry heading",
+   "main title",
+   "section header"
+  ],
+  [
+   "Main List",
+   "enumerated list",
+   "text list items",
+   "numbered list"
+  ],
+  [
+   "Main Paragraph",
+   "body paragraph",
+   "prose text",
+   "text paragraph"
+  ],
+  [
+   "Main Paragraph Catalogue Description",
+   "catalogue description",
+   "descriptive paragraph",
+   "item description text"
+  ],
+  [
+   "Margin Text Manuscript Addendum",
+   "marginal addendum",
+   "margin annotation",
+   "handwritten addition"
+  ],
+  [
+   "Margin Text Note",
+   "marginal note",
+   "margin comment",
+   "brief side note"
+  ],
+  [
+   "Numbering",
+   "page number",
+   "folio number",
+   "item number"
+  ],
+  [
+   "Running Title",
+   "running header",
+   "page top title",
+   "repeated title"
+  ],
+  [
+   "Stamp",
+   "ink stamp",
+   "rubber stamp",
+   "official seal"
+  ],
+  [
+   "Stamp Sticker",
+   "adhesive stamp",
+   "sticker label",
+   "pasted label"
+  ],
+  [
+   "Title Page",
+   "front page",
+   "cover page",
+   "title sheet"
+  ]
+ ],
+ "signatures": [
+  [
+   "signature",
+   "handwritten signature",
+   "ink scribble",
+   "pen autograph"
+  ]
+ ],
+ "speech-bubbles-detection": [
+  [
+   "Elipse",
+   "oval shape",
+   "elliptical outline",
+   "elongated circle"
+  ],
+  [
+   "cloude",
+   "fluffy cloud",
+   "puffy white cloud",
+   "soft cloud shape"
+  ],
+  [
+   "other",
+   "miscellaneous object",
+   "unidentified item",
+   "unspecified object"
+  ],
+  [
+   "rectangle",
+   "rectangular shape",
+   "box outline",
+   "flat rectangle"
+  ],
+  [
+   "sea_uchirin",
+   "sea urchin",
+   "spiky ball",
+   "ball of spikes"
+  ],
+  [
+   "thorn",
+   "sharp thorn",
+   "pointed spike",
+   "prickly spine"
+  ]
+ ],
+ "wine-labels": [
+  [
+   "AlcoholPercentage",
+   "alcohol percentage text",
+   "ABV percent number",
+   "alcohol by volume label"
+  ],
+  [
+   "Appellation AOC DOC AVARegion",
+   "appellation region text",
+   "wine region designation",
+   "controlled origin label"
+  ],
+  [
+   "Appellation QualityLevel",
+   "quality level text",
+   "cru classification label",
+   "wine grade designation"
+  ],
+  [
+   "CountryCountry",
+   "country name text",
+   "origin country label",
+   "made in country"
+  ],
+  [
+   "Distinct Logo",
+   "winery logo emblem",
+   "brand logo mark",
+   "producer emblem graphic"
+  ],
+  [
+   "Established YearYear",
+   "establishment year text",
+   "founding year stamp",
+   "winery founded year"
+  ],
+  [
+   "Maker-Name",
+   "winery name text",
+   "producer name label",
+   "maker brand name"
+  ],
+  [
+   "Sustainable",
+   "sustainability badge mark",
+   "organic certification logo",
+   "eco-friendly label stamp"
+  ],
+  [
+   "Sweetness-Brut-SecSweetness-Brut-Sec",
+   "sweetness level text",
+   "dosage level label",
+   "sweetness grade text"
+  ],
+  [
+   "TypeWine Type",
+   "wine type text",
+   "wine category label",
+   "wine style designation"
+  ],
+  [
+   "VintageYear",
+   "vintage year text",
+   "harvest year number",
+   "wine vintage date"
+  ]
+ ],
+ "aquarium-combined": [
+  [
+   "fish",
+   "small swimming fish",
+   "scaled underwater fish",
+   "finned sea animal"
+  ],
+  [
+   "jellyfish",
+   "translucent bell shaped creature",
+   "drifting jellyfish with tentacles",
+   "glowing sea jelly"
+  ],
+  [
+   "penguin",
+   "black and white flightless bird",
+   "upright tuxedo bird",
+   "bird standing on ice"
+  ],
+  [
+   "puffin",
+   "seabird with colorful triangular beak",
+   "seabird with orange beak",
+   "small bird with large beak"
+  ],
+  [
+   "shark",
+   "large gray predatory fish",
+   "fish with prominent dorsal fin",
+   "torpedo shaped sea hunter"
+  ],
+  [
+   "starfish",
+   "star shaped sea creature",
+   "five armed echinoderm",
+   "spiny orange sea star"
+  ],
+  [
+   "stingray",
+   "flat diamond shaped ray",
+   "winged flat fish with tail",
+   "bottom dwelling flat ray"
+  ]
+ ],
+ "bees": [
+  [
+   "bees",
+   "honey bee",
+   "yellow and black striped insect",
+   "flying striped insect"
+  ]
+ ],
+ "deepfruits": [
+  [
+   "Mango",
+   "ripe yellow mango",
+   "green mango fruit",
+   "red and yellow mango"
+  ]
+ ],
+ "exploratorium-daphnia": [
+  [
+   "Antenna",
+   "branched swimming appendage",
+   "large feathery antenna",
+   "branched head limb"
+  ],
+  [
+   "Baby",
+   "developed juvenile in pouch",
+   "small baby attached to body",
+   "young offspring in chamber"
+  ],
+  [
+   "Brain",
+   "small cerebral ganglion",
+   "tiny neural cluster near eye",
+   "brain mass above gut"
+  ],
+  [
+   "Digestive System",
+   "tubular digestive tract",
+   "gut tube",
+   "intestinal canal"
+  ],
+  [
+   "Egg",
+   "round egg in pouch",
+   "spherical dormant egg",
+   "egg in brood chamber"
+  ],
+  [
+   "Eye",
+   "single black compound eye",
+   "dark pigmented eye spot",
+   "prominent compound eye"
+  ],
+  [
+   "Heart",
+   "beating dorsal heart",
+   "pulsating heart sac",
+   "dorsal pumping organ"
+  ],
+  [
+   "Legs",
+   "small thoracic legs",
+   "feeding limb pairs",
+   "tiny appendages"
+  ],
+  [
+   "Microplastic Bead",
+   "tiny spherical plastic bead",
+   "round microplastic particle",
+   "small plastic sphere"
+  ],
+  [
+   "Plastic fiber",
+   "thin plastic filament",
+   "elongated plastic strand",
+   "fibrous plastic thread"
+  ],
+  [
+   "Spirulina",
+   "spiral blue-green algae",
+   "helical green filament",
+   "coiled algal strand"
+  ],
+  [
+   "Tail Spike",
+   "posterior tail spine",
+   "pointed rear projection",
+   "sharp tail tip"
+  ],
+  [
+   "algae",
+   "green algal cell",
+   "microscopic green algae",
+   "algal cluster"
+  ]
+ ],
+ "grapes-5": [
+  [
+   "grapes",
+   "bunch of grapes",
+   "grape cluster",
+   "grapes on vine"
+  ],
+  [
+   "packing",
+   "cardboard box",
+   "packing crate",
+   "plastic container"
+  ]
+ ],
+ "grass-weeds": [
+  [
+   "ridderzuring",
+   "broad-leaved dock plant",
+   "large green weed leaves",
+   "dock weed with red stems"
+  ]
+ ],
+ "gwhd2021": [
+  [
+   "Wheat Head",
+   "wheat spike",
+   "wheat ear",
+   "head of wheat"
+  ]
+ ],
+ "jellyfish": [
+  [
+   "Jellyfish",
+   "translucent bell-shaped creature",
+   "gelatinous marine invertebrate",
+   "sea jelly with tentacles"
+  ]
+ ],
+ "marine-sharks": [
+  [
+   "boat",
+   "floating vessel",
+   "small watercraft",
+   "marine vessel"
+  ],
+  [
+   "person",
+   "person in water",
+   "swimming human",
+   "human figure"
+  ],
+  [
+   "sealion",
+   "sea lion",
+   "marine mammal",
+   "flippered creature"
+  ],
+  [
+   "shark",
+   "shark fin",
+   "large predatory fish",
+   "gray shark"
+  ]
+ ],
+ "orgharvest": [
+  [
+   "Unripe",
+   "unripe fruit",
+   "green unripe produce",
+   "unripe crop"
+  ],
+  [
+   "harvest",
+   "harvested crops",
+   "pile of harvested produce",
+   "harvested fruit"
+  ]
+ ],
+ "peixos-fish": [
+  [
+   "peix",
+   "whole fish",
+   "fish body",
+   "raw fish"
+  ],
+  [
+   "taca",
+   "dark spot",
+   "fish stain",
+   "blemish on fish"
+  ]
+ ],
+ "penguin-finder-seg": [
+  [
+   "Penguin",
+   "black and white bird",
+   "flightless seabird",
+   "upright aquatic bird"
+  ]
+ ],
+ "pig-detection": [
+  [
+   "Berkshire",
+   "black pig with white feet",
+   "black swine with white face",
+   "black pig white legs and snout"
+  ],
+  [
+   "Duroc",
+   "reddish brown pig",
+   "red pig with floppy ears",
+   "solid red brown swine"
+  ],
+  [
+   "Landrace",
+   "white pig with long ears",
+   "white pig with long body",
+   "white swine large floppy ears"
+  ],
+  [
+   "Pietrain",
+   "black and white spotted pig",
+   "spotted pig with black patches",
+   "patchy black and white swine"
+  ]
+ ],
+ "roboflow-trained-dataset": [
+  [
+   "Bobcat",
+   "wild cat with tufted ears",
+   "spotted feline with short tail",
+   "medium-sized lynx-like cat"
+  ],
+  [
+   "Cattle",
+   "domestic cow in field",
+   "large grazing bovine",
+   "pasture livestock animal"
+  ],
+  [
+   "Ocelot",
+   "small spotted cat with long tail",
+   "rosette-patterned wild feline",
+   "long-tailed spotted cat"
+  ],
+  [
+   "Opossum",
+   "gray marsupial with pointed face",
+   "hairless-tailed mammal with white face",
+   "rat-like nocturnal marsupial"
+  ]
+ ],
+ "sea-cucumbers-new-tiles": [
+  [
+   "Sea Cucumber",
+   "elongated soft sea creature",
+   "cucumber-shaped marine animal",
+   "leathery sea worm"
+  ]
+ ],
+ "thermal-cheetah": [
+  [
+   "cheetah",
+   "spotted wild cat",
+   "tan cat with black spots",
+   "slender feline with tear marks"
+  ]
+ ],
+ "tomatoes-2": [
+  [
+   "green tomatoes",
+   "unripe tomatoes",
+   "green unripe tomatoes",
+   "firm green tomatoes"
+  ],
+  [
+   "red tomatoes",
+   "ripe tomatoes",
+   "red ripe tomatoes",
+   "mature red tomatoes"
+  ]
+ ],
+ "trail-camera": [
+  [
+   "Deer",
+   "antlered deer",
+   "wild deer",
+   "deer with antlers"
+  ],
+  [
+   "Hog",
+   "wild boar",
+   "tusked pig",
+   "stocky hog"
+  ]
+ ],
+ "underwater-objects": [
+  [
+   "echinus",
+   "spiky round sea urchin",
+   "round ball with spines",
+   "spiny spherical creature"
+  ],
+  [
+   "holothurian",
+   "elongated soft sea cucumber",
+   "cucumber shaped sea animal",
+   "soft cylindrical sea creature"
+  ],
+  [
+   "scallop",
+   "fan shaped seashell",
+   "ribbed bivalve shell",
+   "scallop shell with ridges"
+  ],
+  [
+   "starfish",
+   "five armed sea star",
+   "star shaped marine animal",
+   "five pointed sea creature"
+  ],
+  [
+   "waterweeds",
+   "leafy underwater seaweed",
+   "green aquatic plant fronds",
+   "wavy seaweed leaves"
+  ]
+ ],
+ "varroa-mites-detection--test-set": [
+  [
+   "varroa_mite",
+   "reddish brown oval mite",
+   "small mite on bee",
+   "tiny brown bee parasite"
+  ]
+ ],
+ "wb-prova": [
+  [
+   "Adult",
+   "adult pig",
+   "grown swine",
+   "mature hog"
+  ],
+  [
+   "Juvenile",
+   "young pig",
+   "adolescent pig",
+   "juvenile swine"
+  ],
+  [
+   "Piglet",
+   "baby pig",
+   "newborn pig",
+   "tiny pig"
+  ]
+ ],
+ "weeds4": [
+  [
+   "Billygoat weed",
+   "soft hairy broadleaf weed",
+   "small white fluffy flowers",
+   "fuzzy heart-shaped green leaves"
+  ],
+  [
+   "Carrots",
+   "feathery green carrot foliage",
+   "fine divided green leaves",
+   "carrot plant with lacy tops"
+  ],
+  [
+   "Cynodon dactylon",
+   "low growing fine grass",
+   "thin blades forming a mat",
+   "grass with finger-like seed heads"
+  ],
+  [
+   "Dandelion",
+   "yellow flower on hollow stem",
+   "white puffball seed head",
+   "jagged leaves in a rosette"
+  ],
+  [
+   "Large crabgrass",
+   "coarse grass with wide blades",
+   "sprawling weed with reddish stems",
+   "grass with radiating spiky seed heads"
+  ]
+ ],
+ "-grccs": [
+  [
+   "hammer",
+   "claw hammer tool",
+   "metal head with handle",
+   "handheld striking tool"
+  ],
+  [
+   "hanger bar",
+   "horizontal metal rod",
+   "clothes hanger bar",
+   "long cylindrical rail"
+  ],
+  [
+   "hook",
+   "curved metal hook",
+   "J hook fastener",
+   "small hanging hook"
+  ],
+  [
+   "pedestal",
+   "short support column",
+   "low display stand",
+   "base support pedestal"
+  ],
+  [
+   "pillar",
+   "tall support column",
+   "vertical structural pillar",
+   "round vertical post"
+  ],
+  [
+   "pillar with bracket",
+   "pillar with side bracket",
+   "column with arm bracket",
+   "bracketed support pillar"
+  ],
+  [
+   "safety joint",
+   "metal joint connector",
+   "safety coupling piece",
+   "locking joint clamp"
+  ]
+ ],
+ "13-lkc01": [
+  [
+   "Corner-spalling",
+   "chipped concrete corner",
+   "broken concrete corner",
+   "spalled concrete edge"
+  ]
+ ],
+ "aircraft-turnaround-dataset": [
+  [
+   "Aircraft",
+   "airplane on tarmac",
+   "parked commercial jet",
+   "passenger airplane"
+  ],
+  [
+   "Cargo Loading Equipment",
+   "cargo loader vehicle",
+   "belt loader at aircraft",
+   "freight loading platform truck"
+  ],
+  [
+   "Connected Bridge",
+   "jet bridge attached to door",
+   "passenger boarding bridge",
+   "enclosed jetway connected to plane"
+  ],
+  [
+   "Connected Catering Truck",
+   "catering truck at aircraft door",
+   "airline food service vehicle",
+   "catering lift truck connected"
+  ],
+  [
+   "Connected Pushback Tug",
+   "pushback tug at nose gear",
+   "aircraft tow tractor",
+   "tug vehicle pushing airplane"
+  ]
+ ],
+ "asphaltdistressdetection": [
+  [
+   "Alligator crack",
+   "interconnected crack network",
+   "crocodile skin pattern cracks",
+   "web of small cracks"
+  ],
+  [
+   "Longitudinal crack",
+   "crack parallel to road edge",
+   "lengthwise crack in lane",
+   "crack running with traffic"
+  ],
+  [
+   "Oblique crack",
+   "diagonal crack in pavement",
+   "slanted fissure in asphalt",
+   "angled crack across road"
+  ],
+  [
+   "Pothole",
+   "hole in road surface",
+   "depression in asphalt",
+   "cavity in pavement"
+  ],
+  [
+   "Repair",
+   "asphalt patch on road",
+   "patched section of pavement",
+   "dark repair patch"
+  ],
+  [
+   "Transverse crack",
+   "crack perpendicular to road",
+   "crosswise crack in lane",
+   "crack across road width"
+  ]
+ ],
+ "cable-damage": [
+  [
+   "break",
+   "gap in storm clouds",
+   "break in cloud cover",
+   "sunlight through clouds"
+  ],
+  [
+   "thunderbolt",
+   "lightning bolt",
+   "jagged lightning strike",
+   "flash of lightning"
+  ]
+ ],
+ "conveyor-t-shirts": [
+  [
+   "T-shirt",
+   "short-sleeved shirt",
+   "casual cotton tee",
+   "crew neck top"
+  ]
+ ],
+ "dataconvert": [
+  [
+   "Normal Panel",
+   "intact panel surface",
+   "undamaged panel",
+   "pristine panel"
+  ]
+ ],
+ "deeppcb": [
+  [
+   "copper",
+   "exposed copper area",
+   "bare copper pad",
+   "visible copper trace"
+  ],
+  [
+   "mousebite",
+   "notched edge of trace",
+   "semicircular notch in trace",
+   "edge notch on copper"
+  ],
+  [
+   "open",
+   "gap in copper trace",
+   "broken trace ends",
+   "open circuit gap"
+  ],
+  [
+   "pin-hole",
+   "tiny hole in pad",
+   "pinhole in copper pad",
+   "small hole in trace"
+  ],
+  [
+   "short",
+   "bridge between adjacent traces",
+   "shorted traces",
+   "unintended trace connection"
+  ],
+  [
+   "spur",
+   "pointed protrusion from trace",
+   "copper spur on edge",
+   "sharp spike on trace"
+  ]
+ ],
+ "defect-detection": [
+  [
+   "defective fishplate",
+   "cracked rail joint plate",
+   "damaged metal plate joining rails",
+   "corroded fishplate on track"
+  ],
+  [
+   "fastener",
+   "metal bolt on fishplate",
+   "rail fastening clip",
+   "track bolt head"
+  ],
+  [
+   "missing fastener",
+   "empty bolt hole on rail",
+   "gap where fastener should be",
+   "missing bolt location on plate"
+  ],
+  [
+   "non defective fishplate",
+   "intact rail joint plate",
+   "undamaged metal plate on rail",
+   "smooth fishplate without damage"
+  ]
+ ],
+ "fruitjes": [
+  [
+   "Later beoordelen",
+   "damaged vegetable",
+   "rotten produce",
+   "bruised root"
+  ],
+  [
+   "Pastinaak",
+   "pale parsnip",
+   "cream-colored root",
+   "parsnip root"
+  ],
+  [
+   "Pastinaak half op beeld",
+   "parsnip at edge",
+   "partial parsnip",
+   "half parsnip in frame"
+  ],
+  [
+   "Peen",
+   "orange carrot",
+   "whole carrot",
+   "carrot root"
+  ],
+  [
+   "Wortel",
+   "root piece",
+   "broken root",
+   "root fragment"
+  ],
+  [
+   "Wortel half op beeld",
+   "root piece at edge",
+   "partial root piece",
+   "half root at border"
+  ],
+  [
+   "trash",
+   "garbage piece",
+   "waste debris",
+   "trash fragment"
+  ]
+ ],
+ "infraredimageofpowerequipment": [
+  [
+   "arrester",
+   "surge arrester",
+   "lightning arrester",
+   "stacked disc arrester"
+  ],
+  [
+   "breaker",
+   "circuit breaker",
+   "high voltage breaker",
+   "breaker with bushings"
+  ],
+  [
+   "bushing",
+   "porcelain bushing",
+   "ribbed electrical bushing",
+   "cylindrical bushing"
+  ],
+  [
+   "clamp",
+   "wire clamp",
+   "connector clamp",
+   "metal hardware clamp"
+  ],
+  [
+   "current-transformer",
+   "current transformer",
+   "toroidal current transformer",
+   "donut shaped transformer"
+  ],
+  [
+   "disconnector",
+   "disconnect switch",
+   "isolator switch",
+   "switch with metal arms"
+  ],
+  [
+   "disconnector2",
+   "pantograph disconnector",
+   "scissor type switch",
+   "double arm disconnector"
+  ],
+  [
+   "insulator",
+   "insulator string",
+   "disc insulator stack",
+   "porcelain insulator"
+  ],
+  [
+   "transformer",
+   "power transformer",
+   "substation transformer",
+   "large transformer tank"
+  ]
+ ],
+ "ism-band-packet-detection": [
+  [
+   "bluetooth",
+   "bluetooth headset",
+   "wireless earbuds",
+   "bluetooth speaker"
+  ],
+  [
+   "drone",
+   "quadcopter drone",
+   "flying camera drone",
+   "UAV aircraft"
+  ],
+  [
+   "weak_bluetooth",
+   "distant bluetooth device",
+   "small bluetooth tracker",
+   "faint wireless gadget"
+  ]
+ ],
+ "l10ul502": [
+  [
+   "Rail Crack",
+   "crack in steel rail",
+   "fracture in rail metal",
+   "split in rail head"
+  ],
+  [
+   "Rail Screw Break",
+   "broken rail fastening bolt",
+   "snapped screw in rail clip",
+   "broken spike in track"
+  ],
+  [
+   "Rail Surface Break",
+   "surface damage on rail head",
+   "spall on rail surface",
+   "break in rail running surface"
+  ],
+  [
+   "Splice Bar",
+   "metal rail joint plate",
+   "steel fishplate between rails",
+   "rail splice connector"
+  ],
+  [
+   "Splice Bar Missing Screw",
+   "rail joint with missing bolt",
+   "splice plate with empty hole",
+   "joint bar missing fastener"
+  ],
+  [
+   "Wood Crossties Break",
+   "cracked wooden railroad tie",
+   "broken timber sleeper",
+   "split wood crosstie"
+  ],
+  [
+   "e-Clip Break",
+   "broken elastic rail clip",
+   "snapped e-shaped fastener",
+   "fractured spring clip"
+  ],
+  [
+   "e-Clip Covered",
+   "covered rail fastening clip",
+   "hidden e-clip in ballast",
+   "obscured spring clip"
+  ]
+ ],
+ "needle-base-tip-min-max": [
+  [
+   "center",
+   "gauge center hub",
+   "dial pivot point",
+   "meter center dot"
+  ],
+  [
+   "max",
+   "maximum scale marking",
+   "highest gauge mark",
+   "max value indicator"
+  ],
+  [
+   "meter",
+   "analog gauge face",
+   "round dial meter",
+   "instrument panel gauge"
+  ],
+  [
+   "min",
+   "minimum scale marking",
+   "lowest gauge mark",
+   "min value indicator"
+  ],
+  [
+   "pointer tip",
+   "needle tip",
+   "pointer end point",
+   "gauge needle tip"
+  ]
+ ],
+ "recode-waste": [
+  [
+   "aggregate",
+   "pile of gravel",
+   "crushed stone rubble",
+   "rocky debris pile"
+  ],
+  [
+   "cardboard",
+   "flattened cardboard box",
+   "corrugated paper sheet",
+   "brown cardboard packaging"
+  ],
+  [
+   "hard plastic",
+   "rigid plastic bottle",
+   "hard plastic container",
+   "stiff plastic tub"
+  ],
+  [
+   "metal",
+   "aluminum beverage can",
+   "scrap metal piece",
+   "shiny metal object"
+  ],
+  [
+   "soft plastic",
+   "crumpled plastic bag",
+   "plastic film wrap",
+   "flexible plastic sheet"
+  ],
+  [
+   "timber",
+   "wooden plank",
+   "sawn lumber piece",
+   "wood board with grain"
+  ]
+ ],
+ "screwdetectclassification": [
+  [
+   "Hex Washer Screw",
+   "hex head screw with washer",
+   "flanged hex screw",
+   "hex screw with integrated flange"
+  ],
+  [
+   "Hexagonal Bolt",
+   "hex head bolt",
+   "six sided head bolt",
+   "plain hex head fastener"
+  ],
+  [
+   "Philips Screw",
+   "cross head screw",
+   "screw with cross recess",
+   "phillips drive screw"
+  ],
+  [
+   "Pozidriv Screw",
+   "cross head screw with lines",
+   "screw with cross and radial marks",
+   "pozidriv cross screw"
+  ],
+  [
+   "Torx Screw",
+   "star head screw",
+   "torx star screw",
+   "six point star screw"
+  ]
+ ],
+ "smd-components": [
+  [
+   "Capacitor",
+   "cylindrical electronic component",
+   "small cylinder on circuit board",
+   "electrolytic capacitor body"
+  ],
+  [
+   "Capacitor Footprint",
+   "two circular solder pads",
+   "capacitor land pattern",
+   "round copper pad pair"
+  ],
+  [
+   "IC Bottom",
+   "IC underside with pins",
+   "integrated circuit bottom view",
+   "chip leads from below"
+  ],
+  [
+   "IC Footprint",
+   "rectangular array of solder pads",
+   "IC land pattern grid",
+   "grid of rectangular pads"
+  ],
+  [
+   "IC Top",
+   "black rectangular integrated circuit",
+   "IC chip top surface",
+   "rectangular black chip"
+  ],
+  [
+   "LED Bottom",
+   "LED component underside",
+   "light emitting diode bottom",
+   "diode leads from below"
+  ],
+  [
+   "LED Footprint",
+   "two solder pads for LED",
+   "LED land pattern",
+   "pair of diode pads"
+  ],
+  [
+   "LED Top",
+   "small dome-shaped LED",
+   "LED top view",
+   "light emitting diode from above"
+  ],
+  [
+   "Resistor Bottom",
+   "resistor underside view",
+   "resistor bottom surface",
+   "resistor leads from below"
+  ],
+  [
+   "Resistor Footprint",
+   "two rectangular solder pads",
+   "resistor land pattern",
+   "rectangular copper pad pair"
+  ],
+  [
+   "Resistor Top",
+   "small banded resistor",
+   "resistor top view",
+   "cylindrical resistor with bands"
+  ]
+ ],
+ "truck-movement": [
+  [
+   "otr_chassis_loaded",
+   "container on chassis",
+   "loaded trailer frame",
+   "chassis with cargo box"
+  ],
+  [
+   "otr_chassis_unloaded",
+   "empty trailer chassis",
+   "bare chassis frame",
+   "unloaded container trailer"
+  ],
+  [
+   "otr_chassis_working",
+   "moving chassis trailer",
+   "chassis in operation",
+   "active trailer chassis"
+  ],
+  [
+   "person",
+   "human person",
+   "worker standing",
+   "individual on site"
+  ],
+  [
+   "stacker",
+   "reach stacker",
+   "container stacker machine",
+   "stacking vehicle"
+  ]
+ ],
+ "tube": [
+  [
+   "15ml_cap",
+   "medium plastic screw cap",
+   "standard ribbed tube cap",
+   "medium tube cap"
+  ],
+  [
+   "15ml_tube",
+   "medium conical plastic tube",
+   "clear graduated lab tube",
+   "plastic tube with conical bottom"
+  ],
+  [
+   "50ml_cap",
+   "large plastic screw cap",
+   "big ribbed tube cap",
+   "large tube cap"
+  ],
+  [
+   "50ml_tube",
+   "large conical plastic tube",
+   "big clear centrifuge tube",
+   "tall graduated lab tube"
+  ],
+  [
+   "5ml_cap",
+   "small plastic screw cap",
+   "tiny ribbed tube cap",
+   "small tube cap"
+  ]
+ ],
+ "water-meter": [
+  [
+   "0",
+   "oval ring",
+   "closed circular loop",
+   "hollow circle"
+  ],
+  [
+   "1",
+   "vertical straight line",
+   "single upright stroke",
+   "thin vertical bar"
+  ],
+  [
+   "2",
+   "curved top with diagonal base",
+   "swan neck shape",
+   "zigzag curved line"
+  ],
+  [
+   "3",
+   "two right-facing curves",
+   "double bump shape",
+   "sideways heart outline"
+  ],
+  [
+   "4",
+   "angular cross shape",
+   "triangle with vertical stem",
+   "open top with crossbar"
+  ],
+  [
+   "5",
+   "top bar with lower curve",
+   "flag shape",
+   "s-curve with horizontal top"
+  ],
+  [
+   "6",
+   "loop with upward tail",
+   "spiral with stem",
+   "curled circle with line"
+  ],
+  [
+   "7",
+   "top horizontal with diagonal",
+   "inverted L shape",
+   "angled roof line"
+  ],
+  [
+   "8",
+   "two stacked circles",
+   "figure eight shape",
+   "double loop"
+  ],
+  [
+   "9",
+   "circle with descending tail",
+   "inverted loop with stem",
+   "balloon with string"
+  ]
+ ],
+ "wheel-defect-detection": [
+  [
+   "Cracks-Scratches",
+   "linear surface crack",
+   "thin scratch line",
+   "hairline fracture"
+  ],
+  [
+   "Discoloration",
+   "stained patch",
+   "dark discolored spot",
+   "color variation area"
+  ],
+  [
+   "Shelling",
+   "flaking surface layer",
+   "peeling patch",
+   "spalled area"
+  ],
+  [
+   "Wheel",
+   "wheel rut",
+   "tire track depression",
+   "asphalt rut"
+  ]
+ ],
+ "canalstenosis": [
+  [
+   "L1-L2",
+   "uppermost lumbar disc space",
+   "top intervertebral gap in lumbar spine",
+   "disc space below first lumbar vertebra"
+  ],
+  [
+   "L2-L3",
+   "upper lumbar disc space",
+   "second lumbar intervertebral level",
+   "disc gap in upper lumbar spine"
+  ],
+  [
+   "L3-L4",
+   "mid lumbar disc space",
+   "middle lumbar intervertebral level",
+   "central lumbar disc gap"
+  ],
+  [
+   "L4-L5",
+   "lower lumbar disc space",
+   "fourth lumbar intervertebral level",
+   "disc gap in lower lumbar spine"
+  ],
+  [
+   "L5-S1",
+   "lumbosacral disc space",
+   "lowest lumbar intervertebral gap",
+   "disc space above sacrum"
+  ]
+ ],
+ "crystal-clean-brain-tumors-mri-dataset": [
+  [
+   "brain",
+   "brain tissue",
+   "cerebral matter",
+   "soft tissue inside skull"
+  ],
+  [
+   "glioma",
+   "irregular tumor inside brain tissue",
+   "infiltrative mass within cerebral matter",
+   "heterogeneous lesion in brain"
+  ],
+  [
+   "meningioma",
+   "round tumor on brain surface",
+   "well defined mass at brain edge",
+   "tumor attached to inner skull"
+  ],
+  [
+   "pitiutary",
+   "mass in sella turcica",
+   "tumor at center of skull base",
+   "pituitary gland enlargement"
+  ]
+ ],
+ "dentalai": [
+  [
+   "Cavity",
+   "dark decay spot on tooth",
+   "carious lesion in enamel",
+   "hole in tooth surface"
+  ],
+  [
+   "Fillings",
+   "metallic restoration in tooth",
+   "tooth-colored filling patch",
+   "dental filling material"
+  ],
+  [
+   "Impacted Tooth",
+   "unerupted tooth in jaw",
+   "tooth trapped under gum",
+   "angled wisdom tooth"
+  ],
+  [
+   "Implant",
+   "metal screw in jawbone",
+   "titanium dental implant post",
+   "artificial tooth root screw"
+  ]
+ ],
+ "inbreast": [
+  [
+   "Breast Mass",
+   "bright white mass",
+   "dense breast opacity",
+   "abnormal tissue lump"
+  ]
+ ],
+ "liver-disease": [
+  [
+   "ballooning",
+   "swollen hepatocyte with pale cytoplasm",
+   "enlarged liver cell",
+   "ballooned cell with rarefied cytoplasm"
+  ],
+  [
+   "fibrosis",
+   "fibrous scar tissue band",
+   "pink collagen strand",
+   "dense fibrous connective tissue"
+  ],
+  [
+   "inflammation",
+   "inflammatory cell infiltrate",
+   "cluster of dark immune nuclei",
+   "dense collection of lymphocytes"
+  ],
+  [
+   "steatosis",
+   "clear fat vacuole in cell",
+   "lipid droplet in hepatocyte",
+   "empty vacuole in liver cell"
+  ]
+ ],
+ "nih-xray": [
+  [
+   "Atelectasis",
+   "lobar volume loss",
+   "linear basal opacity",
+   "subsegmental lung collapse"
+  ],
+  [
+   "Cardiomegaly",
+   "enlarged heart shadow",
+   "oversized cardiac silhouette",
+   "large heart outline"
+  ],
+  [
+   "Effusion",
+   "fluid at lung base",
+   "blunted costophrenic angle",
+   "pleural fluid meniscus"
+  ],
+  [
+   "Infiltrate",
+   "patchy lung opacity",
+   "hazy ill-defined density",
+   "fluffy lung patch"
+  ],
+  [
+   "Mass",
+   "large round lung lesion",
+   "big focal opacity",
+   "large well-defined opacity"
+  ],
+  [
+   "Nodule",
+   "small round lung spot",
+   "tiny circular opacity",
+   "small pulmonary lesion"
+  ],
+  [
+   "Pneumonia",
+   "dense lobar consolidation",
+   "consolidated lung segment",
+   "dense lung infection area"
+  ],
+  [
+   "Pneumothorax",
+   "visible pleural line",
+   "dark rim outside lung",
+   "air outside lung edge"
+  ]
+ ],
+ "spinefrxnormalvindr": [
+  [
+   "Osteophytes",
+   "bony spur on vertebra",
+   "bone outgrowth at edge",
+   "sharp bony projection"
+  ],
+  [
+   "Surgical implant",
+   "metal spinal hardware",
+   "surgical screws and rods",
+   "metallic fixation device"
+  ],
+  [
+   "Vertebral collapse",
+   "compressed vertebral body",
+   "wedged spinal vertebra",
+   "flattened bone segment"
+  ]
+ ],
+ "stomata-cells": [
+  [
+   "close",
+   "shut door",
+   "closed lid",
+   "clenched hand"
+  ],
+  [
+   "open",
+   "open door",
+   "ajar lid",
+   "open hand"
+  ]
+ ],
+ "train": [
+  [
+   "black stain",
+   "dark spot on tooth",
+   "black discoloration patch",
+   "dark area on enamel"
+  ],
+  [
+   "decayed tooth",
+   "tooth with cavity",
+   "damaged tooth with hole",
+   "carious tooth lesion"
+  ]
+ ],
+ "urine-analysis1": [
+  [
+   "cast",
+   "cylindrical urinary cast",
+   "tube-shaped microscopic structure",
+   "elongated cylindrical object"
+  ],
+  [
+   "epith",
+   "flat epithelial cell",
+   "irregular polygonal cell",
+   "squamous epithelial cell"
+  ],
+  [
+   "eryth",
+   "small round red blood cell",
+   "biconcave disc cell",
+   "round pale erythrocyte"
+  ],
+  [
+   "leuko",
+   "round white blood cell",
+   "granular leukocyte cell",
+   "lobed nucleus white cell"
+  ],
+  [
+   "mycete",
+   "oval yeast cell",
+   "budding fungal cell",
+   "round fungal spore"
+  ]
+ ],
+ "x-ray-id": [
+  [
+   "DIP",
+   "fingertip joint",
+   "distal finger joint",
+   "joint near fingernail"
+  ],
+  [
+   "MCP",
+   "knuckle at finger base",
+   "finger base joint",
+   "metacarpophalangeal joint"
+  ],
+  [
+   "PIP",
+   "middle finger joint",
+   "proximal finger joint",
+   "central finger knuckle"
+  ],
+  [
+   "Radius",
+   "forearm bone on thumb side",
+   "lateral forearm bone",
+   "radius bone"
+  ],
+  [
+   "Ulna",
+   "forearm bone on pinky side",
+   "medial forearm bone",
+   "ulna bone"
+  ],
+  [
+   "Wrist",
+   "wrist joint",
+   "carpal bones",
+   "wrist bone cluster"
+  ]
+ ],
+ "xray": [
+  [
+   "Fracture",
+   "broken bone",
+   "bone crack",
+   "fracture line"
+  ]
+ ],
+ "buoy-onboarding": [
+  [
+   "black-buoy",
+   "black floating buoy",
+   "black round marker",
+   "black sea buoy"
+  ],
+  [
+   "blue-buoy",
+   "blue floating buoy",
+   "blue round marker",
+   "blue sea buoy"
+  ],
+  [
+   "green-buoy",
+   "green floating buoy",
+   "green round marker",
+   "green sea buoy"
+  ],
+  [
+   "green-column-buoy",
+   "tall green pillar buoy",
+   "green cylindrical marker",
+   "green column buoy"
+  ],
+  [
+   "red-buoy",
+   "red floating buoy",
+   "red round marker",
+   "red sea buoy"
+  ],
+  [
+   "red-column-buoy",
+   "tall red pillar buoy",
+   "red cylindrical marker",
+   "red column buoy"
+  ],
+  [
+   "yellow-buoy",
+   "yellow floating buoy",
+   "yellow round marker",
+   "yellow sea buoy"
+  ]
+ ],
+ "car-logo-detection": [
+  [
+   "suzuki",
+   "Suzuki car",
+   "compact Suzuki vehicle",
+   "car with Suzuki logo"
+  ],
+  [
+   "tata",
+   "Tata car",
+   "Tata truck",
+   "vehicle with Tata emblem"
+  ]
+ ],
+ "clashroyalechardetector": [
+  [
+   "Ally Barbarian",
+   "blue barbarian warrior",
+   "blonde swordsman in blue",
+   "muscular blue fighter"
+  ],
+  [
+   "Ally Battle Ram",
+   "blue team battle ram",
+   "wooden ram with riders",
+   "friendly battering ram"
+  ],
+  [
+   "Ally Bomber",
+   "blue skeleton with bomb",
+   "skeleton carrying explosive",
+   "friendly bomb skeleton"
+  ],
+  [
+   "Ally Executioner",
+   "blue hooded axeman",
+   "friendly executioner with axe",
+   "dark robed axe thrower"
+  ],
+  [
+   "Ally Firecracker",
+   "blue firecracker girl",
+   "girl with fire bow",
+   "friendly flame archer"
+  ],
+  [
+   "Ally Goblin",
+   "blue team goblin",
+   "friendly green goblin",
+   "small green dagger wielder"
+  ],
+  [
+   "Ally Goblin Brawler",
+   "blue boxing goblin",
+   "goblin with boxing gloves",
+   "friendly punching goblin"
+  ],
+  [
+   "Ally Goblin Cage",
+   "blue goblin cage",
+   "wooden cage with goblin",
+   "friendly caged goblin structure"
+  ],
+  [
+   "Ally Knight",
+   "blue armored knight",
+   "helmeted swordsman in blue",
+   "friendly armored warrior"
+  ],
+  [
+   "Ally Mini Pekka",
+   "blue mini pekka",
+   "small blue armored robot",
+   "friendly mini warrior"
+  ],
+  [
+   "Ally Minion",
+   "blue flying minion",
+   "small airborne spear wielder",
+   "friendly flying creature"
+  ],
+  [
+   "Ally Pekka",
+   "blue pekka robot",
+   "large blue armored warrior",
+   "friendly heavy fighter"
+  ],
+  [
+   "Ally Ram Rider",
+   "blue ram rider",
+   "barbarian riding wooden ram",
+   "friendly rider on ram"
+  ],
+  [
+   "Ally Skeleton",
+   "blue skeleton warrior",
+   "small undead sword fighter",
+   "friendly skeleton with shield"
+  ],
+  [
+   "Ally Spear Goblin",
+   "blue spear goblin",
+   "goblin with long spear",
+   "friendly green spear fighter"
+  ],
+  [
+   "Ally Tombstone",
+   "blue tombstone building",
+   "gray grave marker structure",
+   "friendly tombstone spawning skeletons"
+  ],
+  [
+   "Enemy Archer",
+   "red archer with bow",
+   "female bowwoman in red",
+   "enemy archer in red"
+  ],
+  [
+   "Enemy Bat",
+   "red flying bat",
+   "small enemy bat",
+   "bat creature in air"
+  ],
+  [
+   "Enemy Cannon",
+   "red cannon tower",
+   "enemy defensive cannon",
+   "red cannon structure"
+  ],
+  [
+   "Enemy Closed Tesla",
+   "hidden red tesla",
+   "underground tesla coil",
+   "invisible enemy tesla"
+  ],
+  [
+   "Enemy Evo Archers",
+   "red glowing archers",
+   "evolved enemy archers",
+   "red evo archer pair"
+  ],
+  [
+   "Enemy Evo Barbarians",
+   "red glowing barbarians",
+   "evolved enemy barbarians",
+   "red evo barbarian warriors"
+  ],
+  [
+   "Enemy Executioner",
+   "red hooded axeman",
+   "enemy axe thrower",
+   "red executioner with axe"
+  ],
+  [
+   "Enemy Fire Spirit",
+   "red fire spirit",
+   "small burning flame",
+   "enemy fire creature"
+  ],
+  [
+   "Enemy Flying Machine",
+   "red flying machine",
+   "enemy airship with cannon",
+   "flying red unit"
+  ],
+  [
+   "Enemy Furnace",
+   "red furnace building",
+   "enemy fire spawning structure",
+   "red furnace tower"
+  ],
+  [
+   "Enemy Goblin",
+   "red team goblin",
+   "enemy green goblin",
+   "red goblin fighter"
+  ],
+  [
+   "Enemy Knight",
+   "red armored knight",
+   "enemy swordsman in red",
+   "red helmeted warrior"
+  ],
+  [
+   "Enemy Log",
+   "enemy rolling log",
+   "red tumbling log",
+   "wooden log on ground"
+  ],
+  [
+   "Enemy Minion",
+   "red flying minion",
+   "enemy airborne creature",
+   "red minion in sky"
+  ],
+  [
+   "Enemy Mortar",
+   "red mortar cannon",
+   "enemy mortar tower",
+   "red defensive mortar"
+  ],
+  [
+   "Enemy Musketeer",
+   "red musketeer with rifle",
+   "enemy female gunwoman",
+   "red rifle shooter"
+  ],
+  [
+   "Enemy Open Tesla",
+   "visible red tesla",
+   "open tesla coil tower",
+   "lightning shooting tesla"
+  ],
+  [
+   "Enemy Skeleton",
+   "red skeleton warrior",
+   "enemy undead fighter",
+   "red skeleton with sword"
+  ]
+ ],
+ "cod-mw-warzone": [
+  [
+   "enemy",
+   "hostile soldier",
+   "opposing combatant",
+   "armed figure"
+  ],
+  [
+   "head",
+   "character head",
+   "soldier's head",
+   "head region"
+  ]
+ ],
+ "countingpills": [
+  [
+   "pill",
+   "small tablet",
+   "medicine capsule",
+   "round medication"
+  ]
+ ],
+ "everdaynew": [
+  [
+   "Nestle every day dairy creamer 450g",
+   "coffee creamer jar",
+   "dairy creamer canister",
+   "white creamer tub"
+  ],
+  [
+   "Nestle every day dairy whitener 19g",
+   "single serve whitener sachet",
+   "small creamer packet",
+   "individual whitener stick"
+  ],
+  [
+   "Nestle every day dairy whitener 1kg",
+   "large bulk whitener bag",
+   "big dairy creamer pouch",
+   "whitener sack"
+  ],
+  [
+   "Nestle every day dairy whitener 200g",
+   "small whitener pouch",
+   "mini creamer pack",
+   "dairy whitener refill"
+  ],
+  [
+   "Nestle every day dairy whitener 400g",
+   "medium whitener jar",
+   "creamer powder pouch",
+   "standard whitener pack"
+  ]
+ ],
+ "flir-camera-objects": [
+  [
+   "bicycle",
+   "two wheeled pedal vehicle",
+   "cycle with handlebars",
+   "human powered bike"
+  ],
+  [
+   "car",
+   "four wheeled motor vehicle",
+   "enclosed passenger automobile",
+   "passenger vehicle with trunk"
+  ],
+  [
+   "dog",
+   "four legged furry mammal",
+   "domestic canine pet",
+   "furry animal with tail"
+  ],
+  [
+   "person",
+   "upright standing human",
+   "human with two legs",
+   "walking upright figure"
+  ]
+ ],
+ "halo-infinite-angel-videogame": [
+  [
+   "enemy",
+   "enemy soldier",
+   "hostile combatant",
+   "opposing player"
+  ],
+  [
+   "enemy-head",
+   "enemy helmet",
+   "hostile helmet",
+   "opponent head"
+  ],
+  [
+   "friendly",
+   "friendly soldier",
+   "allied combatant",
+   "teammate player"
+  ],
+  [
+   "friendly-head",
+   "friendly helmet",
+   "ally helmet",
+   "teammate head"
+  ]
+ ],
+ "mahjong": [
+  [
+   "Bamboo 1",
+   "tile with one bamboo stalk",
+   "single bamboo stick tile",
+   "bamboo one tile"
+  ],
+  [
+   "Bamboo 2",
+   "tile with two bamboo stalks",
+   "two bamboo sticks tile",
+   "bamboo two tile"
+  ],
+  [
+   "Bamboo 3",
+   "tile with three bamboo stalks",
+   "three bamboo sticks tile",
+   "bamboo three tile"
+  ],
+  [
+   "Bamboo 4",
+   "tile with four bamboo stalks",
+   "four bamboo sticks tile",
+   "bamboo four tile"
+  ],
+  [
+   "Bamboo 5",
+   "tile with five bamboo stalks",
+   "five bamboo sticks tile",
+   "bamboo five tile"
+  ],
+  [
+   "Bamboo 6",
+   "tile with six bamboo stalks",
+   "six bamboo sticks tile",
+   "bamboo six tile"
+  ],
+  [
+   "Bamboo 7",
+   "tile with seven bamboo stalks",
+   "seven bamboo sticks tile",
+   "bamboo seven tile"
+  ],
+  [
+   "Bamboo 8",
+   "tile with eight bamboo stalks",
+   "eight bamboo sticks tile",
+   "bamboo eight tile"
+  ],
+  [
+   "Bamboo 9",
+   "tile with nine bamboo stalks",
+   "nine bamboo sticks tile",
+   "bamboo nine tile"
+  ],
+  [
+   "Character 1",
+   "tile with Chinese numeral one",
+   "character one tile",
+   "red black one tile"
+  ],
+  [
+   "Character 2",
+   "tile with Chinese numeral two",
+   "character two tile",
+   "red black two tile"
+  ],
+  [
+   "Character 3",
+   "tile with Chinese numeral three",
+   "character three tile",
+   "red black three tile"
+  ],
+  [
+   "Character 4",
+   "tile with Chinese numeral four",
+   "character four tile",
+   "red black four tile"
+  ],
+  [
+   "Character 5",
+   "tile with Chinese numeral five",
+   "character five tile",
+   "red black five tile"
+  ],
+  [
+   "Character 6",
+   "tile with Chinese numeral six",
+   "character six tile",
+   "red black six tile"
+  ],
+  [
+   "Character 7",
+   "tile with Chinese numeral seven",
+   "character seven tile",
+   "red black seven tile"
+  ],
+  [
+   "Character 8",
+   "tile with Chinese numeral eight",
+   "character eight tile",
+   "red black eight tile"
+  ],
+  [
+   "Character 9",
+   "tile with Chinese numeral nine",
+   "character nine tile",
+   "red black nine tile"
+  ],
+  [
+   "Circle 1",
+   "tile with one large circle",
+   "circle one tile",
+   "single dot tile"
+  ],
+  [
+   "Circle 2",
+   "tile with two circles",
+   "circle two tile",
+   "double dot tile"
+  ],
+  [
+   "Circle 3",
+   "tile with three circles",
+   "circle three tile",
+   "triple dot tile"
+  ],
+  [
+   "Circle 4",
+   "tile with four circles",
+   "circle four tile",
+   "quad dot tile"
+  ],
+  [
+   "Circle 5",
+   "tile with five circles",
+   "circle five tile",
+   "five dot tile"
+  ],
+  [
+   "Circle 6",
+   "tile with six circles",
+   "circle six tile",
+   "six dot tile"
+  ],
+  [
+   "Circle 7",
+   "tile with seven circles",
+   "circle seven tile",
+   "seven dot tile"
+  ],
+  [
+   "Circle 8",
+   "tile with eight circles",
+   "circle eight tile",
+   "eight dot tile"
+  ],
+  [
+   "Circle 9",
+   "tile with nine circles",
+   "circle nine tile",
+   "nine dot tile"
+  ],
+  [
+   "East",
+   "east wind tile",
+   "tile with east character",
+   "east direction tile"
+  ],
+  [
+   "Green",
+   "green dragon tile",
+   "tile with green character",
+   "green fa tile"
+  ],
+  [
+   "North",
+   "north wind tile",
+   "tile with north character",
+   "north direction tile"
+  ],
+  [
+   "Red",
+   "red dragon tile",
+   "tile with red character",
+   "red zhong tile"
+  ],
+  [
+   "South",
+   "south wind tile",
+   "tile with south character",
+   "south direction tile"
+  ],
+  [
+   "West",
+   "west wind tile",
+   "tile with west character",
+   "west direction tile"
+  ],
+  [
+   "White",
+   "white dragon tile",
+   "blank white tile",
+   "empty framed tile"
+  ]
+ ],
+ "new-defects-in-wood": [
+  [
+   "Crack",
+   "linear crack in wood",
+   "split in timber surface",
+   "fissure in wood grain"
+  ],
+  [
+   "Dead knot",
+   "loose knot in wood",
+   "dark loose knot",
+   "rotten knot in timber"
+  ],
+  [
+   "Holes",
+   "hole in wood surface",
+   "circular opening in timber",
+   "void in wood panel"
+  ],
+  [
+   "Live knot",
+   "solid knot in wood",
+   "tight knot in timber",
+   "firm round knot"
+  ],
+  [
+   "knot with crack",
+   "cracked knot in wood",
+   "split knot in timber",
+   "knot with visible crack"
+  ]
+ ],
+ "orionproducts": [
+  [
+   "Candy Boom",
+   "colorful wrapped candy",
+   "multicolored hard sweets",
+   "bright candy package"
+  ],
+  [
+   "Chocopie Dark",
+   "dark chocolate coated cake",
+   "dark brown round chocolate pie",
+   "black chocolate marshmallow snack"
+  ],
+  [
+   "Chocopie Nor",
+   "milk chocolate coated cake",
+   "light brown round chocolate pie",
+   "original chocolate marshmallow snack"
+  ],
+  [
+   "Marine Boy",
+   "blue box of crackers",
+   "fish shaped biscuits",
+   "ocean themed snack package"
+  ],
+  [
+   "OStar Red",
+   "red bag of chips",
+   "red packaged potato chips",
+   "spicy red chip bag"
+  ],
+  [
+   "OStar Yellow",
+   "yellow bag of chips",
+   "yellow packaged potato chips",
+   "original yellow chip bag"
+  ],
+  [
+   "Swing Maxx",
+   "thick ridged potato chips",
+   "heavy wavy chips",
+   "thick cut chip bag"
+  ],
+  [
+   "Swing Nor",
+   "standard ridged potato chips",
+   "classic wavy chips",
+   "original potato chip bag"
+  ]
+ ],
+ "pill": [
+  [
+   "Light Front",
+   "front headlight of car",
+   "car front lamp",
+   "vehicle headlight"
+  ],
+  [
+   "No Pill Back",
+   "car rear without round taillights",
+   "rear with angular taillights",
+   "back with slim taillights"
+  ],
+  [
+   "No Pill Front",
+   "car front without round headlights",
+   "front with angular headlights",
+   "front with slim headlights"
+  ],
+  [
+   "Pill Back",
+   "car rear with round taillights",
+   "back with round taillights",
+   "rear with pill shaped taillights"
+  ],
+  [
+   "Pill Front",
+   "car front with round headlights",
+   "front with round headlights",
+   "front with pill shaped headlights"
+  ]
+ ],
+ "soda-bottles": [
+  [
+   "coca-cola",
+   "red cola can",
+   "red soda bottle",
+   "red aluminum beverage can"
+  ],
+  [
+   "fanta",
+   "orange soda can",
+   "orange soft drink bottle",
+   "bright orange beverage can"
+  ],
+  [
+   "sprite",
+   "green lemon lime soda",
+   "clear bottle with green label",
+   "green labeled soda can"
+  ]
+ ],
+ "taco-trash-annotations-in-context": [
+  [
+   "Aluminium foil",
+   "crumpled silver foil",
+   "shiny metal sheet",
+   "wrinkled aluminium wrapper"
+  ],
+  [
+   "Broken glass",
+   "shattered glass shards",
+   "sharp glass fragments",
+   "broken glass pieces"
+  ],
+  [
+   "Cigarette",
+   "cigarette butt",
+   "smoked tobacco stick",
+   "filtered cigarette end"
+  ],
+  [
+   "Clear plastic bottle",
+   "transparent plastic bottle",
+   "clear PET bottle",
+   "see-through bottle"
+  ],
+  [
+   "Corrugated carton",
+   "corrugated cardboard",
+   "wavy cardboard sheet",
+   "ridged cardboard box"
+  ],
+  [
+   "Disposable plastic cup",
+   "single-use plastic cup",
+   "plastic drinking cup",
+   "throwaway cup"
+  ],
+  [
+   "Drink can",
+   "aluminum beverage can",
+   "soda can",
+   "metal drink can"
+  ],
+  [
+   "Glass bottle",
+   "glass beverage bottle",
+   "empty glass bottle",
+   "glass container"
+  ],
+  [
+   "Metal bottle cap",
+   "metal screw cap",
+   "metal bottle top",
+   "aluminum cap"
+  ],
+  [
+   "Normal paper",
+   "plain paper sheet",
+   "white paper",
+   "paper sheet"
+  ],
+  [
+   "Other carton",
+   "cardboard packaging",
+   "miscellaneous carton",
+   "other cardboard"
+  ],
+  [
+   "Other plastic",
+   "plastic fragment",
+   "miscellaneous plastic piece",
+   "plastic debris"
+  ],
+  [
+   "Other plastic wrapper",
+   "plastic packaging wrapper",
+   "plastic wrapper sheet",
+   "plastic film wrapper"
+  ],
+  [
+   "Paper cup",
+   "disposable paper cup",
+   "cardboard drinking cup"
+  ],
+  [
+   "Plastic bottle cap",
+   "plastic screw cap",
+   "plastic bottle top",
+   "plastic cap"
+  ],
+  [
+   "Plastic film",
+   "thin plastic sheet",
+   "plastic wrap",
+   "clear plastic film"
+  ],
+  [
+   "Plastic lid",
+   "plastic cup lid",
+   "flat plastic cover",
+   "plastic top"
+  ],
+  [
+   "Plastic straw",
+   "drinking straw",
+   "plastic tube",
+   "sip straw"
+  ],
+  [
+   "Pop tab",
+   "can pull tab",
+   "ring pull tab",
+   "aluminum tab"
+  ],
+  [
+   "Single-use carrier bag",
+   "plastic shopping bag",
+   "carrier bag",
+   "disposable bag"
+  ],
+  [
+   "Styrofoam piece",
+   "white foam piece",
+   "polystyrene fragment",
+   "foam chunk"
+  ],
+  [
+   "Unlabeled litter",
+   "miscellaneous trash",
+   "unidentified waste",
+   "generic litter"
+  ]
+ ],
+ "the-dreidel-project": [
+  [
+   "Dreidel",
+   "four-sided wooden top",
+   "upright Hanukkah top",
+   "square toy with spindle"
+  ],
+  [
+   "Gimel",
+   "dreidel face with gimel",
+   "Hebrew letter gimel on top",
+   "top side showing gimel"
+  ],
+  [
+   "Hay",
+   "dreidel face with hay letter",
+   "Hebrew hay on dreidel",
+   "top side showing hay"
+  ],
+  [
+   "Nun",
+   "dreidel face with nun letter",
+   "Hebrew nun on dreidel",
+   "top side showing nun"
+  ],
+  [
+   "Shin",
+   "dreidel face with shin letter",
+   "Hebrew shin on dreidel",
+   "top side showing shin"
+  ],
+  [
+   "Spinning Dreidel",
+   "blurred spinning top",
+   "rotating dreidel in motion",
+   "motion-blurred four-sided top"
+  ]
+ ],
+ "actions": [
+  [
+   "Attack",
+   "volleyball player spiking ball",
+   "attacker with arm raised high",
+   "jumping player hitting ball"
+  ],
+  [
+   "Block",
+   "volleyball blocker at net",
+   "player with both hands up",
+   "net defender jumping with arms raised"
+  ],
+  [
+   "Defense",
+   "volleyball player diving low",
+   "defender crouching near floor",
+   "player reaching for ball on ground"
+  ],
+  [
+   "Serve",
+   "volleyball server tossing ball",
+   "player serving from baseline",
+   "server with ball overhead"
+  ],
+  [
+   "Set",
+   "volleyball setter passing overhead",
+   "player setting ball above head",
+   "setter with hands up high"
+  ],
+  [
+   "ball",
+   "white volleyball",
+   "round sports ball",
+   "volleyball in air"
+  ]
+ ],
+ "aerial-pool": [
+  [
+   "black hat",
+   "black swim cap",
+   "dark cap on head",
+   "black headwear"
+  ],
+  [
+   "person at surface",
+   "head above water",
+   "person at waterline",
+   "floating person"
+  ],
+  [
+   "person underwater",
+   "submerged person",
+   "body below surface",
+   "underwater swimmer"
+  ],
+  [
+   "umpire",
+   "referee at poolside",
+   "official in uniform",
+   "match official"
+  ],
+  [
+   "white hat",
+   "white swim cap",
+   "light cap on head",
+   "white headwear"
+  ]
+ ],
+ "ball": [
+  [
+   "1 ball",
+   "yellow solid ball",
+   "solid yellow pool ball",
+   "pool ball number one"
+  ],
+  [
+   "10 ball",
+   "blue striped ball",
+   "striped blue pool ball",
+   "pool ball number ten"
+  ],
+  [
+   "11 ball",
+   "red striped ball",
+   "striped red pool ball",
+   "pool ball number eleven"
+  ],
+  [
+   "12 ball",
+   "purple striped ball",
+   "striped purple pool ball",
+   "pool ball number twelve"
+  ],
+  [
+   "13 ball",
+   "orange striped ball",
+   "striped orange pool ball",
+   "pool ball number thirteen"
+  ],
+  [
+   "14 ball",
+   "green striped ball",
+   "striped green pool ball",
+   "pool ball number fourteen"
+  ],
+  [
+   "15 ball",
+   "maroon striped ball",
+   "striped brown pool ball",
+   "pool ball number fifteen"
+  ],
+  [
+   "2 ball",
+   "blue solid ball",
+   "solid blue pool ball",
+   "pool ball number two"
+  ],
+  [
+   "3 ball",
+   "red solid ball",
+   "solid red pool ball",
+   "pool ball number three"
+  ],
+  [
+   "4 ball",
+   "purple solid ball",
+   "solid purple pool ball",
+   "pool ball number four"
+  ],
+  [
+   "5 ball",
+   "orange solid ball",
+   "solid orange pool ball",
+   "pool ball number five"
+  ],
+  [
+   "6 ball",
+   "green solid ball",
+   "solid green pool ball",
+   "pool ball number six"
+  ],
+  [
+   "7 ball",
+   "maroon solid ball",
+   "solid brown pool ball",
+   "pool ball number seven"
+  ],
+  [
+   "8 ball",
+   "black solid ball",
+   "solid black pool ball",
+   "pool ball number eight"
+  ],
+  [
+   "9 ball",
+   "yellow striped ball",
+   "striped yellow pool ball",
+   "pool ball number nine"
+  ],
+  [
+   "bag",
+   "pool table pocket",
+   "billiard table hole",
+   "corner pocket"
+  ],
+  [
+   "cue ball",
+   "white pool ball",
+   "plain white ball",
+   "white billiard ball"
+  ],
+  [
+   "flag",
+   "small flag marker",
+   "table flag",
+   "flag on stick"
+  ]
+ ],
+ "bibdetection": [
+  [
+   "Tag-Number",
+   "numbered tag",
+   "tag with digits",
+   "number on label"
+  ]
+ ],
+ "football-player-detection": [
+  [
+   "football",
+   "brown leather ball",
+   "pointed oval ball",
+   "oval ball with laces"
+  ],
+  [
+   "player",
+   "person wearing helmet",
+   "athlete in uniform",
+   "player in pads"
+  ]
+ ],
+ "lacrosse-object-detection": [
+  [
+   "Goalie",
+   "lacrosse goalie with helmet mask",
+   "goalie wearing chest protector",
+   "goalkeeper in protective gear"
+  ],
+  [
+   "Longpole",
+   "lacrosse player with long pole",
+   "defender with six foot stick",
+   "tall player holding long stick"
+  ],
+  [
+   "Referee",
+   "referee in striped shirt",
+   "official wearing black stripes",
+   "lacrosse referee with whistle"
+  ],
+  [
+   "Shortstick",
+   "lacrosse player with short stick",
+   "midfielder with standard stick",
+   "attacker with short stick"
+  ]
+ ]
+}

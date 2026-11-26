@@ -1,0 +1,281 @@
+{
+ "components": {
+  "sam3": {
+   "gpu_s_per_image": 0.10127370898518621,
+   "images": 14446,
+   "datasets": 100,
+   "how": "propose.py per-dataset inference time, 1 B200, batch 1"
+  },
+  "mmgdino_l": {
+   "gpu_s_per_image": 0.2165997507960681,
+   "images": 14446,
+   "datasets": 100,
+   "how": "propose.py per-dataset inference time, 1 B200, batch 1"
+  },
+  "mmgdino_b": {
+   "gpu_s_per_image": 0.12557109234390143,
+   "images": 14446,
+   "datasets": 100,
+   "how": "propose.py per-dataset inference time, 1 B200, batch 1"
+  },
+  "sam3_mx": {
+   "gpu_s_per_image": 0.15173750519174858,
+   "images": 14446,
+   "datasets": 100,
+   "how": "propose.py per-dataset inference time, 1 B200, batch 1"
+  },
+  "mmgdino_l_mx": {
+   "gpu_s_per_image": 0.24553509622040703,
+   "images": 14446,
+   "datasets": 100,
+   "how": "propose.py per-dataset inference time, 1 B200, batch 1"
+  },
+  "tight_sam3": {
+   "gpu_s_per_image": 0.0815450643776824,
+   "images": 43338,
+   "how": "tighten.py per-dataset time (top-150 boxes, incl. image encoder), 1 B200"
+  },
+  "mllm_q122": {
+   "jobs": [
+    "178731",
+    "178732"
+   ],
+   "images": 14446,
+   "datasets": 100,
+   "active_gpu_s_per_image": 0.4402602796621902,
+   "all_in_gpu_s_per_image": 0.5532327287830542,
+   "gpu_s_per_image": 0.4402602796621902
+  },
+  "mllm_q9": {
+   "jobs": [
+    "178733"
+   ],
+   "images": 14446,
+   "datasets": 100,
+   "active_gpu_s_per_image": 0.1211408002215146,
+   "all_in_gpu_s_per_image": 0.13373944344455213,
+   "gpu_s_per_image": 0.1211408002215146
+  },
+  "ver_q122": {
+   "jobs": [
+    "162735",
+    "162736",
+    "162737",
+    "162738",
+    "178753",
+    "179739",
+    "179897",
+    "179898",
+    "180145",
+    "180510"
+   ],
+   "images": 12558,
+   "datasets": 83,
+   "active_gpu_s_per_image": 0.7437490046185699,
+   "all_in_gpu_s_per_image": 7.4792164357381745,
+   "crops": 376740,
+   "active_gpu_s_per_crop": 0.02479163348728566,
+   "all_in_gpu_s_per_crop": 0.24930721452460583,
+   "mean_crops_per_test_image": 30.0,
+   "gpu_s_per_image": 0.7437490046185699
+  }
+ },
+ "pipelines": [
+  {
+   "pipeline": "sam3",
+   "components": [
+    "sam3"
+   ],
+   "gpu_s_per_image": 0.10127370898518621,
+   "missing_costs": [],
+   "mAP": 15.373334112340991,
+   "eval": "test",
+   "results": "zs_sam3_all_test"
+  },
+  {
+   "pipeline": "mmgdino_b",
+   "components": [
+    "mmgdino_b"
+   ],
+   "gpu_s_per_image": 0.12557109234390143,
+   "missing_costs": [],
+   "mAP": 13.51406130798239,
+   "eval": "test",
+   "results": "zs_mmgdino_b_all_test"
+  },
+  {
+   "pipeline": "mmgdino_l",
+   "components": [
+    "mmgdino_l"
+   ],
+   "gpu_s_per_image": 0.2165997507960681,
+   "missing_costs": [],
+   "mAP": 15.860952846347987,
+   "eval": "test",
+   "results": "zs_mmgdino_l_all_test"
+  },
+  {
+   "pipeline": "sam3_mx",
+   "components": [
+    "sam3_mx"
+   ],
+   "gpu_s_per_image": 0.15173750519174858,
+   "missing_costs": [],
+   "mAP": 18.70267308926067,
+   "eval": "test",
+   "results": "zs_sam3_mx_all_test"
+  },
+  {
+   "pipeline": "eff3",
+   "components": [
+    "sam3",
+    "sam3_mx",
+    "mmgdino_b"
+   ],
+   "gpu_s_per_image": 0.37858230652083624,
+   "missing_costs": [],
+   "mAP": 20.065342867485676,
+   "eval": "test",
+   "results": "zs_eff3_all_test"
+  },
+  {
+   "pipeline": "five",
+   "components": [
+    "sam3",
+    "mmgdino_l",
+    "mmgdino_b",
+    "sam3_mx",
+    "mmgdino_l_mx"
+   ],
+   "gpu_s_per_image": 0.8407171535373114,
+   "missing_costs": [],
+   "mAP": 21.558333190093837,
+   "eval": "test",
+   "results": "zs_five_all_test"
+  },
+  {
+   "pipeline": "mllm_q9",
+   "components": [
+    "mllm_q9"
+   ],
+   "gpu_s_per_image": 0.1211408002215146,
+   "missing_costs": [],
+   "mAP": 11.976245359604897,
+   "eval": "test",
+   "results": "zs_mllm_q9_all_test"
+  },
+  {
+   "pipeline": "mllm_q122",
+   "components": [
+    "mllm_q122"
+   ],
+   "gpu_s_per_image": 0.4402602796621902,
+   "missing_costs": [],
+   "mAP": 15.127880031623,
+   "eval": "test",
+   "results": "zs_mllm_q122_all_test"
+  },
+  {
+   "pipeline": "eff3_mllm9",
+   "components": [
+    "sam3",
+    "sam3_mx",
+    "mmgdino_b",
+    "mllm_q9"
+   ],
+   "gpu_s_per_image": 0.4997231067423508,
+   "missing_costs": [],
+   "mAP": 21.615966257066347,
+   "eval": "test",
+   "results": "zs_eff3_mllmq9_all_test"
+  },
+  {
+   "pipeline": "five_mllm122",
+   "components": [
+    "sam3",
+    "mmgdino_l",
+    "mmgdino_b",
+    "sam3_mx",
+    "mmgdino_l_mx",
+    "mllm_q122"
+   ],
+   "gpu_s_per_image": 1.2809774331995016,
+   "missing_costs": [],
+   "mAP": 24.14465021357269,
+   "eval": "test",
+   "results": "zs_five_mllmq122_all_test"
+  },
+  {
+   "pipeline": "eff3_ver9",
+   "components": [
+    "sam3",
+    "sam3_mx",
+    "mmgdino_b",
+    "ver_q9"
+   ],
+   "gpu_s_per_image": null,
+   "missing_costs": [
+    "ver_q9"
+   ],
+   "mAP": 22.684310275248265,
+   "eval": "dev",
+   "results": "zs_eff_q9_dev_valid"
+  },
+  {
+   "pipeline": "five_ver122",
+   "components": [
+    "sam3",
+    "mmgdino_l",
+    "mmgdino_b",
+    "sam3_mx",
+    "mmgdino_l_mx",
+    "ver_q122"
+   ],
+   "gpu_s_per_image": 1.5844661581558812,
+   "missing_costs": [],
+   "mAP": 23.201113812746403,
+   "eval": "test",
+   "results": "zs_top_q122_all_test"
+  },
+  {
+   "pipeline": "five_ver122_mllm122",
+   "components": [
+    "sam3",
+    "mmgdino_l",
+    "mmgdino_b",
+    "sam3_mx",
+    "mmgdino_l_mx",
+    "ver_q122",
+    "mllm_q122"
+   ],
+   "gpu_s_per_image": 2.0247264378180714,
+   "missing_costs": [],
+   "mAP": 25.08169873297195,
+   "eval": "test",
+   "results": "zs_top_q122_mllm_q122_all_test"
+  },
+  {
+   "pipeline": "distill_student",
+   "components": [
+    "mmgdino_b"
+   ],
+   "gpu_s_per_image": 0.12557109234390143,
+   "missing_costs": [],
+   "mAP": 16.80792338738494,
+   "eval": "test",
+   "results": "zs_distill5q_t0.3_all_test"
+  },
+  {
+   "pipeline": "mllm_q122_tight",
+   "components": [
+    "mllm_q122",
+    "tight_sam3"
+   ],
+   "gpu_s_per_image": 0.5218053440398727,
+   "missing_costs": [],
+   "mAP": 16.938399152475917,
+   "eval": "test",
+   "results": "A/A_tight_mllm_q122_all_test"
+  }
+ ]
+}

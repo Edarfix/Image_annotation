@@ -1,0 +1,247 @@
+[
+ {
+  "lam": 0,
+  "gate_iou": null,
+  "gate_sam": null,
+  "beta": 0,
+  "n_datasets": 5,
+  "mAP": 36.06408978993137,
+  "AP50": 47.99125898984455,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Aerial": 44.05148514851485,
+   "Document": 25.231848184818478,
+   "Flora/Fauna": 70.79867986798679,
+   "Industrial": 23.445177851118444,
+   "Lab Imaging": 16.793257897218293
+  },
+  "per": {
+   "ufba-425": {
+    "mAP": 0.16793257897218292,
+    "AP50": 0.25458678520913314,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.4405148514851485,
+    "AP50": 0.5336633663366337,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.23445177851118443,
+    "AP50": 0.42665933259992667,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.7079867986798679,
+    "AP50": 0.8174917491749174,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.2523184818481848,
+    "AP50": 0.3671617161716171,
+    "n_images": 10,
+    "missing_images": 0
+   }
+  }
+ },
+ {
+  "lam": 0.0,
+  "gate_iou": 0.0,
+  "gate_sam": 0.0,
+  "beta": 1.0,
+  "n_datasets": 5,
+  "mAP": 38.12588087380166,
+  "AP50": 50.01224963766218,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Aerial": 47.38415841584159,
+   "Document": 28.341584158415838,
+   "Flora/Fauna": 72.48184818481847,
+   "Industrial": 24.174917491749177,
+   "Lab Imaging": 18.246896118183244
+  },
+  "per": {
+   "ufba-425": {
+    "mAP": 0.18246896118183245,
+    "AP50": 0.2767248153386767,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.4738415841584159,
+    "AP50": 0.558910891089109,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.24174917491749176,
+    "AP50": 0.43882165994377215,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.7248184818481848,
+    "AP50": 0.8343234323432343,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.2834158415841584,
+    "AP50": 0.39183168316831685,
+    "n_images": 10,
+    "missing_images": 0
+   }
+  }
+ },
+ {
+  "lam": 0.5,
+  "gate_iou": 0.0,
+  "gate_sam": 0.0,
+  "beta": 1.0,
+  "n_datasets": 5,
+  "mAP": 38.37198229346744,
+  "AP50": 52.233528908446395,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Aerial": 47.12277227722772,
+   "Document": 27.423267326732674,
+   "Flora/Fauna": 72.48184818481847,
+   "Industrial": 24.174917491749177,
+   "Lab Imaging": 20.657106186809155
+  },
+  "per": {
+   "ufba-425": {
+    "mAP": 0.20657106186809157,
+    "AP50": 0.28778877887788773,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.4712277227722772,
+    "AP50": 0.558910891089109,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.24174917491749176,
+    "AP50": 0.43882165994377215,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.7248184818481848,
+    "AP50": 0.8343234323432343,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.27423267326732675,
+    "AP50": 0.4918316831683168,
+    "n_images": 10,
+    "missing_images": 0
+   }
+  }
+ },
+ {
+  "lam": 0.75,
+  "gate_iou": 0.0,
+  "gate_sam": 0.0,
+  "beta": 1.0,
+  "n_datasets": 5,
+  "mAP": 38.177954319241444,
+  "AP50": 50.02254352419369,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Aerial": 46.627722772277224,
+   "Document": 27.0,
+   "Flora/Fauna": 71.48514851485149,
+   "Industrial": 24.174917491749177,
+   "Lab Imaging": 21.60198281732935
+  },
+  "per": {
+   "ufba-425": {
+    "mAP": 0.2160198281732935,
+    "AP50": 0.29374115983026866,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.46627722772277225,
+    "AP50": 0.558910891089109,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.24174917491749176,
+    "AP50": 0.43882165994377215,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.7148514851485148,
+    "AP50": 0.7346534653465346,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.27,
+    "AP50": 0.475,
+    "n_images": 10,
+    "missing_images": 0
+   }
+  }
+ },
+ {
+  "lam": 1.0,
+  "gate_iou": 0.0,
+  "gate_sam": 0.0,
+  "beta": 1.0,
+  "n_datasets": 5,
+  "mAP": 38.129311121588344,
+  "AP50": 50.02254352419369,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Aerial": 46.375247524752474,
+   "Document": 25.75,
+   "Flora/Fauna": 71.48514851485149,
+   "Industrial": 25.005500550055004,
+   "Lab Imaging": 22.03065901828278
+  },
+  "per": {
+   "ufba-425": {
+    "mAP": 0.2203065901828278,
+    "AP50": 0.29374115983026866,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.4637524752475247,
+    "AP50": 0.558910891089109,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.25005500550055004,
+    "AP50": 0.43882165994377215,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.7148514851485148,
+    "AP50": 0.7346534653465346,
+    "n_images": 10,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.2575,
+    "AP50": 0.475,
+    "n_images": 10,
+    "missing_images": 0
+   }
+  }
+ }
+]

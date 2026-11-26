@@ -1,0 +1,766 @@
+{
+ "d000": [
+  "airplane"
+ ],
+ "d001": [
+  "cow"
+ ],
+ "d002": [
+  "sheep"
+ ],
+ "d003": [
+  "bulldozer",
+  "concrete-mixer",
+  "dump-truck",
+  "excavator",
+  "lifting-equipment",
+  "piling-machine",
+  "tower-crane"
+ ],
+ "d004": [
+  "pylon"
+ ],
+ "d005": [
+  "bottle",
+  "can",
+  "carton",
+  "paper",
+  "plastic"
+ ],
+ "d006": [
+  "human",
+  "wind-sup-board"
+ ],
+ "d007": [
+  "plane",
+  "ship"
+ ],
+ "d008": [
+  "bicycle",
+  "bus",
+  "car",
+  "human",
+  "motorbike",
+  "truck",
+  "van"
+ ],
+ "d009": [
+  "smoke"
+ ],
+ "d010": [
+  "zebra-cross"
+ ],
+ "d011": [
+  "action",
+  "activity",
+  "commeent",
+  "control flow",
+  "decision node",
+  "final node",
+  "fork",
+  "merge",
+  "merge node",
+  "object",
+  "start node",
+  "text"
+ ],
+ "d012": [
+  "Button",
+  "Check box",
+  "Checked Radio button",
+  "Checked box",
+  "Dropdown box",
+  "Dropdown expand",
+  "Icon",
+  "Radio button",
+  "Scroll bar",
+  "Text box"
+ ],
+ "d013": [
+  "IDC",
+  "R",
+  "VDC"
+ ],
+ "d014": [
+  "address",
+  "billto",
+  "company",
+  "date",
+  "invoice_number",
+  "payment_info",
+  "table",
+  "total"
+ ],
+ "d015": [
+  "Defect",
+  "No Defect"
+ ],
+ "d016": [
+  "Graphic",
+  "Graphic Decoration",
+  "Graphic Head",
+  "Main Entry",
+  "Main Entry Continued",
+  "Main Head",
+  "Main List",
+  "Main Paragraph",
+  "Main Paragraph Catalogue Description",
+  "Margin Text Manuscript Addendum",
+  "Margin Text Note",
+  "Numbering",
+  "Running Title",
+  "Stamp",
+  "Stamp Sticker",
+  "Title Page"
+ ],
+ "d017": [
+  "author",
+  "chapter",
+  "equation",
+  "equation number",
+  "figure",
+  "figure caption",
+  "footnote",
+  "list of content heading",
+  "list of content text",
+  "page number",
+  "paragraph",
+  "reference text",
+  "section",
+  "subsection",
+  "subsubsection",
+  "table",
+  "table caption",
+  "table of contents text",
+  "title"
+ ],
+ "d018": [
+  "signature"
+ ],
+ "d019": [
+  "Elipse",
+  "cloude",
+  "other",
+  "rectangle",
+  "sea_uchirin",
+  "thorn"
+ ],
+ "d020": [
+  "AlcoholPercentage",
+  "Appellation AOC DOC AVARegion",
+  "Appellation QualityLevel",
+  "CountryCountry",
+  "Distinct Logo",
+  "Established YearYear",
+  "Maker-Name",
+  "Sustainable",
+  "Sweetness-Brut-SecSweetness-Brut-Sec",
+  "TypeWine Type",
+  "VintageYear"
+ ],
+ "d021": [
+  "fish",
+  "jellyfish",
+  "penguin",
+  "puffin",
+  "shark",
+  "starfish",
+  "stingray"
+ ],
+ "d022": [
+  "bees"
+ ],
+ "d023": [
+  "Mango"
+ ],
+ "d024": [
+  "Antenna",
+  "Baby",
+  "Brain",
+  "Digestive System",
+  "Egg",
+  "Eye",
+  "Heart",
+  "Legs",
+  "Microplastic Bead",
+  "Plastic fiber",
+  "Spirulina",
+  "Tail Spike",
+  "algae"
+ ],
+ "d025": [
+  "grapes",
+  "packing"
+ ],
+ "d026": [
+  "ridderzuring"
+ ],
+ "d027": [
+  "Wheat Head"
+ ],
+ "d028": [
+  "Antlerless",
+  "Antlers",
+  "Buck",
+  "Coyote",
+  "Human",
+  "Raccoon"
+ ],
+ "d029": [
+  "Jellyfish"
+ ],
+ "d030": [
+  "boat",
+  "person",
+  "sealion",
+  "shark"
+ ],
+ "d031": [
+  "Unripe",
+  "harvest"
+ ],
+ "d032": [
+  "peix",
+  "taca"
+ ],
+ "d033": [
+  "Penguin"
+ ],
+ "d034": [
+  "Berkshire",
+  "Duroc",
+  "Landrace",
+  "Pietrain"
+ ],
+ "d035": [
+  "Bobcat",
+  "Cattle",
+  "Ocelot",
+  "Opossum"
+ ],
+ "d036": [
+  "Sea Cucumber"
+ ],
+ "d037": [
+  "cheetah"
+ ],
+ "d038": [
+  "green tomatoes",
+  "red tomatoes"
+ ],
+ "d039": [
+  "Deer",
+  "Hog"
+ ],
+ "d040": [
+  "echinus",
+  "holothurian",
+  "scallop",
+  "starfish",
+  "waterweeds"
+ ],
+ "d041": [
+  "varroa_mite"
+ ],
+ "d042": [
+  "Adult",
+  "Juvenile",
+  "Piglet"
+ ],
+ "d043": [
+  "Billygoat weed",
+  "Carrots",
+  "Cynodon dactylon",
+  "Dandelion",
+  "Large crabgrass"
+ ],
+ "d044": [
+  "hammer",
+  "hanger bar",
+  "hook",
+  "pedestal",
+  "pillar",
+  "pillar with bracket",
+  "safety joint"
+ ],
+ "d045": [
+  "Corner-spalling"
+ ],
+ "d046": [
+  "black_robot",
+  "blue_display",
+  "blue_robot",
+  "note",
+  "notes",
+  "red_display",
+  "red_robot",
+  "speaker_blue",
+  "speaker_red",
+  "subwoofer_blue",
+  "subwoofer_red"
+ ],
+ "d047": [
+  "Aircraft",
+  "Cargo Loading Equipment",
+  "Connected Bridge",
+  "Connected Catering Truck",
+  "Connected Pushback Tug"
+ ],
+ "d048": [
+  "Alligator crack",
+  "Longitudinal crack",
+  "Oblique crack",
+  "Pothole",
+  "Repair",
+  "Transverse crack"
+ ],
+ "d049": [
+  "break",
+  "thunderbolt"
+ ],
+ "d050": [
+  "T-shirt"
+ ],
+ "d051": [
+  "Normal Panel"
+ ],
+ "d052": [
+  "copper",
+  "mousebite",
+  "open",
+  "pin-hole",
+  "short",
+  "spur"
+ ],
+ "d053": [
+  "defective fishplate",
+  "fastener",
+  "missing fastener",
+  "non defective fishplate"
+ ],
+ "d054": [
+  "Later beoordelen",
+  "Pastinaak",
+  "Pastinaak half op beeld",
+  "Peen",
+  "Wortel",
+  "Wortel half op beeld",
+  "trash"
+ ],
+ "d055": [
+  "arrester",
+  "breaker",
+  "bushing",
+  "clamp",
+  "current-transformer",
+  "disconnector",
+  "disconnector2",
+  "insulator",
+  "transformer"
+ ],
+ "d056": [
+  "bluetooth",
+  "drone",
+  "weak_bluetooth"
+ ],
+ "d057": [
+  "Rail Crack",
+  "Rail Screw Break",
+  "Rail Surface Break",
+  "Splice Bar",
+  "Splice Bar Missing Screw",
+  "Wood Crossties Break",
+  "e-Clip Break",
+  "e-Clip Covered"
+ ],
+ "d058": [
+  "center",
+  "max",
+  "meter",
+  "min",
+  "pointer tip"
+ ],
+ "d059": [
+  "aggregate",
+  "cardboard",
+  "hard plastic",
+  "metal",
+  "soft plastic",
+  "timber"
+ ],
+ "d060": [
+  "Hex Washer Screw",
+  "Hexagonal Bolt",
+  "Philips Screw",
+  "Pozidriv Screw",
+  "Torx Screw"
+ ],
+ "d061": [
+  "Capacitor",
+  "Capacitor Footprint",
+  "IC Bottom",
+  "IC Footprint",
+  "IC Top",
+  "LED Bottom",
+  "LED Footprint",
+  "LED Top",
+  "Resistor Bottom",
+  "Resistor Footprint",
+  "Resistor Top"
+ ],
+ "d062": [
+  "otr_chassis_loaded",
+  "otr_chassis_unloaded",
+  "otr_chassis_working",
+  "person",
+  "stacker"
+ ],
+ "d063": [
+  "15ml_cap",
+  "15ml_tube",
+  "50ml_cap",
+  "50ml_tube",
+  "5ml_cap"
+ ],
+ "d064": [
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ],
+ "d065": [
+  "Cracks-Scratches",
+  "Discoloration",
+  "Shelling",
+  "Wheel"
+ ],
+ "d066": [
+  "L1-L2",
+  "L2-L3",
+  "L3-L4",
+  "L4-L5",
+  "L5-S1"
+ ],
+ "d067": [
+  "brain",
+  "glioma",
+  "meningioma",
+  "pitiutary"
+ ],
+ "d068": [
+  "Cavity",
+  "Fillings",
+  "Impacted Tooth",
+  "Implant"
+ ],
+ "d069": [
+  "Breast Mass"
+ ],
+ "d070": [
+  "ballooning",
+  "fibrosis",
+  "inflammation",
+  "steatosis"
+ ],
+ "d071": [
+  "Atelectasis",
+  "Cardiomegaly",
+  "Effusion",
+  "Infiltrate",
+  "Mass",
+  "Nodule",
+  "Pneumonia",
+  "Pneumothorax"
+ ],
+ "d072": [
+  "Osteophytes",
+  "Surgical implant",
+  "Vertebral collapse"
+ ],
+ "d073": [
+  "close",
+  "open"
+ ],
+ "d074": [
+  "black stain",
+  "decayed tooth"
+ ],
+ "d075": [
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "16",
+  "17",
+  "18",
+  "21",
+  "22",
+  "23",
+  "24",
+  "25",
+  "26",
+  "27",
+  "28",
+  "31",
+  "32",
+  "33",
+  "34",
+  "35",
+  "36",
+  "37",
+  "38",
+  "41",
+  "42",
+  "43",
+  "44",
+  "45",
+  "46",
+  "47",
+  "48"
+ ],
+ "d076": [
+  "cast",
+  "epith",
+  "eryth",
+  "leuko",
+  "mycete"
+ ],
+ "d077": [
+  "DIP",
+  "MCP",
+  "PIP",
+  "Radius",
+  "Ulna",
+  "Wrist"
+ ],
+ "d078": [
+  "Fracture"
+ ],
+ "d079": [
+  "black-buoy",
+  "blue-buoy",
+  "green-buoy",
+  "green-column-buoy",
+  "red-buoy",
+  "red-column-buoy",
+  "yellow-buoy"
+ ],
+ "d080": [
+  "suzuki",
+  "tata"
+ ],
+ "d081": [
+  "Ally Barbarian",
+  "Ally Battle Ram",
+  "Ally Bomber",
+  "Ally Executioner",
+  "Ally Firecracker",
+  "Ally Goblin",
+  "Ally Goblin Brawler",
+  "Ally Goblin Cage",
+  "Ally Knight",
+  "Ally Mini Pekka",
+  "Ally Minion",
+  "Ally Pekka",
+  "Ally Ram Rider",
+  "Ally Skeleton",
+  "Ally Spear Goblin",
+  "Ally Tombstone",
+  "Enemy Archer",
+  "Enemy Bat",
+  "Enemy Cannon",
+  "Enemy Closed Tesla",
+  "Enemy Evo Archers",
+  "Enemy Evo Barbarians",
+  "Enemy Executioner",
+  "Enemy Fire Spirit",
+  "Enemy Flying Machine",
+  "Enemy Furnace",
+  "Enemy Goblin",
+  "Enemy Knight",
+  "Enemy Log",
+  "Enemy Minion",
+  "Enemy Mortar",
+  "Enemy Musketeer",
+  "Enemy Open Tesla",
+  "Enemy Skeleton"
+ ],
+ "d082": [
+  "enemy",
+  "head"
+ ],
+ "d083": [
+  "pill"
+ ],
+ "d084": [
+  "Nestle every day dairy creamer 450g",
+  "Nestle every day dairy whitener 19g",
+  "Nestle every day dairy whitener 1kg",
+  "Nestle every day dairy whitener 200g",
+  "Nestle every day dairy whitener 400g"
+ ],
+ "d085": [
+  "bicycle",
+  "car",
+  "dog",
+  "person"
+ ],
+ "d086": [
+  "enemy",
+  "enemy-head",
+  "friendly",
+  "friendly-head"
+ ],
+ "d087": [
+  "Bamboo 1",
+  "Bamboo 2",
+  "Bamboo 3",
+  "Bamboo 4",
+  "Bamboo 5",
+  "Bamboo 6",
+  "Bamboo 7",
+  "Bamboo 8",
+  "Bamboo 9",
+  "Character 1",
+  "Character 2",
+  "Character 3",
+  "Character 4",
+  "Character 5",
+  "Character 6",
+  "Character 7",
+  "Character 8",
+  "Character 9",
+  "Circle 1",
+  "Circle 2",
+  "Circle 3",
+  "Circle 4",
+  "Circle 5",
+  "Circle 6",
+  "Circle 7",
+  "Circle 8",
+  "Circle 9",
+  "East",
+  "Green",
+  "North",
+  "Red",
+  "South",
+  "West",
+  "White"
+ ],
+ "d088": [
+  "Crack",
+  "Dead knot",
+  "Holes",
+  "Live knot",
+  "knot with crack"
+ ],
+ "d089": [
+  "Candy Boom",
+  "Chocopie Dark",
+  "Chocopie Nor",
+  "Marine Boy",
+  "OStar Red",
+  "OStar Yellow",
+  "Swing Maxx",
+  "Swing Nor"
+ ],
+ "d090": [
+  "Light Front",
+  "No Pill Back",
+  "No Pill Front",
+  "Pill Back",
+  "Pill Front"
+ ],
+ "d091": [
+  "coca-cola",
+  "fanta",
+  "sprite"
+ ],
+ "d092": [
+  "Aluminium foil",
+  "Broken glass",
+  "Cigarette",
+  "Clear plastic bottle",
+  "Corrugated carton",
+  "Disposable plastic cup",
+  "Drink can",
+  "Glass bottle",
+  "Metal bottle cap",
+  "Normal paper",
+  "Other carton",
+  "Other plastic",
+  "Other plastic wrapper",
+  "Paper cup",
+  "Plastic bottle cap",
+  "Plastic film",
+  "Plastic lid",
+  "Plastic straw",
+  "Pop tab",
+  "Single-use carrier bag",
+  "Styrofoam piece",
+  "Unlabeled litter"
+ ],
+ "d093": [
+  "Dreidel",
+  "Gimel",
+  "Hay",
+  "Nun",
+  "Shin",
+  "Spinning Dreidel"
+ ],
+ "d094": [
+  "Attack",
+  "Block",
+  "Defense",
+  "Serve",
+  "Set",
+  "ball"
+ ],
+ "d095": [
+  "black hat",
+  "person at surface",
+  "person underwater",
+  "umpire",
+  "white hat"
+ ],
+ "d096": [
+  "1 ball",
+  "10 ball",
+  "11 ball",
+  "12 ball",
+  "13 ball",
+  "14 ball",
+  "15 ball",
+  "2 ball",
+  "3 ball",
+  "4 ball",
+  "5 ball",
+  "6 ball",
+  "7 ball",
+  "8 ball",
+  "9 ball",
+  "bag",
+  "cue ball",
+  "flag"
+ ],
+ "d097": [
+  "Tag-Number"
+ ],
+ "d098": [
+  "football",
+  "player"
+ ],
+ "d099": [
+  "Goalie",
+  "Longpole",
+  "Referee",
+  "Shortstick"
+ ]
+}

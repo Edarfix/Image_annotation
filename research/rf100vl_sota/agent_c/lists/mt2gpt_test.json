@@ -1,0 +1,114 @@
+{
+"activity-diagrams": [
+"test/14",
+"test/32"
+],
+"aerial-airport": [
+"test/22",
+"test/30"
+],
+"aerial-cows": [
+"test/34",
+"test/82"
+],
+"aerial-sheep": [
+"test/16",
+"test/7"
+],
+"all-elements": [
+"test/50",
+"test/8"
+],
+"apoce-aerial-photographs-for-object-detection-of-construction-equipment": [
+"test/24",
+"test/39"
+],
+"aquarium-combined": [
+"test/61",
+"test/7"
+],
+"bees": [
+"test/302",
+"test/47"
+],
+"circuit-voltages": [
+"test/12",
+"test/7"
+],
+"deepfruits": [
+"test/10",
+"test/7"
+],
+"electric-pylon-detection-in-rsi": [
+"test/133",
+"test/5"
+],
+"exploratorium-daphnia": [
+"test/1",
+"test/11"
+],
+"floating-waste": [
+"test/162",
+"test/259"
+],
+"grapes-5": [
+"test/28",
+"test/6"
+],
+"grass-weeds": [
+"test/226",
+"test/62"
+],
+"human-detection-in-floods": [
+"test/15",
+"test/16"
+],
+"into-the-vale": [
+"test/111",
+"test/66"
+],
+"invoice-processing": [
+"test/6",
+"test/9"
+],
+"label-printing-defect-version-2": [
+"test/3",
+"test/45"
+],
+"macro-segmentation": [
+"test/25",
+"test/59"
+],
+"paper-parts": [
+"test/33",
+"test/401"
+],
+"signatures": [
+"test/14",
+"test/2"
+],
+"speech-bubbles-detection": [
+"test/132",
+"test/165"
+],
+"sssod": [
+"test/19",
+"test/29"
+],
+"uavdet-small": [
+"test/27",
+"test/50"
+],
+"wildfire-smoke": [
+"test/29",
+"test/38"
+],
+"wine-labels": [
+"test/111",
+"test/115"
+],
+"zebrasatasturias": [
+"test/16",
+"test/3"
+]
+}

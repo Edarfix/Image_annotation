@@ -1,0 +1,183 @@
+{
+ "summary": {
+  "n_datasets": 28,
+  "mAP": 40.53732463361774,
+  "AP50": 60.675495632852815,
+  "mAP_heldout": 37.60442156573519,
+  "per_domain": {
+   "Aerial": 35.53690324481763,
+   "Document": 37.538083249066396,
+   "Flora/Fauna": 52.679760222519825
+  }
+ },
+ "per_dataset": {
+  "aerial-airport": {
+   "mAP": 0.31569354905805125,
+   "AP50": 0.8305232256382512,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "aerial-cows": {
+   "mAP": 0.056778931524738625,
+   "AP50": 0.11186541995181806,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "aerial-sheep": {
+   "mAP": 0.6622511152214122,
+   "AP50": 0.8868458274398868,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+   "mAP": 0.3321837898075522,
+   "AP50": 0.41940622633691943,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "electric-pylon-detection-in-rsi": {
+   "mAP": 0.18088285710179977,
+   "AP50": 0.4646103071845646,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "floating-waste": {
+   "mAP": 0.18535304876243316,
+   "AP50": 0.27736392686887734,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "human-detection-in-floods": {
+   "mAP": 0.2976995982687174,
+   "AP50": 0.598233876440248,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "sssod": {
+   "mAP": 0.675,
+   "AP50": 0.9999999999999999,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "uavdet-small": {
+   "mAP": 0.2479528408902037,
+   "AP50": 0.38410688902495926,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "wildfire-smoke": {
+   "mAP": 0.5679867986798679,
+   "AP50": 1.0,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "zebrasatasturias": {
+   "mAP": 0.38727682761516274,
+   "AP50": 0.8786920999792284,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "activity-diagrams": {
+   "mAP": 0.2982108785619694,
+   "AP50": 0.4416453460526622,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "all-elements": {
+   "mAP": 0.6995949594959495,
+   "AP50": 0.8018301830183018,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "circuit-voltages": {
+   "mAP": 0.029984598459845985,
+   "AP50": 0.17003300330033003,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "invoice-processing": {
+   "mAP": 0.05183124487939678,
+   "AP50": 0.08934805318715601,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "label-printing-defect-version-2": {
+   "mAP": 0.9252475247524753,
+   "AP50": 1.0,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "macro-segmentation": {
+   "mAP": 0.12482067189462544,
+   "AP50": 0.4057156636801366,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "paper-parts": {
+   "mAP": 0.6666666666666665,
+   "AP50": 0.8333333333333331,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "signatures": {
+   "mAP": 0.6146039603960396,
+   "AP50": 0.7524752475247525,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "speech-bubbles-detection": {
+   "mAP": 0.06007962638369098,
+   "AP50": 0.08563216519020322,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "wine-labels": {
+   "mAP": 0.28276819341598025,
+   "AP50": 0.3500058934464875,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "aquarium-combined": {
+   "mAP": 0.2809069345848612,
+   "AP50": 0.39433615307232084,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "bees": {
+   "mAP": 0.5614488448844884,
+   "AP50": 1.0,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "deepfruits": {
+   "mAP": 0.3885071020383389,
+   "AP50": 0.9124691253773568,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "exploratorium-daphnia": {
+   "mAP": 0.08023541634615791,
+   "AP50": 0.13152605092112582,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "grapes-5": {
+   "mAP": 0.8726237623762376,
+   "AP50": 0.9,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "grass-weeds": {
+   "mAP": 0.5533661058413535,
+   "AP50": 0.8691407602298696,
+   "n_images": 2,
+   "missing_images": 0
+  },
+  "into-the-vale": {
+   "mAP": 0.9504950495049505,
+   "AP50": 1.0,
+   "n_images": 2,
+   "missing_images": 0
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "summary": {
+  "n_datasets": 1,
+  "mAP": 59.59901242433588,
+  "AP50": 71.22964801954657,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Flora/Fauna": 59.59901242433588
+  }
+ },
+ "per_dataset": {
+  "into-the-vale": {
+   "mAP": 0.5959901242433588,
+   "AP50": 0.7122964801954658,
+   "n_images": 25,
+   "missing_images": 0
+  }
+ }
+}

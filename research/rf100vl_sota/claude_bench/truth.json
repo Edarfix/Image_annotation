@@ -1,0 +1,542 @@
+[
+ {
+  "id": 0,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0086
+ },
+ {
+  "id": 1,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0001
+ },
+ {
+  "id": 2,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.001
+ },
+ {
+  "id": 3,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0017
+ },
+ {
+  "id": 4,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0013
+ },
+ {
+  "id": 5,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0003
+ },
+ {
+  "id": 6,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0006
+ },
+ {
+  "id": 7,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0025
+ },
+ {
+  "id": 8,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0001
+ },
+ {
+  "id": 9,
+  "dataset": "ufba-425",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0033
+ },
+ {
+  "id": 10,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.8835
+ },
+ {
+  "id": 11,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.4078
+ },
+ {
+  "id": 12,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9916
+ },
+ {
+  "id": 13,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9947
+ },
+ {
+  "id": 14,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9612
+ },
+ {
+  "id": 15,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9858
+ },
+ {
+  "id": 16,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.0374
+ },
+ {
+  "id": 17,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.8022
+ },
+ {
+  "id": 18,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9989
+ },
+ {
+  "id": 19,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": true,
+  "qwen122_p_yes": 0.0553
+ },
+ {
+  "id": 20,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.9243
+ },
+ {
+  "id": 21,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0028
+ },
+ {
+  "id": 22,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0546
+ },
+ {
+  "id": 23,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.039
+ },
+ {
+  "id": 24,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.972
+ },
+ {
+  "id": 25,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0874
+ },
+ {
+  "id": 26,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0159
+ },
+ {
+  "id": 27,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0123
+ },
+ {
+  "id": 28,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0948
+ },
+ {
+  "id": 29,
+  "dataset": "apoce-aerial-photographs-for-object-detection-of-construction-equipment",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0059
+ },
+ {
+  "id": 30,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.4478
+ },
+ {
+  "id": 31,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9047
+ },
+ {
+  "id": 32,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9485
+ },
+ {
+  "id": 33,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.096
+ },
+ {
+  "id": 34,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9566
+ },
+ {
+  "id": 35,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.395
+ },
+ {
+  "id": 36,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.6036
+ },
+ {
+  "id": 37,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9554
+ },
+ {
+  "id": 38,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9007
+ },
+ {
+  "id": 39,
+  "dataset": "2024-frc",
+  "true_positive": true,
+  "qwen122_p_yes": 0.8107
+ },
+ {
+  "id": 40,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0962
+ },
+ {
+  "id": 41,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0182
+ },
+ {
+  "id": 42,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0025
+ },
+ {
+  "id": 43,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.2274
+ },
+ {
+  "id": 44,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.2465
+ },
+ {
+  "id": 45,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.8994
+ },
+ {
+  "id": 46,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0158
+ },
+ {
+  "id": 47,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.2046
+ },
+ {
+  "id": 48,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.8
+ },
+ {
+  "id": 49,
+  "dataset": "2024-frc",
+  "true_positive": false,
+  "qwen122_p_yes": 0.3593
+ },
+ {
+  "id": 50,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9403
+ },
+ {
+  "id": 51,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.0231
+ },
+ {
+  "id": 52,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.994
+ },
+ {
+  "id": 53,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.006
+ },
+ {
+  "id": 54,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.7621
+ },
+ {
+  "id": 55,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9769
+ },
+ {
+  "id": 56,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.5195
+ },
+ {
+  "id": 57,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9848
+ },
+ {
+  "id": 58,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9578
+ },
+ {
+  "id": 59,
+  "dataset": "into-the-vale",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9523
+ },
+ {
+  "id": 60,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0368
+ },
+ {
+  "id": 61,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0014
+ },
+ {
+  "id": 62,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.1192
+ },
+ {
+  "id": 63,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0139
+ },
+ {
+  "id": 64,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.005
+ },
+ {
+  "id": 65,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.4549
+ },
+ {
+  "id": 66,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.8548
+ },
+ {
+  "id": 67,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.8937
+ },
+ {
+  "id": 68,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0003
+ },
+ {
+  "id": 69,
+  "dataset": "into-the-vale",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0065
+ },
+ {
+  "id": 70,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9853
+ },
+ {
+  "id": 71,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9578
+ },
+ {
+  "id": 72,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9967
+ },
+ {
+  "id": 73,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9908
+ },
+ {
+  "id": 74,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9813
+ },
+ {
+  "id": 75,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.982
+ },
+ {
+  "id": 76,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.7838
+ },
+ {
+  "id": 77,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.602
+ },
+ {
+  "id": 78,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.9571
+ },
+ {
+  "id": 79,
+  "dataset": "paper-parts",
+  "true_positive": true,
+  "qwen122_p_yes": 0.7252
+ },
+ {
+  "id": 80,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0901
+ },
+ {
+  "id": 81,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0219
+ },
+ {
+  "id": 82,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.5388
+ },
+ {
+  "id": 83,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.0
+ },
+ {
+  "id": 84,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.6082
+ },
+ {
+  "id": 85,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.3121
+ },
+ {
+  "id": 86,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.006
+ },
+ {
+  "id": 87,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.5028
+ },
+ {
+  "id": 88,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.9793
+ },
+ {
+  "id": 89,
+  "dataset": "paper-parts",
+  "true_positive": false,
+  "qwen122_p_yes": 0.1469
+ }
+]

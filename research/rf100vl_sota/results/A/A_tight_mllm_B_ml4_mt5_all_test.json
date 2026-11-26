@@ -1,0 +1,619 @@
+{
+ "summary": {
+  "n_datasets": 100,
+  "mAP": 24.696033608169856,
+  "AP50": 39.91027104504132,
+  "mAP_heldout": 24.30138061304826,
+  "per_domain": {
+   "Aerial": 24.59429259424859,
+   "Document": 28.14568287301651,
+   "Flora/Fauna": 31.861540341879973,
+   "Industrial": 17.33953572557567,
+   "Lab Imaging": 13.82723519517573,
+   "Misc": 29.780000024003137,
+   "Sport": 29.47834030447503
+  }
+ },
+ "per_dataset": {
+  "aerial-airport": {
+   "mAP": 0.28638874394137825,
+   "AP50": 0.6511931177929748,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aerial-cows": {
+   "mAP": 0.16832100346497933,
+   "AP50": 0.5145257382881145,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aerial-sheep": {
+   "mAP": 0.3452573460319529,
+   "AP50": 0.8403224250996529,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+   "mAP": 0.20790821939336787,
+   "AP50": 0.2704502593116454,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "electric-pylon-detection-in-rsi": {
+   "mAP": 0.31320132013201324,
+   "AP50": 0.6435643564356436,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "floating-waste": {
+   "mAP": 0.17258368694012258,
+   "AP50": 0.24080622347949074,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "human-detection-in-floods": {
+   "mAP": 0.24954406808593632,
+   "AP50": 0.5489065632700647,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "sssod": {
+   "mAP": 0.2701732673267327,
+   "AP50": 0.34529702970297027,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "uavdet-small": {
+   "mAP": 0.16613731989545674,
+   "AP50": 0.3040278867434426,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "wildfire-smoke": {
+   "mAP": 0.29405940594059404,
+   "AP50": 0.6039603960396039,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "zebrasatasturias": {
+   "mAP": 0.23179780421481064,
+   "AP50": 0.5403690369036904,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "activity-diagrams": {
+   "mAP": 0.06219050347063691,
+   "AP50": 0.11203370595858757,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "all-elements": {
+   "mAP": 0.6100212164073551,
+   "AP50": 0.774546204620462,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "circuit-voltages": {
+   "mAP": 0.03255775577557755,
+   "AP50": 0.14218921892189218,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "invoice-processing": {
+   "mAP": 0.1214727722772277,
+   "AP50": 0.3378712871287129,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "label-printing-defect-version-2": {
+   "mAP": 0.16831683168316827,
+   "AP50": 0.16831683168316827,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "macro-segmentation": {
+   "mAP": 0.2600445683666111,
+   "AP50": 0.4907270079234644,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "paper-parts": {
+   "mAP": 0.23267326732673263,
+   "AP50": 0.3268337037785411,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "signatures": {
+   "mAP": 0.8524752475247525,
+   "AP50": 1.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "speech-bubbles-detection": {
+   "mAP": 0.2659240924092409,
+   "AP50": 0.334983498349835,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "wine-labels": {
+   "mAP": 0.2088920320603489,
+   "AP50": 0.28524280999528523,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aquarium-combined": {
+   "mAP": 0.4578942715700141,
+   "AP50": 0.6434464875058935,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "bees": {
+   "mAP": 0.024752475247524754,
+   "AP50": 0.04950495049504951,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "deepfruits": {
+   "mAP": 0.43358986688960194,
+   "AP50": 0.7128712871287128,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "exploratorium-daphnia": {
+   "mAP": 0.13095197376880544,
+   "AP50": 0.2539314645750289,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "grapes-5": {
+   "mAP": 0.40241134407558404,
+   "AP50": 0.48119990570485627,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "grass-weeds": {
+   "mAP": 0.35471993353181475,
+   "AP50": 0.6945925361766947,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "gwhd2021": {
+   "mAP": 0.19693048628043547,
+   "AP50": 0.49863686797093376,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "into-the-vale": {
+   "mAP": 0.8712871287128713,
+   "AP50": 0.8877887788778878,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "jellyfish": {
+   "mAP": 0.013816381638163814,
+   "AP50": 0.12736273627362735,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "marine-sharks": {
+   "mAP": 0.1262376237623762,
+   "AP50": 0.14603960396039603,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "orgharvest": {
+   "mAP": 0.06766354309898298,
+   "AP50": 0.22408991941593087,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "peixos-fish": {
+   "mAP": 0.15468554217497016,
+   "AP50": 0.24793244030285383,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "penguin-finder-seg": {
+   "mAP": 0.6202806982341305,
+   "AP50": 0.6965389117657866,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "pig-detection": {
+   "mAP": 0.2813531353135313,
+   "AP50": 0.543140028288543,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "roboflow-trained-dataset": {
+   "mAP": 0.6143564356435643,
+   "AP50": 0.8762376237623762,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "sea-cucumbers-new-tiles": {
+   "mAP": 0.41636020744931634,
+   "AP50": 0.5898161244695898,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "thermal-cheetah": {
+   "mAP": 0.27920792079207923,
+   "AP50": 0.504950495049505,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "tomatoes-2": {
+   "mAP": 0.6503687710804048,
+   "AP50": 0.7595915841584159,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "trail-camera": {
+   "mAP": 0.6377475247524752,
+   "AP50": 0.8007425742574258,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "underwater-objects": {
+   "mAP": 0.13501591230551624,
+   "AP50": 0.20120226308345118,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "varroa-mites-detection--test-set": {
+   "mAP": 0.05980198019801979,
+   "AP50": 0.5643564356435643,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "wb-prova": {
+   "mAP": 0.16633663366336635,
+   "AP50": 0.1848184818481848,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "weeds4": {
+   "mAP": 0.2323844884488449,
+   "AP50": 0.2768151815181518,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "-grccs": {
+   "mAP": 0.04405940594059404,
+   "AP50": 0.054455445544554434,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "13-lkc01": {
+   "mAP": 0.020792079207920793,
+   "AP50": 0.041584158415841586,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "2024-frc": {
+   "mAP": 0.05786578657865786,
+   "AP50": 0.14686468646864687,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aircraft-turnaround-dataset": {
+   "mAP": 0.23753918437807106,
+   "AP50": 0.3661901793894559,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "asphaltdistressdetection": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "cable-damage": {
+   "mAP": 0.055990099009900984,
+   "AP50": 0.13267326732673265,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "conveyor-t-shirts": {
+   "mAP": 0.01672696115765423,
+   "AP50": 0.09467821782178218,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "dataconvert": {
+   "mAP": 0.21878359264497876,
+   "AP50": 0.49042904290429057,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "deeppcb": {
+   "mAP": 0.053146314631463146,
+   "AP50": 0.1405665566556656,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "defect-detection": {
+   "mAP": 0.20785684818481845,
+   "AP50": 0.31311881188118806,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "fruitjes": {
+   "mAP": 0.6998349834983498,
+   "AP50": 0.7557755775577558,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "infraredimageofpowerequipment": {
+   "mAP": 0.02966584158415841,
+   "AP50": 0.03787128712871286,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "ism-band-packet-detection": {
+   "mAP": 0.06380638063806378,
+   "AP50": 0.0836083608360836,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "l10ul502": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "needle-base-tip-min-max": {
+   "mAP": 0.30051485148514856,
+   "AP50": 0.3978217821782178,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "recode-waste": {
+   "mAP": 0.3548918416512968,
+   "AP50": 0.3942047846241207,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "screwdetectclassification": {
+   "mAP": 0.06099009900990099,
+   "AP50": 0.08118811881188119,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "smd-components": {
+   "mAP": 0.20165474880821413,
+   "AP50": 0.37275394206087276,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "truck-movement": {
+   "mAP": 0.06621782178217821,
+   "AP50": 0.13465346534653466,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "tube": {
+   "mAP": 0.5471397139713972,
+   "AP50": 0.603960396039604,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "water-meter": {
+   "mAP": 0.3383599193252659,
+   "AP50": 0.7320315364869819,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "wheel-defect-detection": {
+   "mAP": 0.23886138613861385,
+   "AP50": 0.25,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "canalstenosis": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "crystal-clean-brain-tumors-mri-dataset": {
+   "mAP": 0.4264026402640264,
+   "AP50": 0.66996699669967,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "dentalai": {
+   "mAP": 0.14174917491749175,
+   "AP50": 0.3333333333333333,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "inbreast": {
+   "mAP": 0.21534653465346534,
+   "AP50": 0.5544554455445546,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "liver-disease": {
+   "mAP": 0.14784100388060786,
+   "AP50": 0.23238403510680739,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "nih-xray": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "spinefrxnormalvindr": {
+   "mAP": 0.1401210121012101,
+   "AP50": 0.28316831683168314,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "stomata-cells": {
+   "mAP": 0.10663366336633663,
+   "AP50": 0.2722772277227723,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "train": {
+   "mAP": 0.011076732673267326,
+   "AP50": 0.02599009900990099,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "ufba-425": {
+   "mAP": 0.23998762376237623,
+   "AP50": 0.35709570957095704,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "urine-analysis1": {
+   "mAP": 0.10693069306930693,
+   "AP50": 0.18007425742574257,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "x-ray-id": {
+   "mAP": 0.24065941747683536,
+   "AP50": 0.5536733673367337,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "xray": {
+   "mAP": 0.020792079207920793,
+   "AP50": 0.06930693069306931,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "buoy-onboarding": {
+   "mAP": 0.20261197548326262,
+   "AP50": 0.41202263083451196,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "car-logo-detection": {
+   "mAP": 0.36846534653465346,
+   "AP50": 0.4757425742574257,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "clashroyalechardetector": {
+   "mAP": 0.17668081093823668,
+   "AP50": 0.2752475247524752,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "cod-mw-warzone": {
+   "mAP": 0.4391089108910891,
+   "AP50": 0.900990099009901,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "countingpills": {
+   "mAP": 0.7328683939822553,
+   "AP50": 1.0,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "everdaynew": {
+   "mAP": 0.0078043098427489814,
+   "AP50": 0.008561444379732091,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "flir-camera-objects": {
+   "mAP": 0.2776723743802952,
+   "AP50": 0.715951595159516,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "halo-infinite-angel-videogame": {
+   "mAP": 0.5851485148514851,
+   "AP50": 0.7524752475247525,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "mahjong": {
+   "mAP": 0.26753300330033003,
+   "AP50": 0.43626237623762376,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "new-defects-in-wood": {
+   "mAP": 0.2506930693069307,
+   "AP50": 0.28415841584158413,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "orionproducts": {
+   "mAP": 0.029496432044860802,
+   "AP50": 0.049312260418588445,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "pill": {
+   "mAP": 0.31118559901942655,
+   "AP50": 0.5547029702970296,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "soda-bottles": {
+   "mAP": 0.37705233798953575,
+   "AP50": 0.7891667195123856,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "taco-trash-annotations-in-context": {
+   "mAP": 0.31018387553041016,
+   "AP50": 0.3578500707213578,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "the-dreidel-project": {
+   "mAP": 0.13049504950495047,
+   "AP50": 0.15049504950495046,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "actions": {
+   "mAP": 0.24740099009900987,
+   "AP50": 0.4416254125412541,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "aerial-pool": {
+   "mAP": 0.052274874443966134,
+   "AP50": 0.10605251829530779,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "ball": {
+   "mAP": 0.2930422352776123,
+   "AP50": 0.4179317931793179,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "bibdetection": {
+   "mAP": 0.23006600660066004,
+   "AP50": 0.721122112211221,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "football-player-detection": {
+   "mAP": 0.5379419429817955,
+   "AP50": 0.9405940594059405,
+   "n_images": 5,
+   "missing_images": 0
+  },
+  "lacrosse-object-detection": {
+   "mAP": 0.40797436886545796,
+   "AP50": 0.522076850542197,
+   "n_images": 5,
+   "missing_images": 0
+  }
+ }
+}

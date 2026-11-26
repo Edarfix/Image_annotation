@@ -1,0 +1,298 @@
+{
+ "sam3": {
+  "file": "../../research/rf100vl_sota/results/B/B_ref_sam3_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 20.625224622573786,
+  "AP50": 32.457320189623054,
+  "per_domain": {
+   "Aerial": 31.003326345282947,
+   "Document": 15.155217619732065,
+   "Flora/Fauna": 29.221846208591476,
+   "Industrial": 16.648367259620493,
+   "Lab Imaging": 3.9208105638638266,
+   "Misc": 24.809970013222134,
+   "Sport": 5.320943111260278
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 0.01,
+   "median": 13.16,
+   "p90": 56.7,
+   "max": 80.34
+  },
+  "n_zero": 13,
+  "worst5": {
+   "circuit-voltages": 0.0,
+   "grass-weeds": 0.0,
+   "peixos-fish": 0.0,
+   "varroa-mites-detection--test-set": 0.0,
+   "cable-damage": 0.0
+  },
+  "best5": {
+   "trail-camera": 80.34,
+   "tomatoes-2": 79.87,
+   "penguin-finder-seg": 76.78,
+   "into-the-vale": 75.67,
+   "signatures": 69.66
+  }
+ },
+ "five": {
+  "file": "../../research/rf100vl_sota/results/B/B_ref_five_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 27.96421685953189,
+  "AP50": 42.09262929737722,
+  "per_domain": {
+   "Aerial": 36.38350088195778,
+   "Document": 25.210112770394346,
+   "Flora/Fauna": 42.780869848297314,
+   "Industrial": 20.844086909725704,
+   "Lab Imaging": 6.774486939596272,
+   "Misc": 30.5602099449554,
+   "Sport": 15.279566336164537
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 2.08,
+   "median": 24.46,
+   "p90": 60.47,
+   "max": 97.79
+  },
+  "n_zero": 6,
+  "worst5": {
+   "canalstenosis": 0.0,
+   "deeppcb": 0.03,
+   "ufba-425": 0.05,
+   "x-ray-id": 0.21,
+   "xray": 0.38
+  },
+  "best5": {
+   "into-the-vale": 97.79,
+   "tomatoes-2": 82.47,
+   "penguin-finder-seg": 80.84,
+   "trail-camera": 77.66,
+   "signatures": 73.01
+  }
+ },
+ "B_opus": {
+  "file": "../../research/rf100vl_sota/results/B/B_opus_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 32.978277370986106,
+  "AP50": 53.085722993616756,
+  "per_domain": {
+   "Aerial": 34.18314241700511,
+   "Document": 31.804370579416933,
+   "Flora/Fauna": 44.352346350076324,
+   "Industrial": 28.282350648117642,
+   "Lab Imaging": 13.154824794521577,
+   "Misc": 39.1378551359008,
+   "Sport": 38.48184818481848
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 4.53,
+   "median": 29.36,
+   "p90": 66.1,
+   "max": 100.0
+  },
+  "n_zero": 6,
+  "worst5": {
+   "orgharvest": 0.0,
+   "canalstenosis": 0.0,
+   "nih-xray": 0.0,
+   "dentalai": 0.01,
+   "deeppcb": 0.2
+  },
+  "best5": {
+   "into-the-vale": 100.0,
+   "fruitjes": 95.54,
+   "tomatoes-2": 83.74,
+   "trail-camera": 77.61,
+   "dataconvert": 76.56
+  }
+ },
+ "five+B_opus_w1": {
+  "file": "../../research/rf100vl_sota/results/B/five+B_opus_w1_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 35.65089576139636,
+  "AP50": 53.75718383478827,
+  "per_domain": {
+   "Aerial": 41.72430210272845,
+   "Document": 34.86654253016563,
+   "Flora/Fauna": 47.84058036035206,
+   "Industrial": 30.827008381816498,
+   "Lab Imaging": 13.554527156952604,
+   "Misc": 40.1753339681487,
+   "Sport": 21.835953650310085
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 3.92,
+   "median": 32.08,
+   "p90": 74.16,
+   "max": 98.51
+  },
+  "n_zero": 2,
+  "worst5": {
+   "canalstenosis": 0.0,
+   "deeppcb": 0.42,
+   "xray": 1.08,
+   "nih-xray": 1.53,
+   "l10ul502": 2.42
+  },
+  "best5": {
+   "into-the-vale": 98.51,
+   "fruitjes": 95.97,
+   "tomatoes-2": 86.7,
+   "penguin-finder-seg": 80.35,
+   "trail-camera": 79.65
+  }
+ },
+ "five+B_opus_w5": {
+  "file": "../../research/rf100vl_sota/results/B/five+B_opus_w5_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 37.91579068513482,
+  "AP50": 59.48187798523762,
+  "per_domain": {
+   "Aerial": 40.96983216815928,
+   "Document": 35.72364975640166,
+   "Flora/Fauna": 49.341050686933116,
+   "Industrial": 32.74509177341483,
+   "Lab Imaging": 16.85922018607102,
+   "Misc": 45.40912312652396,
+   "Sport": 38.55256954266855
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 6.5,
+   "median": 36.06,
+   "p90": 69.8,
+   "max": 98.88
+  },
+  "n_zero": 2,
+  "worst5": {
+   "canalstenosis": 0.0,
+   "deeppcb": 0.42,
+   "nih-xray": 1.45,
+   "circuit-voltages": 1.62,
+   "l10ul502": 2.43
+  },
+  "best5": {
+   "into-the-vale": 98.88,
+   "fruitjes": 96.63,
+   "tomatoes-2": 87.07,
+   "wb-prova": 82.13,
+   "trail-camera": 80.14
+  }
+ },
+ "B_sonnet": {
+  "file": "../../research/rf100vl_sota/results/B/B_sonnet_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 29.383551984209642,
+  "AP50": 46.422313483879535,
+  "per_domain": {
+   "Aerial": 32.34177217037222,
+   "Document": 29.09921025178569,
+   "Flora/Fauna": 41.35704285193428,
+   "Industrial": 25.94944168798259,
+   "Lab Imaging": 10.687369865649568,
+   "Misc": 30.985929665720057,
+   "Sport": 18.861386138613863
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 1.39,
+   "median": 26.64,
+   "p90": 65.61,
+   "max": 100.0
+  },
+  "n_zero": 9,
+  "worst5": {
+   "orgharvest": 0.0,
+   "peixos-fish": 0.0,
+   "cable-damage": 0.0,
+   "deeppcb": 0.0,
+   "l10ul502": 0.0
+  },
+  "best5": {
+   "into-the-vale": 100.0,
+   "fruitjes": 88.87,
+   "tomatoes-2": 82.72,
+   "sssod": 82.26,
+   "wb-prova": 80.58
+  }
+ },
+ "five+B_sonnet_w1": {
+  "file": "../../research/rf100vl_sota/results/B/five+B_sonnet_w1_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 33.86989003395287,
+  "AP50": 51.15181501032005,
+  "per_domain": {
+   "Aerial": 41.43011067588108,
+   "Document": 32.3125867277698,
+   "Flora/Fauna": 47.24695757628362,
+   "Industrial": 29.838579303089556,
+   "Lab Imaging": 10.621421178775135,
+   "Misc": 35.93217078371912,
+   "Sport": 18.592662510775426
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 2.67,
+   "median": 30.49,
+   "p90": 70.88,
+   "max": 98.51
+  },
+  "n_zero": 3,
+  "worst5": {
+   "canalstenosis": 0.0,
+   "deeppcb": 0.03,
+   "xray": 0.65,
+   "varroa-mites-detection--test-set": 1.24,
+   "nih-xray": 1.53
+  },
+  "best5": {
+   "into-the-vale": 98.51,
+   "fruitjes": 91.93,
+   "tomatoes-2": 86.89,
+   "wb-prova": 84.58,
+   "sssod": 81.34
+  }
+ },
+ "five+B_sonnet_w5": {
+  "file": "../../research/rf100vl_sota/results/B/five+B_sonnet_w5_B_opus_done_mt5_all_test.json",
+  "n_datasets": 95,
+  "mAP": 35.54678098427929,
+  "AP50": 55.50877075270427,
+  "per_domain": {
+   "Aerial": 40.24633395797304,
+   "Document": 33.226402843395114,
+   "Flora/Fauna": 48.58976811834148,
+   "Industrial": 31.974621415522392,
+   "Lab Imaging": 12.912856238336746,
+   "Misc": 39.10004698512941,
+   "Sport": 26.59631779621244
+  },
+  "quantiles": {
+   "min": 0.0,
+   "p10": 4.7,
+   "median": 33.11,
+   "p90": 71.33,
+   "max": 100.0
+  },
+  "n_zero": 2,
+  "worst5": {
+   "canalstenosis": 0.0,
+   "deeppcb": 0.03,
+   "nih-xray": 1.45,
+   "l10ul502": 1.75,
+   "circuit-voltages": 2.29
+  },
+  "best5": {
+   "into-the-vale": 100.0,
+   "fruitjes": 94.28,
+   "tomatoes-2": 87.61,
+   "sssod": 85.98,
+   "wb-prova": 82.81
+  }
+ }
+}
