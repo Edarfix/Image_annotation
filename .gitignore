@@ -40,3 +40,16 @@ results/runs/**
 # Anything confidential (proprietary datasets, their runs, concept cards, reports)
 # lives in a directory whose name ends with _private
 *_private/
+.venv-*/
+
+# RF100-VL SOTA hunt: generated artefacts stay on disk, out of git (owner, 2026-11-26).
+# Rebuild: scripts/sota/make_report.py, research/rf100vl_sota/results/notebooks/build.py,
+# scripts/sota/analysis/*.py, scripts/sota/claude_sample.py.
+research/rf100vl_sota/**/*.ipynb
+research/rf100vl_sota/**/*.png
+research/rf100vl_sota/claude_bench/crops/
+research/rf100vl_sota/*.log
+# Debug probes; the two scripts that produced reported numbers stay versioned (AGENTS.md rule 7)
+scripts/sota/tmp/*
+!scripts/sota/tmp/eval_pending.sh
+!scripts/sota/tmp/b2_cmp.py
