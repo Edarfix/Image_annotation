@@ -15,8 +15,10 @@ HF_CACHE=${HF_HUB_CACHE:?set HF_HUB_CACHE to the Hugging Face cache}
 LOGS=${OVANNOT_LOGS:-$ROOT/logs}; mkdir -p "$LOGS"
 # FlashInfer downloads kernels (cubins) on first use into its package folder, read-only in the
 # image, and JIT-compiles into $HOME (3 GB quota): give it a writable cache instead.
-FI_CACHE=${FLASHINFER_CACHE:-$ROOT/.cache/flashinfer}; mkdir -p "$FI_CACHE/cubins"
+FI_CACHE=${FLASHINFER_CACHE:-/lustre/work/pdl16831/udlf0da1f/.cache/flashinfer}; mkdir -p "$FI_CACHE/cubins"
 FI_PKG=/usr/local/lib/python3.12/dist-packages/flashinfer_cubin/cubins
+# vLLM's torch.compile cache and Triton's cache also default to $HOME (quota hit 2026-10-31).
+VLLM_CACHE=${VLLM_CACHE_ROOT:-/lustre/work/pdl16831/udlf0da1f/.cache/vllm}; mkdir -p "$VLLM_CACHE/triton"
 
 cfg() { grep -E "^$1:" "$ROOT/configs/models/$NAME.yaml" | head -1 | sed -E "s/^$1: *//; s/ *#.*//"; }
 CKPT=$(cfg checkpoint); REV=$(cfg revision); SERVED=$(cfg served_model_name)
@@ -24,7 +26,8 @@ SNAP="$HF_CACHE/models--${CKPT/\//--}/snapshots/$REV"
 [[ -d "$SNAP" ]] || { echo "missing weights: $SNAP (prefetch on the login node)" >&2; exit 1; }
 
 apptainer exec --nv --bind /lustre --bind "$FI_CACHE/cubins:$FI_PKG" \
-  --env HF_HUB_OFFLINE=1 --env FLASHINFER_WORKSPACE_BASE="$FI_CACHE" "$SIF" \
+  --env HF_HUB_OFFLINE=1 --env FLASHINFER_WORKSPACE_BASE="$FI_CACHE" \
+  --env VLLM_CACHE_ROOT="$VLLM_CACHE" --env TRITON_CACHE_DIR="$VLLM_CACHE/triton" "$SIF" \
   vllm serve "$SNAP" --served-model-name "$SERVED" --host 127.0.0.1 --port "$PORT" \
   --max-model-len 32768 --limit-mm-per-prompt '{"image": 4}' --gpu-memory-utilization 0.85 \
   "$@" > "$LOGS/vllm_$NAME.log" 2>&1 &

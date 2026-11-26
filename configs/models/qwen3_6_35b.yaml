@@ -1,0 +1,20 @@
+# Qwen3.6-35B-A3B (natively multimodal MoE, 3B active), served by vLLM (serving/launch_vllm.sh).
+# Used as the box verifier of the RF100-VL SOTA work (research/rf100vl_sota/).
+kind: openai_mllm
+checkpoint: Qwen/Qwen3.6-35B-A3B
+revision: 995ad96eacd98c81ed38be0c5b274b04031597b0
+licence: apache-2.0
+licence_source: Hugging Face model metadata (license tag), checked 2026-10-31
+source: >-
+  HF model metadata (pipeline image-text-to-text, Qwen3_5MoeForConditionalGeneration), checked
+  2026-10-31. Thinking disabled with chat_template_kwargs enable_thinking=false. Box format
+  TODO(verify) before using it for grounding (only yes/no verification so far).
+endpoint: http://127.0.0.1:8000/v1
+endpoint_env: OVANNOT_ENDPOINT_QWEN3_6_35B
+served_model_name: qwen3.6-35b-a3b
+coord_format: qwen3vl_rel1000
+generation:
+  temperature: 0.0
+  max_tokens: 1
+  seed: 0
+notes: bf16, about 72 GB of weights; one B200.

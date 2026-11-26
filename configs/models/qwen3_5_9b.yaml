@@ -1,0 +1,20 @@
+# Qwen/Qwen3.5-9B, served by vLLM (serving/launch_vllm.sh).
+# Used as the box verifier of the RF100-VL SOTA work (research/rf100vl_sota/).
+kind: openai_mllm
+checkpoint: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+licence: apache-2.0
+licence_source: Hugging Face model metadata (license tag), checked 2026-10-31
+source: >-
+  HF model metadata (pipeline image-text-to-text, Qwen3_5MoeForConditionalGeneration), checked
+  2026-10-31. Thinking disabled with chat_template_kwargs enable_thinking=false. Box format
+  TODO(verify) before using it for grounding (only yes/no verification so far).
+endpoint: http://127.0.0.1:8000/v1
+endpoint_env: OVANNOT_ENDPOINT_QWEN3_5_9B
+served_model_name: qwen3.5-9b
+coord_format: qwen3vl_rel1000
+generation:
+  temperature: 0.0
+  max_tokens: 1
+  seed: 0
+notes: bf16, about 19 GB of weights; one B200 (efficient verifier).
