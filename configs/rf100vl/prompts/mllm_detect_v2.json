@@ -1,0 +1,12 @@
+{
+ "_comment": "MLLM-alone detection prompt v2 (workstream B, 2026-11-20): v1 with the class names sent as a JSON list (names_format 'json': json.dumps of the raw names, e.g. [\"a\", \"b\"]) instead of the quoted ', '-joined string, which made some models answer the joined string as one label. Everything else as v1.",
+ "user": "Locate every instance that belongs to the following categories: {names}. Report bbox coordinates in JSON format.{coords}\nAnswer with a JSON list of {{\"bbox_2d\": [x1, y1, x2, y2], \"label\": <category>, \"score\": <your confidence from 0 to 1>}}, one entry per instance, and an empty list if there is none. Use exactly one of the category names of this list as \"label\".",
+ "coords": {
+  "rel1000": "",
+  "rel1000_explicit": " Coordinates are relative to the image size, from 0 to 1000.",
+  "pixel": " The image is {w} x {h} pixels; give coordinates in pixels."
+ },
+ "claude_system": "You are a precise visual object detector. Answer only with the JSON requested.",
+ "codex_prefix": "Answer directly from the attached image. Do not run any command, do not read or write any file and do not use any tool.\n\n",
+ "names_format": "json"
+}

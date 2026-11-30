@@ -1,0 +1,10 @@
+id: p21_fs_top
+title: "Few-shot top: WBF of fine-tuned MM-GDINO-B and -L with the zero-shot `five`"
+setting: few_shot
+flavour: top
+include: [p13_zs_five, p20_fs_finetune]
+steps:
+  - fuse: {out: fused/fs_bl_0.7, iou: 0.7, src: [proposals/ft_mmgdino_b_v2:1, proposals/ft_mmgdino_l_v2:1]}
+  - evaluate: {pred: fused/fs_bl_0.7, expect: fs_bl_0.7_all_test.json}
+  - fuse: {out: fused/fs_bl_five, iou: 0.7, src: [proposals/ft_mmgdino_b_v2:2, proposals/ft_mmgdino_l_v2:2, fused/five:1]}
+  - evaluate: {pred: fused/fs_bl_five, expect: fs_bl_five_all_test.json}

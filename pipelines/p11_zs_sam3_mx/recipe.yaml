@@ -1,0 +1,10 @@
+id: p11_zs_sam3_mx
+title: SAM 3 prompted with LLM-expanded class names (`sam3_mx`)
+setting: zero_shot  # the LLM sees the class names only (no images, no dataset name)
+flavour: efficient (one detector, 0.15 GPU-s per image)
+model_steps:
+  - python -m ovannot.rf100vl.names --model mistral-large-4   # API (public class names) -> configs/rf100vl/names/mistral-large-4.json
+  - sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch sam3 @configs/rf100vl/lists/all.txt --splits test,valid --names-file configs/rf100vl/names/mistral-large-4.json --tag mx
+steps:
+  - fuse: {out: fused/sam3_mx_self, iou: 0.7, src: [proposals/sam3_mx:1]}  # several phrases per class -> one box per object
+  - evaluate: {pred: fused/sam3_mx_self, expect: zs_sam3_mx_all_test.json}

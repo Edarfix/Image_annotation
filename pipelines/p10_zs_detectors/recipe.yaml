@@ -1,0 +1,12 @@
+id: p10_zs_detectors
+title: Open-vocabulary detectors, raw class names (SAM 3, MM-GDINO-L, MM-GDINO-B)
+setting: zero_shot
+flavour: baseline (reproduction of the published numbers)
+model_steps:  # GPU, vLLM container; fill cache/rf100vl/proposals/<model>/<dataset>/<split>.jsonl
+  - sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch sam3 @configs/rf100vl/lists/all.txt --splits test,valid
+  - SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_l @configs/rf100vl/lists/all.txt --splits test,valid
+  - SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_b @configs/rf100vl/lists/all.txt --splits test,valid
+steps:
+  - evaluate: {pred: proposals/sam3, expect: zs_sam3_all_test.json}
+  - evaluate: {pred: proposals/mmgdino_l, expect: zs_mmgdino_l_all_test.json}
+  - evaluate: {pred: proposals/mmgdino_b, expect: zs_mmgdino_b_all_test.json}

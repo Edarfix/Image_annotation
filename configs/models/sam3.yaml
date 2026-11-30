@@ -1,4 +1,5 @@
-# SAM 3 image model through transformers (Sam3Model), served by serving/sam3_server.py.
+# SAM 3 image model through transformers (Sam3Model): checkpoint record (revision, licence) of the
+# RF100-VL SAM 3 proposer and box tightener (ovannot.rf100vl.propose / tighten, run in the vLLM container).
 kind: sam3_http
 checkpoint: facebook/sam3
 revision: 3c879f39826c281e95690f02c7821c4de09afae7

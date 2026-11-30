@@ -1,5 +1,5 @@
-# Qwen3.6-35B-A3B (natively multimodal MoE, 3B active), served by vLLM (serving/launch_vllm.sh).
-# Used as the box verifier of the RF100-VL SOTA work (research/rf100vl_sota/).
+# Qwen3.6-35B-A3B (natively multimodal MoE, 3B active), served by vLLM (scripts/serving/launch_vllm.sh).
+# Used as the box verifier of the RF100-VL SOTA work (src/ovannot/rf100vl/verify.py, mllm.py; pipelines p12, p14, p15).
 kind: openai_mllm
 checkpoint: Qwen/Qwen3.6-35B-A3B
 revision: 995ad96eacd98c81ed38be0c5b274b04031597b0

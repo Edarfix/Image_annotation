@@ -1,0 +1,8 @@
+id: p22_fs_efficient
+title: "Few-shot efficient: WBF of fine-tuned MM-GDINO-B with the zero-shot `eff3`"
+setting: few_shot
+flavour: efficient
+include: [p12_zs_eff3, p20_fs_finetune]
+steps:
+  - fuse: {out: fused/fs_b_eff3_4, iou: 0.7, src: [proposals/ft_mmgdino_b_v2:4, fused/eff3:1]}
+  - evaluate: {pred: fused/fs_b_eff3_4, expect: fs_b_eff3_4_all_test.json}

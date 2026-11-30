@@ -1,4 +1,4 @@
-# Qwen3-VL-30B-A3B-Instruct, served by vLLM (serving/launch_vllm.sh). Stands in for the brief's
+# Qwen3-VL-30B-A3B-Instruct, served by vLLM (scripts/serving/launch_vllm.sh). Stands in for the brief's
 # Qwen3-VL-235B-A22B until that one is downloaded (question.txt, Q2).
 kind: openai_mllm
 checkpoint: Qwen/Qwen3-VL-30B-A3B-Instruct

@@ -1,0 +1,13 @@
+id: p17_zs_agent_reviewer
+title: Sandboxed agent (GPT-5.6) with SAM 3 and image tools, reviewing `five`'s candidates (C2) or from scratch (C1)
+setting: zero_shot
+flavour: top on the mt2 mini-test only (about 100k tokens per image; subscription quotas)
+include: [p13_zs_five]
+model_steps:
+  - sbatch --time=12:00:00 scripts/slurm/agent_sam3_server.sbatch   # SAM 3 tool server, one GPU
+  - python -m ovannot.rf100vl.agent.run --agent codex --model gpt-5.6-sol --effort medium --tag c2_gpt_mt2 --images configs/rf100vl/lists/mt2_test.json --split test --prior cache/rf100vl/fused/five --system configs/rf100vl/agent/prompts/system_c2_v1.md --user configs/rf100vl/agent/prompts/user_c2_v1.txt  # C1: --tag c1_gpt_mt2 --system .../system_v2.md --user .../user_v1.txt, no --prior
+  - python -m ovannot.rf100vl.agent.merge --run cache/rf100vl/agent_c/c2_gpt_mt2 --prior cache/rf100vl/fused/five --split test --f-drop 0.3 --f-rest 0.1
+steps:
+  - evaluate: {pred: agent_c/c1_gpt_mt2, images: mt2, expect: M_mt2_c1_gpt_mt2_mt2_all_test.json}
+  - evaluate: {pred: agent_c/c2_gpt_mt2_m0.3_0.1, images: mt2, expect: M_mt2_c2_gpt_mt2_m0.3_0.1_mt2_all_test.json}
+  - evaluate: {pred: fused/five, images: mt2, expect: M_mt2_five_mt2_all_test.json}

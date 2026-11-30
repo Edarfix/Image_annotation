@@ -1,5 +1,5 @@
-# Qwen/Qwen3.5-122B-A10B, served by vLLM (serving/launch_vllm.sh).
-# Used as the box verifier of the RF100-VL SOTA work (research/rf100vl_sota/).
+# Qwen/Qwen3.5-122B-A10B, served by vLLM (scripts/serving/launch_vllm.sh).
+# Used as the box verifier of the RF100-VL SOTA work (src/ovannot/rf100vl/verify.py, mllm.py; pipelines p12, p14, p15).
 kind: openai_mllm
 checkpoint: Qwen/Qwen3.5-122B-A10B
 revision: dc4d348443bc740c68e2d77492492c11606384d5

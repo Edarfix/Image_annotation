@@ -1,4 +1,4 @@
-# SigLIP 2 So400m/14 at 384 px, served by serving/siglip_server.py (serving/launch_siglip.sh).
+# SigLIP 2 So400m/14 at 384 px, served by scripts/serving/siglip_server.py (scripts/serving/launch_siglip.sh).
 kind: siglip_http
 checkpoint: google/siglip2-so400m-patch14-384
 revision: e8e487298228002f3d8a82e0cd5c8ea9c567f57f

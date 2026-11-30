@@ -1,0 +1,11 @@
+id: p13_zs_five
+title: "`five`: WBF of five detector sources (3 detectors, 2 with LLM-expanded names)"
+setting: zero_shot
+flavour: top, detectors only
+include: [p10_zs_detectors, p11_zs_sam3_mx]
+model_steps:
+  - SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_l @configs/rf100vl/lists/all.txt --splits test,valid --names-file configs/rf100vl/names/mistral-large-4.json --tag mx
+steps:
+  - fuse: {out: fused/mmgdino_l_mx_self, iou: 0.7, src: [proposals/mmgdino_l_mx:1]}
+  - fuse: {out: fused/five, iou: 0.7, src: [proposals/sam3:1, proposals/mmgdino_l:1, proposals/mmgdino_b:1, fused/sam3_mx_self:1, fused/mmgdino_l_mx_self:1]}
+  - evaluate: {pred: fused/five, expect: zs_five_all_test.json}
