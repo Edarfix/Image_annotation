@@ -2,10 +2,10 @@
 
 An experiment file (``configs/experiments/*.yaml``) holds::
 
-    pipeline: p01_mllm_grounding_raw
-    setting: zero_shot                      # D4
-    dataset: configs/datasets/rf100vl_dev.yaml
-    pipeline_cfg: {score_threshold: 0.5}    # overrides of the pipeline's config.yaml
+    pipeline: c01_rar_siglip2_qwen3vl
+    setting: described                      # D4, D17
+    dataset: configs/datasets/elevater_dev.yaml
+    pipeline_cfg: {top_k: 5}                # overrides of the pipeline's config.yaml
     models: {qwen3_vl_30b: {...}}           # optional overrides of configs/models/*.yaml
 
 Run folder ``results/runs/<date>_<pipeline>_<datasets>_<setting>_<subset>_<hash>/``

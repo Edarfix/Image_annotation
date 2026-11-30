@@ -1,95 +1,143 @@
-"""RF100-VL conversion and loader, on a synthetic two-image dataset."""
+"""RF100-VL pipeline code on synthetic data: fusion, verifier re-scoring, the recipe runner, and
+the consistency of the recipes, the leaderboard spec and the stored results."""
 
-import io
+from __future__ import annotations
 
+import json
+from pathlib import Path
+
+import numpy as np
 import pytest
-from PIL import Image
+import yaml
 
-from ovannot.core.dataset import DATASETS, discover_datasets, restrict_to_setting
-from ovannot.core.types import Setting
-from ovannot.utils.io import read_json, write_json
+from ovannot.rf100vl import common, recipe
+from ovannot.rf100vl.fusion import fuse_dirs, fuse_image, wbf
+from ovannot.rf100vl.rescore import rescore
 
-discover_datasets()
-
-
-def png(w, h):
-    buf = io.BytesIO()
-    Image.new("RGB", (w, h), "gray").save(buf, format="PNG")
-    return buf.getvalue()
+ROOT = Path(__file__).resolve().parents[1]
+RECIPES = sorted(p.parent.name for p in (ROOT / "pipelines").glob("*/recipe.yaml"))
 
 
-def row(image_id, name, w, h, cats, bboxes):
-    return {
-        "image": {"bytes": png(w, h), "path": None},
-        "image_id": image_id,
-        "width": w,
-        "height": h,
-        "file_name": name,
-        "dataset_id": "68",
-        "dataset_name": "ufba-425",
-        "annotations": {
-            "id": [f"68_{i}" for i in range(len(cats))],
-            "category_id": cats,
-            "dataset_category_id": [f"68_{c}" for c in cats],
-            "bbox": bboxes,
-            "area": [b[2] * b[3] for b in bboxes],
-            "segmentation": [[] for _ in cats],
-            "iscrowd": [0 for _ in cats],
-        },
-        "original_category_ids": cats,
+def rec(boxes, scores, labels, iid="test/1"):
+    return {"image_id": iid, "boxes": boxes, "scores": scores, "labels": labels}
+
+
+def test_wbf_merges_overlapping_boxes_and_averages_over_sources():
+    boxes = np.array([[0, 0, 10, 10], [0, 0, 10, 12], [50, 50, 60, 60]], float)
+    scores = np.array([0.8, 0.4, 0.6])
+    src = np.array([0, 1, 0])
+    fused, s = wbf(boxes, scores, src, np.array([1.0, 1.0]), 2, iou_thr=0.7)
+    assert len(fused) == 2
+    # cluster 1: both sources agree -> (0.8 + 0.4) / 2; box = score-weighted mean
+    np.testing.assert_allclose(s[0], 0.6)
+    np.testing.assert_allclose(fused[0], [0, 0, 10, (10 * 0.8 + 12 * 0.4) / 1.2])
+    # cluster 2: one source only -> its score is halved
+    np.testing.assert_allclose(s[1], 0.3)
+
+
+def test_fuse_image_keeps_classes_apart_and_applies_weights():
+    a = rec([[0, 0, 10, 10]], [0.9], [0])
+    b = rec([[0, 0, 10, 10]], [0.9], [1])  # same place, other class: never merged
+    out = fuse_image([a, b], np.array([5.0, 1.0]), "wbf", 0.7, 500)
+    assert sorted(out["labels"]) == [0, 1]
+    assert out["scores"] == sorted(out["scores"], reverse=True)
+    np.testing.assert_allclose(out["scores"], [0.9 * 5 / 6, 0.9 / 6], atol=1e-5)
+
+
+def test_rescore_geometric_mix_and_p_rest():
+    pred = {"test/1": rec([[0, 0, 1, 1], [2, 2, 3, 3]], [0.5, 0.4], [0, 0])}
+    ver = {"test/1": {"p_yes": [0.0]}}  # only the top box was verified
+    out = rescore(pred, ver, alpha=0.25, p_rest=0.05)["test/1"]
+    s_unverified = 0.4**0.75 * 0.05**0.25
+    assert out["scores"] == [pytest.approx(s_unverified), 0.0]
+    assert out["boxes"][0] == [2, 2, 3, 3]  # re-sorted by the new score
+
+
+@pytest.mark.parametrize("pid", RECIPES)
+def test_recipe_is_consistent(pid):
+    r = recipe.load_recipe(pid)
+    assert r["id"] == pid
+    assert {"title", "setting", "flavour"} <= set(r)
+    steps = recipe.expand(r)
+    assert steps, "a recipe has at least one step (its own or included)"
+    made = set()
+    for step in steps:
+        ((kind, a),) = step.items()
+        if kind == "evaluate" and a.get("expect"):
+            assert (common.METRICS / a["expect"]).exists(), a["expect"]
+        if kind == "fuse":
+            assert all(":" in s for s in a["src"]), "fuse sources are DIR:WEIGHT"
+            made.add(a["out"])
+    readme = (ROOT / "pipelines" / pid / "README.md").read_text()
+    assert "<!-- BEGIN results" in readme and "<!-- END results -->" in readme
+    assert "```mermaid" in readme
+
+
+def test_leaderboard_rows_point_to_results_and_pipelines():
+    spec = yaml.safe_load((ROOT / "results/leaderboard.yaml").read_text())
+    for sec in spec["sections"]:
+        for row in sec["rows"]:
+            assert (common.METRICS / row["result"]).exists(), row["result"]
+            assert (ROOT / "pipelines" / row["pipeline"] / "recipe.yaml").exists(), row["pipeline"]
+
+
+def test_recipe_runner_end_to_end(tmp_path, monkeypatch):
+    """fuse -> evaluate on a one-image synthetic dataset, outputs under --work."""
+    data, cache, metrics = tmp_path / "data", tmp_path / "cache", tmp_path / "metrics"
+    ds = data / "rf100vl" / "toy" / "test"
+    ds.mkdir(parents=True)
+    coco = {
+        "images": [{"id": 1, "file_name": "a.jpg", "width": 100, "height": 100}],
+        "categories": [{"id": 0, "name": "dot"}],
+        "annotations": [
+            {
+                "id": 1,
+                "image_id": 1,
+                "category_id": 0,
+                "bbox": [10, 10, 20, 20],
+                "area": 400,
+                "iscrowd": 0,
+            }
+        ],
     }
+    (ds / "_annotations.coco.json").write_text(json.dumps(coco))
+    for name, box in [("a", [10, 10, 30, 30]), ("b", [10, 10, 30, 30])]:
+        common.write_predictions(
+            cache / "proposals" / name / "toy" / "test.jsonl", [rec([box], [0.9], [0])]
+        )
+    metrics.mkdir()
+    (metrics / "toy_all_test.json").write_text(json.dumps({"summary": {"mAP": 100.0}}))
+    r = {
+        "id": "toy",
+        "title": "toy",
+        "setting": "zero_shot",
+        "flavour": "test",
+        "steps": [
+            {"fuse": {"out": "fused/ab", "iou": 0.7, "src": ["proposals/a:1", "proposals/b:1"]}},
+            {"evaluate": {"pred": "fused/ab", "expect": "toy_all_test.json"}},
+        ],
+    }
+    (tmp_path / "recipe.yaml").write_text(yaml.safe_dump(r))
+    monkeypatch.setenv("OVANNOT_DATA", str(data))
+    monkeypatch.setattr(common, "CACHE", cache)
+    monkeypatch.setattr(common, "METRICS", metrics)
+    monkeypatch.setattr(common, "dataset_list", lambda spec: ["toy"])
+    import ovannot.rf100vl.evaluate as ev
+
+    monkeypatch.setattr(ev, "domains", lambda: {"toy": "Misc"})
+    monkeypatch.setattr(ev, "group", lambda name: [])
+    work = tmp_path / "work"
+    code = recipe.main([str(tmp_path / "recipe.yaml"), "--work", str(work), "--check"])
+    assert code == 0
+    assert (work / "fused/ab/toy/test.jsonl").exists()
+    assert not (cache / "fused").exists(), "--work never writes into the cache"
+    out = common.read_predictions(work / "fused/ab/toy/test.jsonl")["test/1"]
+    assert len(out["boxes"]) == 1  # the two sources' boxes were merged
+    (metrics / "toy_all_test.json").write_text(json.dumps({"summary": {"mAP": 50.0}}))
+    assert recipe.main([str(tmp_path / "recipe.yaml"), "--work", str(work), "--check"]) == 1
 
 
-CATS = [{"id": 0, "name": "tooth", "supercategory": "x"}, {"id": 1, "name": "caries"}]
-
-
-@pytest.fixture
-def root(tmp_path, load_script):
-    dl = load_script("datasets/rf100vl/download.py")
-    for split in ("train", "test"):
-        rows = [
-            row("68_10", "b.png", 40, 30, [1], [[1.0, 2.0, 10.0, 5.0]]),
-            row("68_2", "a.png", 20, 10, [0, 0], [[0.0, 0.0, 5.0, 5.0], [5.0, 5.0, 4.0, 4.0]]),
-        ]
-        coco, info = dl.to_coco(rows, CATS, tmp_path / "ufba-425" / split)
-        write_json(tmp_path / "ufba-425" / split / "_annotations.coco.json", {**coco, "info": info})
-    return tmp_path
-
-
-def test_conversion_orders_images_and_keeps_boxes(root):
-    coco = read_json(root / "ufba-425" / "test" / "_annotations.coco.json")
-    assert [i["hf_image_id"] for i in coco["images"]] == ["68_2", "68_10"]  # numeric order
-    assert coco["categories"] == [{"id": 0, "name": "tooth"}, {"id": 1, "name": "caries"}]
-    assert [a["image_id"] for a in coco["annotations"]] == [0, 0, 1]
-    assert coco["annotations"][2]["bbox"] == [1.0, 2.0, 10.0, 5.0]
-    assert coco["info"]["image_size_mismatch"] == 0
-    assert coco["images"][0]["original_file_name"] == "a.png"
-    assert (root / "ufba-425" / "test" / "images" / "000000.png").exists()  # opaque name
-
-
-def test_loader_spec_images_and_ground_truth(root):
-    loader = DATASETS.get("rf100vl")({"name": "ufba-425", "root": str(root)})
-    spec = loader.spec()
-    assert spec.class_names == ["tooth", "caries"]
-    assert spec.domain == "Lab Imaging"
-    assert spec.splits == {"train": ["train/0", "train/1"], "test": ["test/0", "test/1"]}
-    tooth = spec.classes[0].exemplars
-    assert [e.image_id for e in tooth] == ["train/0", "train/0"]
-    assert tooth[1].bbox_xyxy == (5.0, 5.0, 9.0, 9.0)
-    zero = restrict_to_setting(spec, Setting.ZERO_SHOT)
-    assert all(not c.exemplars for c in zero.classes) and zero.domain == ""
-    few = restrict_to_setting(spec, Setting.FEW_SHOT)
-    assert few.classes[0].exemplars and few.domain == ""  # domain is never passed (D4)
-
-    images = loader.images("test")
-    assert [(i.image_id, i.width, i.height) for i in images] == [
-        ("test/0", 20, 10),
-        ("test/1", 40, 30),
-    ]
-    gt = loader.ground_truth("test")
-    assert gt.image_ids == {"test/0": 0, "test/1": 1}
-
-
-def test_unknown_dataset_is_an_error():
-    with pytest.raises(ValueError, match="unknown"):
-        DATASETS.get("rf100vl")({"name": "not-a-dataset"})
+def test_fuse_dirs_skips_datasets_missing_from_a_source(tmp_path):
+    common.write_predictions(tmp_path / "a" / "x" / "test.jsonl", [rec([[0, 0, 1, 1]], [1.0], [0])])
+    done = fuse_dirs([(tmp_path / "a", 1.0), (tmp_path / "b", 1.0)], tmp_path / "o", "test", ["x"])
+    assert done == [] and not (tmp_path / "o").exists()

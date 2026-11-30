@@ -9,10 +9,11 @@ subset), the latest run. Writes:
 
 - ``results/leaderboard.md``: one row per pipeline and dataset, plus the mean of each run;
 - the index section of ``pipelines/README.md`` (one line per pipeline: best mean mAP);
-- section 9 of each pipeline README (its own rows).
+- the results section of each pipeline README (its own rows).
 
-The leaderboard also ranks the RF100-VL state of the art (published numbers and our
-``scripts/sota`` test results) from ``results/rf100vl_sota.json``.
+The RF100-VL part (published numbers and our pipelines, full test and mini-tests) is built from
+``results/leaderboard.yaml`` and the results JSONs of ``results/metrics/``; the results block of
+each recipe pipeline's README (``pipelines/<id>/recipe.yaml``) from its ``evaluate`` steps.
 
 Settings and subsets are never mixed in one table (README, "Reading the leaderboard").
 """
@@ -24,10 +25,14 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))  # run as a script, the package may not be installed
 
 from ovannot.utils.io import read_json  # noqa: E402
+
+METRICS = ROOT / "results" / "metrics"
 
 RUN_NAME = re.compile(r"^(?P<date>\d{4}-\d{2}-\d{2})_(?P<pipeline>.+)_(?P<hash>[0-9a-f]{8})$")
 COLUMNS = {  # task -> (header, metrics.json key); the first one is the headline metric
@@ -117,36 +122,88 @@ def tables(runs: list[tuple[Path, dict]], pipeline: str | None = None) -> str:
     return "\n".join(parts).strip()
 
 
-def sota_section(path: Path, results: Path) -> str:
-    """Ranked tables, per setting, of published RF100-VL test numbers and ours (mAP read from
-    ``scripts/sota/evaluate.py`` result files). Missing result files are skipped."""
-    spec = read_json(path)
-    parts = ["## RF100-VL test (100 datasets): state of the art and ours\n"]
-    for setting in spec["settings"].values():
-        entries = [
-            (
-                e["mAP"],
-                e["method"] + (f" ({e['note']})" if e.get("note") else ""),
-                e["source"],
-                False,
+def metrics(rel: str) -> dict:
+    return read_json(METRICS / rel)["summary"]
+
+
+def gpu_cost() -> dict[str, float]:
+    """B200 GPU-seconds per image by results file (``ovannot.rf100vl.analysis.efficiency``)."""
+    f = METRICS / "efficiency.json"
+    if not f.exists():
+        return {}
+    return {
+        p["results"] + ".json": p["gpu_s_per_image"]
+        for p in read_json(f)["pipelines"]
+        if p.get("gpu_s_per_image") is not None
+    }
+
+
+def link(pid: str, prefix: str = "../pipelines/") -> str:
+    return f"[`{pid}`]({prefix}{pid}/)"
+
+
+def rf100vl_sections(spec: dict) -> str:
+    """One table per section of ``results/leaderboard.yaml``; sections with published numbers
+    are ranked together with them, the mini-test ones show how many images each row covers."""
+    cost = gpu_cost()
+    parts = []
+    for sec in spec["sections"]:
+        entries = []
+        for e in sec.get("published", []):
+            name = e["method"] + (f" ({e['note']})" if e.get("note") else "")
+            entries.append(
+                (
+                    e["mAP"],
+                    f"| {{rank}} | {name} | published | {e['mAP']:.1f} | | | | {e['source']} |",
+                )
             )
-            for e in setting["published"]
-        ]
-        for e in setting["ours"]:
-            f = results / e["result"]
-            if f.exists():
-                mean = read_json(f)["summary"]["mAP"]
-                entries.append((mean, f"**Ours:** {e['method']}", f"`{f.relative_to(ROOT)}`", True))
+        for r in sec["rows"]:
+            s = metrics(r["result"])
+            c = cost.get(r["result"])
+            entries.append(
+                (
+                    s["mAP"],
+                    f"| {{rank}} | **Ours:** {r['method']} | {link(r['pipeline'])} "
+                    f"| **{s['mAP']:.2f}** "
+                    f"| {s['AP50']:.2f} | {s['n_datasets']} | {f'{c:.2f}' if c else ''} "
+                    f"| [`{r['result']}`](metrics/{r['result']}) |",
+                )
+            )
         entries.sort(key=lambda x: -x[0])
-        parts.append(f"**{setting['title'].capitalize()}**, mean mAP (in %)\n")
-        lines = ["| Rank | Method | mAP | Source |", "|---:|---|---:|---|"]
-        lines += [
-            f"| {i} | {name} | {f'**{v:.2f}**' if ours else f'{v:.1f}'} | {src} |"
-            for i, (v, name, src, ours) in enumerate(entries, 1)
-        ]
-        parts.append("\n".join(lines) + "\n")
-    parts.append(spec["context"] + "\n")
+        head = (
+            "| Rank | Method | Pipeline | mAP | AP50 | Datasets | GPU-s/img | Source |\n"
+            "|---:|---|---|---:|---:|---:|---:|---|"
+        )
+        lines = [line.format(rank=i) for i, (_, line) in enumerate(entries, 1)]
+        parts.append(f"### {sec['title']}\n\n{sec['about']}\n\n" + "\n".join([head, *lines]) + "\n")
+    parts.append(f"_{spec['context']}_\n")
     return "\n".join(parts)
+
+
+def recipe_results(pid: str) -> str:
+    """Results block of a recipe pipeline's README: every evaluate step with a stored result."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from ovannot.rf100vl.recipe import expand, load_recipe
+
+    own = [s["evaluate"] for s in load_recipe(pid).get("steps", []) if "evaluate" in s]
+    cost = gpu_cost()
+    lines = [
+        "| Output | Evaluation set | mAP | AP50 | Held-out mAP | GPU-s/img | Results JSON |",
+        "|---|---|---:|---:|---:|---:|---|",
+    ]
+    for a in own:
+        if not a.get("expect"):
+            continue
+        s = metrics(a["expect"])
+        ev = f"mini-test {a['images']}" if a.get("images") else "full test"
+        c = cost.get(a["expect"])
+        lines.append(
+            f"| `{a['pred']}` | {ev} ({s['n_datasets']} datasets) | **{s['mAP']:.2f}** "
+            f"| {s['AP50']:.2f} | {s['mAP_heldout']:.2f} | {f'{c:.2f}' if c else ''} "
+            f"| [`{a['expect']}`](../../results/metrics/{a['expect']}) |"
+        )
+    del expand
+    return "\n".join(lines)
 
 
 def replace_block(path: Path, name: str, body: str) -> None:
@@ -176,40 +233,59 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(runs)} private run(s) -> {out.relative_to(ROOT)}")
         return 0
     runs = latest_runs(ROOT / "results" / "runs")
+    spec = yaml.safe_load((ROOT / "results" / "leaderboard.yaml").read_text())
     board = ROOT / "results" / "leaderboard.md"
     board.write_text(
         "# Leaderboard\n\n"
-        "Generated by `scripts/make_leaderboard.py` from `results/runs/*/metrics.json` and "
-        "`results/rf100vl_sota.json`; never "
-        "edit by hand. How to read it: [README](../README.md#reading-the-leaderboard).\n\n"
-        + sota_section(
-            ROOT / "results" / "rf100vl_sota.json", ROOT / "research/rf100vl_sota/results"
-        )
-        + "\n## Repository pipelines (`results/runs`)\n\n"
+        "Generated by `scripts/make_leaderboard.py` from `results/leaderboard.yaml`, "
+        "`results/metrics/` and `results/runs/`; never edit by hand. The full story, with images, "
+        "is [REPORT_FULL.ipynb](REPORT_FULL.ipynb).\n\n"
+        "## Task 2: detection on RF100-VL\n\n"
+        + rf100vl_sections(spec)
+        + '\n## Task 1: classification with a "none" answer (ELEVATER open-set subset, dev)\n\n'
         + tables(runs)
         + "\n",
         encoding="utf-8",
     )
-    best: dict[str, tuple[float, str, str]] = {}
-    for _, m in runs:
-        metric_name, key = COLUMNS[task_of(m)][0]
-        label = f"{m['setting']}, {m['subset']}"
-        value = m["mean"][key]
-        if m["pipeline"] not in best or value > best[m["pipeline"]][0]:
-            best[m["pipeline"]] = (value, metric_name, label)
-    index = ["| Pipeline | Best mean (headline metric) | Setting, subset |", "|---|---:|---|"]
-    index += [
-        f"| [`{p}`]({p}/) | {pct(v)} ({name}) | {lbl} |"
-        for p, (v, name, lbl) in sorted(best.items())
-    ]
-    replace_block(
-        ROOT / "pipelines" / "README.md",
-        "pipelines-index",
-        "\n".join(index) if best else "_No pipeline has been run yet._",
+    index = ["| Pipeline | Task | Setting | What | Best result |", "|---|---|---|---|---|"]
+    for folder in sorted((ROOT / "pipelines").glob("[!_]*/")):
+        pid = folder.name
+        if (folder / "recipe.yaml").exists():
+            r = yaml.safe_load((folder / "recipe.yaml").read_text())
+            evs = [
+                s["evaluate"]
+                for s in r.get("steps", [])
+                if "evaluate" in s and s["evaluate"].get("expect")
+            ]
+            full = [metrics(e["expect"])["mAP"] for e in evs if not e.get("images")]
+            mini = [(metrics(e["expect"])["mAP"], e["images"]) for e in evs if e.get("images")]
+            best = (
+                f"{max(full):.2f} mAP (full test)"
+                if full
+                else (f"{max(mini)[0]:.2f} mAP (mini-test {max(mini)[1]})" if mini else "")
+            )
+            index.append(
+                f"| [`{pid}`]({pid}/) | detection | {r['setting']} "
+                f"| {r['title'].strip(chr(34))} | {best} |"
+            )
+            replace_block(folder / "README.md", "results", recipe_results(pid))
+        elif (folder / "pipeline.py").exists():
+            mine = [(m, d) for d, m in runs if m["pipeline"] == pid]
+            if mine:
+                metric_name, key = COLUMNS[task_of(mine[0][0])][0]
+                v = max(m["mean"][key] for m, _ in mine)
+                best = f"{pct(v)} {metric_name} ({mine[0][0]['subset']})"
+            else:
+                best = ""
+            index.append(
+                f"| [`{pid}`]({pid}/) | {task_of(mine[0][0]) if mine else ''} | | | {best} |"
+            )
+            replace_block(folder / "README.md", "results", tables(runs, pid))
+    replace_block(ROOT / "pipelines" / "README.md", "pipelines-index", "\n".join(index))
+    print(
+        f"{len(runs)} run(s), {len(spec['sections'])} RF100-VL section(s) "
+        f"-> {board.relative_to(ROOT)}"
     )
-    for readme in sorted((ROOT / "pipelines").glob("[!_]*/README.md")):
-        replace_block(readme, "results", tables(runs, readme.parent.name))
-    print(f"{len(runs)} run(s) -> {board.relative_to(ROOT)}")
     return 0
 
 

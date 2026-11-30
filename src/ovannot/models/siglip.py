@@ -1,4 +1,6 @@
-"""SigLIP / SigLIP 2 image-text scorer, reached over HTTP (server: ``serving/siglip_server.py``).
+"""SigLIP / SigLIP 2 image-text scorer, reached over HTTP.
+
+Server: ``scripts/serving/siglip_server.py``.
 
 ``logits(image, texts)`` returns ``logit_scale * <image, text> + logit_bias`` per text, the
 model's own zero-shot logits (``sigmoid`` gives SigLIP's independent probabilities). Text and

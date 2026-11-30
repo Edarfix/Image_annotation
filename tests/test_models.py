@@ -8,7 +8,6 @@ from PIL import Image
 
 from ovannot.core.errors import EmptyOutputError, ModelError, ParseError
 from ovannot.models.mllm_client import OpenAIMLLM, parse_json_list
-from ovannot.models.sam3 import SAM3
 
 QWEN = {
     "kind": "openai_mllm",
@@ -137,31 +136,3 @@ def test_endpoint_env_overrides_config(monkeypatch, tmp_path):
     monkeypatch.setenv("OVANNOT_ENDPOINT_TEST", "http://elsewhere:9/v1")
     mllm = OpenAIMLLM("qwen", {**QWEN, "endpoint_env": "OVANNOT_ENDPOINT_TEST"})
     assert str(mllm._client.base_url).startswith("http://elsewhere:9/v1")
-
-
-def test_sam3_client(tmp_path, image, monkeypatch):
-    monkeypatch.setenv("OVANNOT_CACHE", str(tmp_path))
-    cfg = {
-        k: v
-        for k, v in QWEN.items()
-        if k not in ("served_model_name", "coord_format", "generation")
-    }
-    sam3 = SAM3("sam3", {**cfg, "kind": "sam3_http"})
-    answer = {
-        "width": 200,
-        "height": 100,
-        "results": [
-            {"phrase": "dent", "boxes": [[1, 2, 30, 40]], "scores": [0.8]},
-            {"phrase": "crack", "boxes": [], "scores": []},
-        ],
-    }
-    sam3._client, calls = fake(lambda r: httpx.Response(200, json=answer))
-    out = sam3.detect(image, ["dent", "crack"], threshold=0.1)
-    assert [(g.phrase, g.boxes, g.scores) for g in out] == [
-        ("dent", [(1, 2, 30, 40)], [0.8]),
-        ("crack", [], []),
-    ]
-    body = json.loads(calls[0].content)
-    assert body["image_path"] == str(image.resolve()) and body["threshold"] == 0.1
-    sam3.detect(image, ["dent", "crack"], threshold=0.1)
-    assert len(calls) == 1  # cached

@@ -1,7 +1,0 @@
-{
- "_comment": "MLLM set-verifier prompt v2 (workstream B, 2026-11-20): v1 with the class names as a JSON list (names_format json). Everything else as v1.",
- "user": "The image shows {k} numbered candidate boxes proposed by an automatic object detector for the categories: {names}. Each box is drawn in colour with its number at its top-left corner. Candidates (number. proposed category [x1, y1, x2, y2] in pixels of this {w} x {h} image):\n{lines}\nFor each candidate, estimate the probability that it is a correct detection: the box tightly encloses one whole instance of its proposed category. It is wrong if it is on background or on another kind of object, if the category is wrong, if it covers several instances or only part of one, or if it is much too large or too small. Answer with a JSON list of {{\"id\": <number>, \"p\": <probability from 0 to 1>}}, one entry per candidate, in order.",
- "claude_system": "You are a precise visual object detector. Answer only with the JSON requested.",
- "codex_prefix": "Answer directly from the attached image. Do not run any command, do not read or write any file and do not use any tool.\n\n",
- "names_format": "json"
-}

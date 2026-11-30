@@ -1,0 +1,1268 @@
+"""Shared loading and plotting code for the RF100-VL result notebooks (CPU only).
+
+Reads only cached predictions and results JSONs; never calls a model.
+
+- Predictions: ``cache/rf100vl/<path>/<dataset>/<split>.jsonl``, one record per image
+  ``{"image_id", "boxes" (xyxy pixels), "scores", "labels" (index into categories sorted by id)}``.
+- Ground truth and images: ``data/rf100vl/<dataset>/<split>/_annotations.coco.json`` and ``images/``.
+- Results: ``results/metrics/<name>.json`` (``ovannot.rf100vl.evaluate``).
+
+Colours in every image figure: ground truth green; predictions blue when they match a
+ground-truth box of the same class at IoU >= 0.5 (true positive), purple when that ground-truth box
+was already taken by a higher-scored box (duplicate), orange when they overlap a ground-truth box of
+another class at IoU >= 0.5 (wrong class), red otherwise (false positive).
+"""
+
+from __future__ import annotations
+
+import json
+import textwrap
+from functools import lru_cache
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from IPython.display import Markdown, display
+from PIL import Image, ImageOps
+
+from ovannot.rf100vl import common
+
+ROOT = common.ROOT
+RES = common.METRICS
+CACHE = common.CACHE
+DATA = common.DATA / "rf100vl"
+DOMAINS = json.loads((ROOT / "datasets/rf100vl/domains.json").read_text())["domains"]
+DOMAIN_ORDER = ["Aerial", "Document", "Flora/Fauna", "Industrial", "Lab Imaging", "Misc", "Sport"]
+DOMAIN_COLOR = dict(
+    zip(
+        DOMAIN_ORDER,
+        ["#4c78a8", "#f58518", "#54a24b", "#b279a2", "#e45756", "#9d755d", "#72b7b2"],
+        strict=False,
+    )
+)
+C_GT, C_TP, C_CLS, C_FP, C_DUP = "#00e000", "#1f8fff", "#ff9900", "#ff2020", "#b040ff"
+
+# Short label -> prediction folder under cache/rf100vl. "rescore:" entries are computed on the fly.
+PIPES = {
+    # detectors and fusions (full test)
+    "SAM 3": "proposals/sam3",
+    "MM-GDINO-L": "proposals/mmgdino_l",
+    "MM-GDINO-B": "proposals/mmgdino_b",
+    "sam3_mx": "fused/sam3_mx_self",
+    "eff3": "fused/eff3",
+    "five": "fused/five",
+    # MLLM alone (mt5 for the API / subscription models, full test for Qwen 122B / 9B)
+    "Sonnet": "proposals/mllm_B_sonnet",
+    "Opus": "proposals/mllm_B_opus",
+    "GPT-5.6": "proposals/mllm_B_gpt",
+    "GLM 5.3f": "proposals/mllm_B_glmf",
+    "Mistral L4": "proposals/mllm_B_ml4",
+    "Qwen3-VL-30B": "proposals/mllm_B_q3vl30",
+    "Qwen 122B": "proposals/mllm_q122",
+    "Qwen 9B": "proposals/mllm_q9",
+    # five + MLLM boxes (WBF), at the W chosen on dev
+    "five+Sonnet": "fused/B_five_B_sonnet_w5",
+    "five+Opus": "fused/B_five_B_opus_w5",
+    "five+GPT": "fused/B_five_B_gpt_w1",
+    "five+GLM": "fused/B_five_B_glmf_w1",
+    "five+Mistral": "fused/B_five_B_ml4_w1",
+    "five+Qwen122B": "fused/five_mllmq122",
+    "eff3+Qwen9B": "fused/eff3_mllmq9",
+    # round 2 (workstream B): prompt v2 (class names as a JSON list), effort low, lenient parse
+    "Sonnet v2": "proposals/mllm_B2_sonnet_v2",  # mt5
+    "ML4 v2": "proposals/mllm_B2_ml4_v2low",  # full test
+    "GLM v2": "proposals/mllm_B2_glm_v2",  # full test
+    "five+ML4v2": "fused/five_mllmml4v2",  # five:5 + ML4 v2:1
+    "five+Q122+ML4v2": "fused/five_q122_ml4v2",  # five:5 + Qwen122:1 + ML4 v2:1
+    "4-source best": "fused/five_q122_ml4v2_glmv2",  # five:5 + Qwen122:1 + ML4 v2:1 + GLM v2:1
+    "five+Sonv2+ML4": "fused/B2mt_five_son2v_ml4",  # five:5 + Sonnet v2:5 + ML4 v2:1 (mt5)
+    # crop verifier (122B) re-scoring of five (p15_zs_top)
+    "five+verifier": "rescore:verify/q122_five_desc:fused/five",  # keeps P(yes) per box
+    "five+verifier+Q122": "A/top_q122_mllmq122",
+    "top (27.68)": "A/top_q122_4way",  # five re-scored + Qwen122 + ML4 v2 + GLM v2, 5:1:1:1
+    # SAM 3 box tightening of MLLM boxes (p16_zs_mllm_alone)
+    "Qwen 122B tight": "A/test_mllm_q122",
+    # agents (mini-test subsets)
+    "Sonnet C1": "agent_c/c1_sonnet_mt2",
+    "Sonnet C2": "agent_c/c2_sonnet_mt2_m0.3_0.1",
+    "GPT C1": "agent_c/c1_gpt_mt2",
+    "GPT C2": "agent_c/c2_gpt_mt2_m0.3_0.1",
+    "Qwen C1t": "agent_c/q36_c1t_mt5",
+    "Qwen C2": "agent_c/q36_c2_mt5_m0.3_0.1",
+    # few-shot (10-shot fine-tuned MM-GDINO, p20-p22)
+    "ft-B": "proposals/ft_mmgdino_b_v2",
+    "ft-L": "proposals/ft_mmgdino_l_v2",
+    "few-shot top": "fused/fs_bl_five",
+    # distilled student (p18_zs_distilled; full test)
+    "student": "proposals/ft_mmgdino_b_dist5q_t0.3",
+    "teacher": "fused/five_mllmq122",
+    "pseudo-labels": "thresh:0.3:fused/five_mllmq122",
+}
+
+
+def setup() -> None:
+    """JPEG figures (160 dpi: readable in the notebook while keeping it reasonably light)."""
+    plt.rcParams.update({"figure.dpi": 160, "savefig.dpi": 160, "font.size": 9})
+    try:
+        ip = get_ipython()
+        ip.run_line_magic("config", "InlineBackend.figure_formats = ['jpeg']")
+        ip.run_line_magic(
+            "config",
+            "InlineBackend.print_figure_kwargs = "
+            "{'bbox_inches': 'tight', 'pil_kwargs': {'quality': 70}}",
+        )
+    except NameError:
+        pass
+
+
+def md(text: str) -> None:
+    display(Markdown(textwrap.dedent(text)))
+
+
+# ----------------------------------------------------------------------------- data
+
+
+@lru_cache(maxsize=64)
+def coco(ds: str, split: str = "test") -> dict:
+    c = json.loads((DATA / ds / split / "_annotations.coco.json").read_text())
+    c["_by_id"] = {im["id"]: im for im in c["images"]}
+    anns: dict[int, list] = {}
+    for a in c["annotations"]:
+        anns.setdefault(a["image_id"], []).append(a)
+    c["_anns"] = anns
+    cats = sorted(c["categories"], key=lambda x: x["id"])
+    c["_names"] = [x["name"] for x in cats]
+    c["_cat_index"] = {x["id"]: i for i, x in enumerate(cats)}
+    return c
+
+
+def names(ds: str, split: str = "test") -> list[str]:
+    """Class names in label-index order (categories sorted by id)."""
+    return coco(ds, split)["_names"]
+
+
+def gt(ds: str, iid: str) -> tuple[np.ndarray, np.ndarray]:
+    """Ground-truth boxes (xyxy) and label indices of image ``iid`` (e.g. ``"test/42"``)."""
+    split, n = iid.split("/")
+    c = coco(ds, split)
+    anns = c["_anns"].get(int(n), [])
+    b = np.array(
+        [
+            [a["bbox"][0], a["bbox"][1], a["bbox"][0] + a["bbox"][2], a["bbox"][1] + a["bbox"][3]]
+            for a in anns
+        ]
+    ).reshape(-1, 4)
+    lab = np.array([c["_cat_index"][a["category_id"]] for a in anns], dtype=int)
+    return b, lab
+
+
+def image(ds: str, iid: str, max_side: int = 640) -> tuple[Image.Image, float]:
+    split, n = iid.split("/")
+    info = coco(ds, split)["_by_id"][int(n)]
+    im = ImageOps.exif_transpose(Image.open(DATA / ds / split / "images" / info["file_name"]))
+    im = im.convert("RGB")
+    s = min(1.0, max_side / max(im.size))
+    if s < 1:
+        im = im.resize((round(im.width * s), round(im.height * s)), Image.BILINEAR)
+    return im, s
+
+
+def _read_jsonl(path: Path) -> dict[str, dict]:
+    out = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                out[r["image_id"]] = r
+    return out
+
+
+@lru_cache(maxsize=256)
+def preds(path: str, ds: str, split: str = "test") -> dict[str, dict]:
+    """All records of one prediction folder for one dataset ({} when not run)."""
+    if path.startswith("rescore:"):
+        _, ver, base = path.split(":")
+        return rescore(preds(base, ds, split), _read_jsonl(CACHE / ver / ds / f"{split}.jsonl"))
+    if path.startswith("thresh:"):  # pseudo-labels: boxes of a teacher with score >= tau
+        _, tau, base = path.split(":")
+        return {i: _keep(r, float(tau)) for i, r in preds(base, ds, split).items()}
+    return _read_jsonl(CACHE / path / ds / f"{split}.jsonl")
+
+
+def _keep(rec: dict, tau: float) -> dict:
+    k = [i for i, x in enumerate(rec["scores"]) if x >= tau]
+    return {**rec, **{f: [rec[f][i] for i in k] for f in ("boxes", "scores", "labels")}}
+
+
+def pred(pipe: str, ds: str, iid: str) -> dict | None:
+    """Record of one image for a pipeline label of PIPES (or a raw cache path)."""
+    path = PIPES.get(pipe, pipe)
+    return preds(path, ds, iid.split("/")[0]).get(iid)
+
+
+def rescore(base: dict, ver: dict, alpha: float = 0.25, p_rest: float = 0.05) -> dict:
+    """Verifier re-scoring, as ovannot.rf100vl.rescore (geo): s^(1-a) * p^a, p = p_rest beyond
+    the verified top-K. Only images with verifier answers are returned."""
+    out = {}
+    for iid, rec in base.items():
+        if iid not in ver:
+            continue
+        ps = ver[iid].get("p_yes", [])
+        sc = [
+            (s ** (1 - alpha)) * ((ps[i] if i < len(ps) and ps[i] is not None else p_rest) ** alpha)
+            for i, s in enumerate(rec["scores"])
+        ]
+        order = sorted(range(len(sc)), key=lambda i: -sc[i])
+        out[iid] = {
+            "image_id": iid,
+            "boxes": [rec["boxes"][i] for i in order],
+            "scores": [sc[i] for i in order],
+            "labels": [rec["labels"][i] for i in order],
+            "p_yes": [ps[i] if i < len(ps) else None for i in order],
+        }
+    return out
+
+
+# ----------------------------------------------------------------------------- matching
+
+
+def iou(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    a, b = np.asarray(a, float).reshape(-1, 4), np.asarray(b, float).reshape(-1, 4)
+    x0 = np.maximum(a[:, None, 0], b[None, :, 0])
+    y0 = np.maximum(a[:, None, 1], b[None, :, 1])
+    x1 = np.minimum(a[:, None, 2], b[None, :, 2])
+    y1 = np.minimum(a[:, None, 3], b[None, :, 3])
+    inter = np.clip(x1 - x0, 0, None) * np.clip(y1 - y0, 0, None)
+    area = lambda z: (z[:, 2] - z[:, 0]) * (z[:, 3] - z[:, 1])  # noqa: E731
+    return inter / np.maximum(area(a)[:, None] + area(b)[None, :] - inter, 1e-9)
+
+
+def top(rec: dict | None, n: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    if not rec or not rec["boxes"]:
+        return np.zeros((0, 4)), np.zeros(0), np.zeros(0, int)
+    s = np.asarray(rec["scores"], float)
+    o = np.argsort(-s, kind="stable")[:n]
+    return np.asarray(rec["boxes"], float)[o], s[o], np.asarray(rec["labels"], int)[o]
+
+
+def match(boxes, labels, gtb, gtl, thr: float = 0.5, with_iou: bool = False):
+    """Greedy COCO-style matching of score-sorted boxes: 'tp', 'dup' (IoU >= thr with a box of
+    the same class already matched by a higher-scored box), 'cls' (IoU >= thr with a box of
+    another class only) or 'fp' (with ``with_iou``: also the IoU of each true positive). For AP,
+    'dup', 'cls' and 'fp' are all false positives."""
+    status, used, ious = [], np.zeros(len(gtl), bool), []
+    m = iou(boxes, gtb) if len(gtl) and len(boxes) else np.zeros((len(boxes), len(gtl)))
+    for i in range(len(boxes)):
+        same = np.where((gtl == labels[i]) & ~used, m[i], 0.0)
+        j = int(np.argmax(same)) if len(gtl) else -1
+        if j >= 0 and same[j] >= thr:
+            used[j] = True
+            status.append("tp")
+            ious.append(float(same[j]))
+        elif len(gtl) and np.where(gtl == labels[i], m[i], 0.0).max() >= thr:
+            status.append("dup")
+        elif len(gtl) and m[i].max() >= thr:
+            status.append("cls")
+        else:
+            status.append("fp")
+    return (status, ious) if with_iou else status
+
+
+# ----------------------------------------------------------------------------- image figures
+
+
+def _draw(ax, b, color, s, lw=1.6, text=None):
+    x0, y0, x1, y1 = (np.asarray(b) * s).tolist()
+    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, ec=color, lw=lw))
+    if text:
+        ax.text(
+            x0,
+            y0,
+            text,
+            color="white",
+            fontsize=6,
+            va="bottom",
+            bbox=dict(fc=color, ec="none", pad=0.5, alpha=0.8),
+        )
+
+
+def n_top(ds: str, iid: str, n: int | str = "gt") -> int:
+    """Number of boxes drawn per pipeline: the number of ground-truth boxes (at least 3, at most
+    40) by default, i.e. the boxes that matter most for AP."""
+    if n == "gt":
+        return int(np.clip(len(gt(ds, iid)[1]), 3, 40))
+    return int(n)
+
+
+def short_names(nm: list[str]) -> list[str]:
+    """Class names without the words they all share at the start ("Nestle every day dairy
+    whitener 400g" -> "…whitener 400g"), so that truncated labels keep what tells them apart."""
+    import os
+
+    pre = os.path.commonprefix(nm) if len(nm) > 1 else ""  # noqa: RUF071 (strings, on purpose)
+    pre = pre[: pre.rfind(" ") + 1]  # whole words only
+    return [("…" + x[len(pre) :]) if len(pre) >= 4 else x for x in nm]
+
+
+def panel(
+    ax,
+    ds: str,
+    iid: str,
+    pipe: str | None = None,
+    n: int | str = "gt",
+    show_labels: bool = False,
+    max_side: int = 480,
+    title: str | None = None,
+    thr: float = 0.5,
+    label_len: int = 12,
+) -> None:
+    im, s = image(ds, iid, max_side)
+    ax.imshow(im)
+    ax.set_xticks([]), ax.set_yticks([])
+    gtb, gtl = gt(ds, iid)
+    nm = short_names(names(ds, iid.split("/")[0]))
+    if pipe is None:
+        for b, lab in zip(gtb, gtl, strict=False):
+            _draw(ax, b, C_GT, s, text=nm[lab][: label_len + 2] if show_labels else None)
+        t = f"GT: {len(gtl)} boxes"
+    else:
+        rec = pred(pipe, ds, iid)
+        if rec is None:
+            ax.text(
+                0.5,
+                0.5,
+                "not run on\nthis image",
+                transform=ax.transAxes,
+                ha="center",
+                va="center",
+                color="white",
+                fontsize=11,
+                bbox=dict(fc="black", alpha=0.6),
+            )
+            t = f"{pipe}: -"
+        else:
+            k = n_top(ds, iid, n)
+            b, sc, lab = top(rec, k)
+            st, _ious = match(b, lab, gtb, gtl, thr, with_iou=True)
+            col = {"tp": C_TP, "cls": C_CLS, "fp": C_FP, "dup": C_DUP}
+            for bi, li, si, ss in list(zip(b, lab, sc, st, strict=False))[::-1]:  # best on top
+                _draw(
+                    ax,
+                    bi,
+                    col[ss],
+                    s,
+                    lw=1.4,
+                    text=f"{nm[li][:label_len]} {si:.2f}" if show_labels else None,
+                )
+            ntp = st.count("tp")
+            t = f"{pipe}: {ntp}/{len(gtl)} TP in top {k}"
+            if thr != 0.5:  # strict colouring: also give the IoU-0.5 count and the mean IoU
+                st5, i5 = match(b, lab, gtb, gtl, 0.5, with_iou=True)
+                t = f"{pipe}: TP {st5.count('tp')}@.5, {ntp}@{thr:g} / {len(gtl)}" + (
+                    f", mIoU {np.mean(i5):.2f}" if i5 else ""
+                )
+            if st.count("dup"):
+                t += f", {st.count('dup')} dup"
+            if st.count("cls"):
+                t += f", {st.count('cls')} wrong cls"
+    ax.set_title(title or t, fontsize=8)
+
+
+def compare(
+    images: list[tuple[str, str]],
+    pipes: list[str],
+    n: int | str = "gt",
+    show_labels: bool = False,
+    col_w: float = 2.9,
+    max_side: int = 480,
+    thr: float = 0.5,
+    label_len: int = 12,
+    ncols: int | None = None,
+) -> None:
+    """Rows = images, columns = ground truth + one column per pipeline (with ``ncols``, the
+    panels of one image wrap over several rows)."""
+    if ncols:
+        for ds, iid in images:
+            cells = [None, *pipes]
+            rows = -(-len(cells) // ncols)
+            w, h = image(ds, iid, max_side)[0].size
+            aspect = h / w
+            fig, axes = plt.subplots(
+                rows, ncols, figsize=(col_w * ncols, (col_w * aspect + 0.35) * rows), squeeze=False
+            )
+            for k, ax in enumerate(axes.flat):
+                if k < len(cells):
+                    panel(ax, ds, iid, cells[k], n, show_labels, max_side, thr=thr,
+                          label_len=label_len)  # fmt: skip
+                else:
+                    ax.axis("off")
+            fig.tight_layout()
+            plt.show()
+        return
+    cols = 1 + len(pipes)
+    fig, axes = plt.subplots(
+        len(images), cols, figsize=(col_w * cols, col_w * 0.85 * len(images)), squeeze=False
+    )
+    for r, (ds, iid) in enumerate(images):
+        panel(axes[r, 0], ds, iid, None, show_labels=show_labels, max_side=max_side)
+        axes[r, 0].set_ylabel(f"{ds[:22]}\n{iid} ({DOMAINS[ds]})", fontsize=7)
+        for c, p in enumerate(pipes, 1):
+            panel(axes[r, c], ds, iid, p, n, show_labels, max_side, thr=thr, label_len=label_len)
+    fig.tight_layout()
+    plt.show()
+
+
+def legend() -> None:
+    md(
+        f"Colours: <span style='color:{C_GT}'>**ground truth**</span>, "
+        f"<span style='color:{C_TP}'>**true positive**</span> (same class, IoU ≥ 0.5), "
+        f"<span style='color:{C_DUP}'>**duplicate**</span> (same class, IoU ≥ 0.5 with a "
+        "ground-truth box already taken by a higher-scored box), "
+        f"<span style='color:{C_CLS}'>**right place, wrong class**</span>, "
+        f"<span style='color:{C_FP}'>**false positive**</span> (no ground-truth box at IoU ≥ 0.5). "
+        "For AP, duplicates, wrong-class and red boxes are all false positives. Each pipeline shows "
+        "its top-N boxes by score, N = number of ground-truth boxes (min 3, max 40)."
+    )
+
+
+def classes(ds: str, k: int = 40) -> None:
+    nm = names(ds)
+    md(
+        f"**{ds}** ({DOMAINS[ds]}), {len(nm)} classes: "
+        + ", ".join(f"`{x}`" for x in nm[:k])
+        + (" …" if len(nm) > k else "")
+    )
+
+
+# ----------------------------------------------------------------------------- report examples
+
+EXAMPLE_SCORES = ROOT / "results" / "analysis" / "example_scores.json"
+EXAMPLE_RESULTS = {  # pipeline label of example_scores.json -> full-test results JSON
+    "SAM 3": "zs_sam3_all_test",
+    "sam3_mx": "zs_sam3_mx_all_test",
+    "five": "zs_five_all_test",
+    "top (27.68)": "zs_top_q122_4way_all_test",
+}
+
+
+def blank(ds: str, iid: str, max_side: int = 1600) -> None:
+    """The image alone (EXIF-transposed), at its own resolution up to ``max_side``."""
+    import io
+
+    from IPython.display import Image as IImage
+
+    im, s = image(ds, iid, max_side)
+    w0, h0 = round(im.width / s), round(im.height / s)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=88)
+    md(
+        f"*`{ds}` `{iid}`: {w0} × {h0} px"
+        + (f", shown at {im.width} × {im.height}*" if s < 1 else ", full resolution*")
+    )
+    display(IImage(data=buf.getvalue(), format="jpeg"))
+
+
+def model_inputs(
+    ds: str, iid: str, full: bool = True, names_model: str = "mistral-large-4"
+) -> None:
+    """Exactly what each pipeline of the examples receives for this image: the class names, their
+    LLM expansion and (``full``) the detector queries, the MLLM prompts and the verifier question."""
+    from ovannot.rf100vl import mllm
+
+    nm = names(ds)
+    exp = json.loads((ROOT / f"configs/rf100vl/names/{names_model}.json").read_text())[ds]
+    w, h = image(ds, iid, 10**6)[0].size
+    sc = min(1.0, mllm.MAX_SIDE / max(w, h))
+    ws, hs = round(w * sc), round(h * sc)
+    rows = "\n".join(f"| `{r[0]}` | " + "; ".join(f"`{x}`" for x in r[1:]) + " |" for r in exp)
+    plural = "s" if len(nm) > 1 else ""
+    md(
+        f"""
+**What the models are given.** The image ({w} × {h} px) and the {len(nm)} class name{plural} of
+the dataset, in this order: `{json.dumps(nm, ensure_ascii=False)}`. Every image of the dataset
+comes with all its class names, whether or not the class is in the image. Nothing else: not the
+dataset name, not the number of objects, not other images or labels.
+
+LLM rewriting of the names (`{names_model}`, written once per dataset from the list of names only;
+`configs/rf100vl/names/{names_model}.json`):
+
+| class name (raw) | phrases written by the LLM |
+|---|---|
+{rows}
+"""
+    )
+    if not full:
+        md(
+            "Detector queries, verifier question and MLLM prompts: as in example 1 of §1.3, with "
+            f"these names (MLLM image sent at {ws} × {hs} px)."
+        )
+        return
+    caption = ". ".join(n.strip().lower() for n in nm) + "."
+    p1 = json.loads((ROOT / "configs/rf100vl/prompts/mllm_detect_v1.json").read_text())
+    p2 = json.loads((ROOT / "configs/rf100vl/prompts/mllm_detect_v2.json").read_text())
+
+    def fill(pr: dict, coords: str) -> str:
+        return pr["user"].format(
+            names=mllm.fmt_names(pr, nm), coords=pr["coords"][coords].format(w=ws, h=hs)
+        )
+
+    q = _const("src/ovannot/rf100vl/verify.py", "QUESTION_DESC").format(
+        name=nm[0], desc="; ".join(exp[0][1:])
+    )
+    queries = ", ".join(f"`{x}`" for x in nm[:8]) + (" …" if len(nm) > 8 else "")
+    md(
+        f"""
+- **SAM 3** (raw names): one text query per class name ({queries}); each box keeps the class of its
+  query; every box scored ≥ 0.01 is kept, at most 500 per image.
+- **five**: the boxes of five detector runs, fused (WBF, §1.2; IoU 0.7, equal weights): SAM 3, MM-GDINO-L
+  and MM-GDINO-B on the raw names (MM-GDINO reads all of them in one caption:
+  `{caption[:300]}{"…" if len(caption) > 300 else ""}`), plus SAM 3 and MM-GDINO-L queried with
+  every entry of the table above, raw name included (a box keeps the class of its row).
+- **top (27.68)**: `five`, re-scored by a crop verifier, then fused (WBF, weights 5:1:1:1) with the
+  boxes of three MLLMs that each see the whole image once (sent at {ws} × {hs} px; the exact
+  Qwen3.5-122B flags were not recorded, TODO(verify) in `pipelines/p14_zs_five_mllm/recipe.yaml`).
+  - Verifier (Qwen3.5-122B), for each of the 30 best boxes of `five`: a crop around the box
+    (margin 0.5 × the box size + 16 px) with the box drawn in red, and the question (here for the
+    class `{nm[0]}`): *{q}* P(yes) is read from the first answer token; new score
+    = score^0.75 · P(yes)^0.25.
+  - The three MLLM prompts, verbatim. Qwen3.5-122B (prompt v1, coordinates 0–1000 implicit),
+    Mistral Large 4 (prompt v2, coordinates 0–1000 stated), GLM 5.3 flash (prompt v2, pixels):
+"""
+    )
+    show_text(fill(p1, "rel1000"), "Qwen3.5-122B")
+    show_text(fill(p2, "rel1000_explicit"), "Mistral Large 4")
+    show_text(fill(p2, "pixel"), "GLM 5.3 flash")
+
+
+FIVE_SOURCES = [  # (label, cache folder, weight) of fused/five (pipelines/p13_zs_five/recipe.yaml)
+    ("SAM 3", "proposals/sam3", 1.0),
+    ("MM-GDINO-L", "proposals/mmgdino_l", 1.0),
+    ("MM-GDINO-B", "proposals/mmgdino_b", 1.0),
+    ("SAM 3 + LLM phrases", "fused/sam3_mx_self", 1.0),
+    ("MM-GDINO-L + LLM phrases", "fused/mmgdino_l_mx_self", 1.0),
+]
+SRC_COLORS = ["#1f77b4", "#ff7f0e", "#9467bd", "#17becf", "#e377c2", "#8c564b", "#bcbd22"]
+
+
+def wbf_demo(
+    ds: str,
+    iid: str,
+    gt_index: int,
+    sources: list[tuple[str, str, float]] = FIVE_SOURCES,
+    fused: str = "fused/five",
+    iou_thr: float = 0.7,
+) -> None:
+    """Re-run the WBF of ``ovannot.rf100vl.fusion`` on one class of one image, show the cluster of
+    source boxes that became the fused box on ground-truth object ``gt_index``, and check that the
+    fused box and score are the ones stored in ``fused``."""
+    from ovannot.rf100vl import fusion
+
+    gtb, gtl = gt(ds, iid)
+    lab = int(gtl[gt_index])
+    nm = names(ds)
+    weights = np.array([w for _, _, w in sources])
+    b, sc, raw, src = [], [], [], []
+    for k, (_, path, w) in enumerate(sources):
+        rec = preds(path, ds, iid.split("/")[0]).get(iid) or {
+            "boxes": [],
+            "scores": [],
+            "labels": [],
+        }
+        for bb, ss, ll in zip(rec["boxes"], rec["scores"], rec["labels"], strict=True):
+            if ll == lab:
+                b.append(bb), sc.append(ss * w), raw.append(ss), src.append(k)
+    b, sc, raw, src = np.array(b, float), np.array(sc), np.array(raw), np.array(src)
+    fb, fs, members = fusion.wbf(b, sc, src, weights, len(sources), iou_thr, return_members=True)
+    io_gt = iou(fb, gtb[gt_index : gt_index + 1])[:, 0]
+    ok = np.where(io_gt >= 0.5)[0]
+    c = int(ok[np.argmax(fs[ok])]) if len(ok) else int(np.argmax(io_gt))
+    m = members[c]
+    # check against the stored fusion
+    st = pred(fused, ds, iid)
+    sb = np.array([x for x, ll in zip(st["boxes"], st["labels"], strict=True) if ll == lab])
+    ss = np.array([x for x, ll in zip(st["scores"], st["labels"], strict=True) if ll == lab])
+    j = int(np.argmax(iou(fb[c : c + 1], sb)[0])) if len(sb) else -1
+    same = j >= 0 and iou(fb[c : c + 1], sb[j : j + 1])[0, 0] > 0.999 and abs(ss[j] - fs[c]) < 1e-4
+    rank = int((np.array(st["scores"]) > fs[c] + 1e-4).sum()) + 1  # cache: 5 decimals
+    # figure: crop around the cluster and the object
+    allb = np.vstack([b[m], fb[c : c + 1], gtb[gt_index : gt_index + 1]])
+    im, _ = image(ds, iid, 10**6)
+    x0, y0 = allb[:, :2].min(0)
+    x1, y1 = allb[:, 2:].max(0)
+    pad = 0.25 * max(x1 - x0, y1 - y0) + 10
+    x0, y0 = max(0, x0 - pad), max(0, y0 - pad)
+    x1, y1 = min(im.width, x1 + pad), min(im.height, y1 + pad)
+    crop = im.crop((int(x0), int(y0), int(x1), int(y1)))
+    ext = (int(x0), int(x1), int(y1), int(y0))
+    ncols = min(3, len(sources) + 1)
+    nrows = -(-(len(sources) + 1) // ncols)
+    pw = 4.2
+    ph = pw * (y1 - y0) / max(x1 - x0, 1) + 0.4
+    fig, axes = plt.subplots(nrows, ncols, figsize=(pw * ncols, ph * nrows), squeeze=False)
+
+    def rect(ax, bb, color, lw, ls="-", text=None):
+        ax.add_patch(
+            plt.Rectangle(
+                (bb[0], bb[1]), bb[2] - bb[0], bb[3] - bb[1], fill=False, ec=color, lw=lw, ls=ls
+            )
+        )
+        if text:
+            ax.text(bb[0], bb[1], text, color="white", fontsize=7, va="bottom",
+                    bbox=dict(fc=color, ec="none", pad=0.5, alpha=0.85))  # fmt: skip
+
+    for k, ax in enumerate(axes.flat):
+        ax.set_xticks([]), ax.set_yticks([])
+        if k > len(sources):
+            ax.axis("off")
+            continue
+        ax.imshow(crop, extent=ext)
+        rect(ax, gtb[gt_index], C_GT, 2.4, "--")
+        if k < len(sources):
+            mine = sorted([i for i in m if src[i] == k], key=lambda i: raw[i])
+            for i in mine:
+                rect(ax, b[i], SRC_COLORS[k % len(SRC_COLORS)], 1.6, text=f"{raw[i]:.3f}")
+            best = max((raw[i] for i in mine), default=0.0)
+            ax.set_title(
+                f"{sources[k][0]} (weight {sources[k][2]:g}): {len(mine)} box(es), best {best:.3f}",
+                fontsize=8,
+            )
+        else:
+            for i in m:
+                rect(ax, b[i], "#bbbbbb", 0.8)
+            rect(ax, fb[c], "black", 2.4, text=f"fused {fs[c]:.3f}")
+            ax.set_title(
+                f"WBF: {len(m)} boxes -> 1 box, IoU {io_gt[c]:.2f} with the GT", fontsize=8
+            )
+    fig.suptitle(f"{ds} {iid}: one `{nm[lab]}` object (green dashed = ground truth)", fontsize=9)
+    fig.tight_layout()
+    plt.show()
+    # table
+    rows = []
+    for k, (lbl, _, w) in enumerate(sources):
+        mine = [i for i in m if src[i] == k]
+        sco = ", ".join(f"{raw[i]:.3f}" for i in sorted(mine, key=lambda i: -raw[i])) or "—"
+        best = max((raw[i] for i in mine), default=0.0)
+        rows.append(f"| {lbl} | {w:g} | {len(mine)} | {sco} | {best:.3f} |")
+    num = " + ".join(
+        f"{w:g}×{max((raw[i] for i in m if src[i] == k), default=0.0):.3f}"
+        for k, (_, _, w) in enumerate(sources)
+    )
+    fbox = ", ".join(f"{v:.1f}" for v in fb[c])
+    md(
+        "| source | weight | boxes in the cluster | their scores | best |\n|---|---:|---:|---|---:|\n"
+        + "\n".join(rows)
+        + f"\n\nFused score = ({num}) / {weights.sum():g} = **{fs[c]:.3f}**. Fused box "
+        f"[{fbox}] = mean of the {len(m)} boxes weighted by their scores; IoU with the "
+        f"ground-truth box {io_gt[c]:.2f}. Rank of this box among the {len(st['scores'])} boxes "
+        f"of `{fused}` on this image: {rank}. "
+        + (
+            "Check: this box and score are the ones stored in the cache (recomputed here with "
+            "`ovannot.rf100vl.fusion.wbf`)."
+            if same
+            else "**Check failed**: the recomputed box differs from the stored one."
+        )
+    )
+
+
+MLLM_RUNS = [  # (label, cache folder of the run, backend of ovannot.rf100vl.mllm)
+    ("Claude Sonnet 5.5", "proposals/mllm_B_sonnet", "claude_cli"),
+    ("Claude Sonnet 5.5, prompt v2", "proposals/mllm_B2_sonnet_v2", "claude_cli"),
+    ("Claude Opus 5.5", "proposals/mllm_B_opus", "claude_cli"),
+    ("GPT-5.6", "proposals/mllm_B_gpt", "codex_cli"),
+    ("GLM 5.3 flash", "proposals/mllm_B_glmf", "mistral"),
+    ("GLM 5.3 flash, prompt v2", "proposals/mllm_B2_glm_v2", "mistral"),
+    ("Mistral Large 4", "proposals/mllm_B_ml4", "mistral"),
+    ("Mistral Large 4, prompt v2", "proposals/mllm_B2_ml4_v2low", "mistral"),
+    ("Qwen3-VL-30B-A3B", "proposals/mllm_B_q3vl30", "vllm"),
+    ("Qwen3.5-122B-A10B", "proposals/mllm_q122", "vllm"),
+    ("Qwen3.5-9B", "proposals/mllm_q9", "vllm"),
+]
+
+
+def mllm_runs() -> None:
+    """Settings and token use of every MLLM-alone run, read from the files the runs wrote
+    (``<split>.meta.json`` per dataset; the effort from the per-image answer-cache key)."""
+    lines = [
+        "| run | backend | model id | prompt | coords | image sent (long side, max pixels) "
+        "| effort | test images | input tokens / image | output tokens / image | truncated "
+        "| tool use / sandbox violations |",
+        "|---|---|---|---|---|---|---|---:|---:|---:|---:|---|",
+    ]
+    for label, path, backend in MLLM_RUNS:
+        metas = sorted((CACHE / path).glob("*/test.meta.json"))
+        if not metas:
+            lines.append(f"| {label} | {backend} | (no test run) |" + " |" * 9)
+            continue
+        ms = [json.loads(f.read_text()) for f in metas]
+        n = sum(m.get("images", 0) for m in ms)
+        pt = sum(m.get("prompt_tokens", 0) for m in ms)
+        ct = sum(m.get("completion_tokens", 0) for m in ms)
+        tr = sum(m.get("truncated", 0) for m in ms)
+        m0 = ms[0]
+        effort = "medium (codex default)" if backend == "codex_cli" else "default"
+        bad, audited = 0, 0
+        for f in sorted((CACHE / path).glob("*/test.cache.jsonl")):
+            for k, line in enumerate(f.read_text().splitlines()):
+                if not line.strip():
+                    continue
+                r = json.loads(line)
+                if k == 0 and len(r.get("key", [])) > 5:
+                    effort = r["key"][5]
+                a = r.get("audit") or {}
+                if a:
+                    audited += 1
+                    bad += bool(a.get("tool_uses") or a.get("violations") or a.get("tools"))
+        sz = m0.get("sent_size", {})
+        size = f"{sz.get('max_side')}" + (f", {sz['max_pixels']:,}" if sz.get("max_pixels") else "")
+        aud = f"{bad} / {audited} audited" if audited else "no tools offered"
+        lines.append(
+            f"| {label} | `{backend}` | `{m0.get('model')}` | {m0.get('prompt_file', '')[-7:-5]} | "
+            f"`{m0.get('coords')}` | {size} | {effort} | {n:,} | {pt / max(n, 1):,.0f} | "
+            f"{ct / max(n, 1):,.0f} | {tr} | {aud} |"
+        )
+    md(
+        "\n".join(lines)
+        + "\n\nSource: `cache/rf100vl/<run>/<dataset>/test.meta.json` and `test.cache.jsonl` "
+        "(written by `ovannot.rf100vl.mllm`). Images counted over the test split (a run on a "
+        "mini-test counts its images only; the mt10 GLM run includes mt5). Input tokens include "
+        "the image."
+    )
+
+
+def mllm_messages(ds: str, iid: str) -> None:
+    """The exact request of each MLLM backend for one image (system prompt, user text)."""
+    from ovannot.rf100vl import mllm
+
+    nm = names(ds)
+    w, h = image(ds, iid, 10**6)[0].size
+    p1 = json.loads((ROOT / "configs/rf100vl/prompts/mllm_detect_v1.json").read_text())
+    p2 = json.loads((ROOT / "configs/rf100vl/prompts/mllm_detect_v2.json").read_text())
+
+    def sent(max_side: int, max_pixels: int = 0) -> tuple[int, int]:
+        sc = min(1.0, max_side / max(w, h))
+        if max_pixels:
+            sc = min(sc, (max_pixels / (w * h)) ** 0.5)
+        return round(w * sc), round(h * sc)
+
+    def fill(pr: dict, coords: str, size: tuple[int, int]) -> str:
+        return pr["user"].format(
+            names=mllm.fmt_names(pr, nm),
+            coords=pr["coords"][coords].format(w=size[0], h=size[1]),
+        )
+
+    cs, ms = sent(1568, 1_150_000), sent(1280)
+    md(f"Example image: `{ds}` `{iid}` ({w} × {h} px), classes `{json.dumps(nm)}`.")
+    show_text(p1["claude_system"], "Claude (both prompt versions): system prompt")
+    show_text(
+        fill(p2, "pixel", cs),
+        f"Claude, prompt v2: user message = image {cs[0]} × {cs[1]} + this text",
+    )
+    show_text(
+        p1["codex_prefix"] + fill(p1, "pixel", cs),
+        f"GPT-5.6 (codex), prompt v1: stdin = this text, image {cs[0]} × {cs[1]} attached with -i "
+        "(Codex adds its own built-in agent system prompt, which cannot be removed)",
+    )
+    show_text(
+        fill(p2, "rel1000_explicit", ms),
+        f"Mistral Large 4, prompt v2: no system prompt; image {ms[0]} × {ms[1]} + this text",
+    )
+    show_text(
+        fill(p2, "pixel", ms),
+        f"GLM 5.3 flash, prompt v2: no system prompt; image {ms[0]} × {ms[1]} + this text",
+    )
+    show_text(
+        fill(p1, "rel1000", ms),
+        f"Qwen (vLLM), prompt v1: no system prompt; image {ms[0]} × {ms[1]} + this text",
+    )
+
+
+AGENT_RUNS = [  # (label, run tag under cache/rf100vl/agent_c)
+    ("Sonnet C1", "c1_sonnet_mt2"),
+    ("Sonnet C2", "c2_sonnet_mt2"),
+    ("GPT-5.6 C1", "c1_gpt_mt2"),
+    ("GPT-5.6 C2", "c2_gpt_mt2"),
+    ("Qwen3.6-35B C1t", "q36_c1t_mt5"),
+    ("Qwen3.6-35B C2", "q36_c2_mt5"),
+]
+
+
+def agent_runs() -> None:
+    """Settings of each agent run (``run_args.json``) and what its records show."""
+    lines = [
+        "| run | harness | model | sampling / effort | max turns | max tool calls | system prompt "
+        "| user prompt | candidates given | images | audit ok | submitted | tool calls / image "
+        "| most used tools |",
+        "|---|---|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---|",
+    ]
+    for label, tag in AGENT_RUNS:
+        d = CACHE / "agent_c" / tag
+        a = json.loads((d / "run_args.json").read_text())
+        recs = [json.loads(x) for x in (d / "records.jsonl").read_text().splitlines() if x.strip()]
+        calls = [
+            c.split(".")[-1].replace("mcp__det__", "")
+            for r in recs
+            for c in r.get("tool_calls", [])
+        ]
+        cnt: dict[str, int] = {}
+        for c in calls:
+            cnt[c] = cnt.get(c, 0) + 1
+        top_tools = ", ".join(
+            f"{k} {v / max(len(recs), 1):.1f}"
+            for k, v in sorted(cnt.items(), key=lambda kv: -kv[1])
+        )
+        harness = {"claude": "Claude Code CLI", "codex": "Codex CLI"}.get(
+            a.get("agent"), "open loop (vLLM)"
+        )
+        prior = f"top {a['prior_k']} of `five`" if a.get("prior") else "none"
+        if a.get("agent") == "codex":
+            samp = f"reasoning effort {a.get('effort')}"
+        elif a.get("agent") == "claude":
+            samp = "CLI default"
+        else:
+            samp = f"temperature {a.get('temperature')}, thinking {'on' if a.get('thinking') else 'off'}"
+        lines.append(
+            f"| {label} | {harness} | `{a.get('model')}` | {samp} | "
+            f"{a.get('max_turns')} | {a.get('max_calls')} | `{Path(a['system']).name}` | "
+            f"`{Path(a['user']).name}` | {prior} | {len(recs)} | "
+            f"{sum(bool(r.get('audit_ok', True)) for r in recs)} | "
+            f"{sum(bool(r.get('submitted')) for r in recs)} | {len(calls) / max(len(recs), 1):.1f} | "
+            f"{top_tools} |"
+        )
+    md(
+        "\n".join(lines)
+        + "\n\nSource: `cache/rf100vl/agent_c/<run>/run_args.json` and `records.jsonl`. "
+        "Prompts in "
+        "`configs/rf100vl/agent/prompts/` (identical to the files the runs read under "
+        "`research/rf100vl_sota/agent_c/prompts/`, tag `pre-reorg-2026-11-26`)."
+    )
+
+
+def agent_tools() -> None:
+    """The four tools of the agents, as the MCP server lists them (name, description, inputs)."""
+    from ovannot.rf100vl.agent.tools import MAX_LISTED, MAX_SIDE, SHOW_THRESHOLD, TOOLS, ZOOM_SIDE
+
+    rows = []
+    for t in TOOLS:
+        props = t["input_schema"].get("properties", {})
+        req = set(t["input_schema"].get("required", []))
+        args = "<br>".join(
+            f"`{k}`{' (required)' if k in req else ''}: {v.get('description', v.get('type', ''))}"
+            for k, v in props.items()
+        )
+        rows.append(f"| `{t['name']}` | {t['description']} | {args} |")
+    md(
+        "| tool | description given to the agent (verbatim) | inputs |\n|---|---|---|\n"
+        + "\n".join(rows)
+        + f"\n\nConstants (`ovannot.rf100vl.agent.tools`): image shown at long side ≤ {MAX_SIDE} px, "
+        f"zoom output ≤ {ZOOM_SIDE} px, `detect` lists boxes scored ≥ {SHOW_THRESHOLD}, at most "
+        f"{MAX_LISTED} per query."
+    )
+
+
+def _const(rel: str, name: str) -> str:
+    """A string constant of a module, read without importing it (verify.py needs openai)."""
+    import ast
+
+    for node in ast.walk(ast.parse((ROOT / rel).read_text())):
+        if isinstance(node, ast.Assign) and any(
+            getattr(t, "id", None) == name for t in node.targets
+        ):
+            return ast.literal_eval(node.value)
+    raise KeyError(f"{name} not in {rel}")
+
+
+def _fmt(x: float) -> str:
+    return f"{x:.1f}"
+
+
+def image_scores(
+    ds: str, iid: str, boxes: bool = True, pipes: tuple[str, ...] = ("SAM 3", "five", "top (27.68)")
+) -> None:
+    """Per-image scores of an example image (``results/analysis/example_scores.json``, written by
+    ``ovannot.rf100vl.analysis.image_scores``): ground-truth variants, then the pipelines."""
+    d = json.loads(EXAMPLE_SCORES.read_text())["images"][f"{ds}/{iid}"]
+    d["pipelines"] = {k: d["pipelines"][k] for k in pipes}
+    thr = " ".join(f"{t:.2f}"[1:] for t in np.arange(0.5, 0.951, 0.05))
+    head = (
+        "| predictions scored | mAP@[.50:.95] | AP50 | AP75 | AP at IoU "
+        + thr
+        + " | AP per class | mAP on the whole dataset |\n|---|---:|---:|---:|---|---|---:|"
+    )
+
+    def row(label: str, e: dict, ds_map: str = "") -> str:
+        by_t = " ".join(f"{x:.0f}" for x in e["AP_by_iou"])
+        by_c = ", ".join(f"{k} {v:.0f}" for k, v in e["AP_by_class"].items())
+        return (
+            f"| {label} | **{_fmt(e['mAP'])}** | {_fmt(e['AP50'])} | {_fmt(e['AP75'])} | "
+            f"{by_t} | {by_c} | {ds_map} |"
+        )
+
+    lines = [head]
+    for k, e in d["gt_variants"].items():
+        lines.append(row(f"*{k}*", e))
+    for k, e in d["pipelines"].items():
+        if e is None:
+            lines.append(f"| {k} | (not run on this image) | | | | | |")
+            continue
+        dm = per_ds(EXAMPLE_RESULTS[k]).get(ds)
+        lines.append(row(f"**{k}** ({e['n_boxes']} boxes)", e, _fmt(dm) if dm is not None else ""))
+        if "fragments_merged" in e:
+            f = e["fragments_merged"]
+            what = "; ".join(
+                f"ranks {', '.join(map(str, g['ranks']))} (IoU "
+                + ", ".join(f"{x:.2f}" for x in g["iou_each"])
+                + f") → union IoU {g['iou_union']:.2f}"
+                for g in f["merged"]
+            )
+            lines.append(row(f"{k}, fragments merged ({what})", f))
+    gt = ", ".join(f"{k} × {v}" for k, v in d["gt_counts"].items())
+    md(
+        f"**Score of this image** (ground truth: {gt}). Source: "
+        "`results/analysis/example_scores.json` (`python -m ovannot.rf100vl.analysis.image_scores`, "
+        "frozen evaluation on this image alone). Rows in italics score the ground truth itself, "
+        "modified, to show what the metric rewards.\n\n" + "\n".join(lines)
+    )
+    if not boxes:
+        return
+    parts = []
+    for k, e in d["pipelines"].items():
+        if not e:
+            continue
+        t = [
+            f"**{k}**, top {d['n_top']} boxes by score\n",
+            "| rank | class | score | status | best IoU with a GT box (its class) | "
+            "IoU with a GT box of the same class | share of the box inside one GT box |",
+            "|---:|---|---:|---|---|---:|---:|",
+        ]
+        for b in e["top"]:
+            t.append(
+                f"| {b['rank']} | {b['label']} | {b['score']:.2f} | {b['status']} | "
+                f"{b['best_iou']:.2f} ({b['best_iou_class']}) | {b['best_iou_same_class']:.2f} | "
+                f"{100 * b['max_inside_gt']:.0f}% |"
+            )
+        parts.append("\n".join(t))
+    md(
+        "<details><summary>Top boxes of each pipeline (status at IoU 0.5: tp = true positive, "
+        "dup = duplicate, cls = wrong class, fp = false positive)</summary>\n\n"
+        + "\n\n".join(parts)
+        + "\n\n</details>"
+    )
+
+
+# ----------------------------------------------------------------------------- results JSONs
+
+
+@lru_cache(maxsize=256)
+def res(name: str) -> dict:
+    """A results JSON by stem, relative to results/ (e.g. 'zs_five_all_test', 'B/B_sonnet_mt5_all_test')."""
+    return json.loads((RES / f"{name}.json").read_text())
+
+
+def per_ds(name: str, key: str = "mAP") -> dict[str, float]:
+    return {d: 100 * v[key] for d, v in res(name)["per_dataset"].items()}
+
+
+def quantiles(name: str) -> dict:
+    v = np.array(list(per_ds(name).values()))
+    q = np.percentile(v, [0, 10, 50, 90, 100])
+    return dict(zip(["min", "p10", "median", "p90", "max"], q, strict=False)) | {
+        "n<1": int((v < 1).sum()),
+        "n": len(v),
+    }
+
+
+def table(rows: list[tuple[str, str]], domains: bool = True, dist: bool = True) -> None:
+    """Markdown table of results JSONs: mAP, AP50, per-domain mAP and per-dataset quantiles."""
+    head = ["Pipeline", "mAP", "AP50"] + (
+        ["Aer", "Doc", "Flo", "Ind", "Lab", "Mis", "Spo"] if domains else []
+    )
+    head += ["median ds", "p10", "p90", "# ds < 1"] if dist else []
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" + "---:|" * (len(head) - 1)]
+    for label, name in rows:
+        try:
+            s = res(name)["summary"]
+        except FileNotFoundError:
+            lines.append(f"| {label} | (pending: `{name}`) |" + " |" * (len(head) - 2))
+            continue
+        cells = [label, f"{s['mAP']:.2f}", f"{s['AP50']:.2f}"]
+        if domains:
+            cells += [f"{s['per_domain'].get(d, float('nan')):.1f}" for d in DOMAIN_ORDER]
+        if dist:
+            q = quantiles(name)
+            cells += [
+                f"{q['median']:.1f}",
+                f"{q['p10']:.1f}",
+                f"{q['p90']:.1f}",
+                f"{q['n<1']} / {q['n']}",
+            ]
+        lines.append("| " + " | ".join(cells) + " |")
+    md(
+        "\n".join(lines)
+        + "\n\nSource: `results/<name>.json` — "
+        + ", ".join(f"`{n}`" for _, n in rows)
+    )
+
+
+def domain_bars(rows: list[tuple[str, str]], title: str = "") -> None:
+    _fig, ax = plt.subplots(figsize=(10, 3.2))
+    w = 0.8 / len(rows)
+    x = np.arange(len(DOMAIN_ORDER) + 1)
+    for i, (label, name) in enumerate(rows):
+        s = res(name)["summary"]
+        v = [s["per_domain"].get(d, np.nan) for d in DOMAIN_ORDER] + [s["mAP"]]
+        ax.bar(x + i * w - 0.4 + w / 2, v, w, label=label)
+    ax.set_xticks(x, [*DOMAIN_ORDER, "mean"])
+    ax.set_ylabel("mAP")
+    ax.set_title(title)
+    ax.legend(fontsize=7, ncol=min(len(rows), 4))
+    ax.grid(axis="y", alpha=0.3)
+    plt.show()
+
+
+def dist_curves(rows: list[tuple[str, str]], title: str = "") -> None:
+    """Per-dataset mAP sorted from worst to best, one curve per pipeline."""
+    _fig, ax = plt.subplots(figsize=(7, 3.2))
+    for label, name in rows:
+        v = np.sort(list(per_ds(name).values()))
+        ax.plot(np.arange(len(v)), v, label=f"{label} (median {np.median(v):.1f})", lw=1.6)
+    ax.set_xlabel("datasets, sorted by mAP")
+    ax.set_ylabel("mAP")
+    ax.set_title(title)
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=7)
+    plt.show()
+
+
+def scatter(a: str, b: str, la: str, lb: str, annotate: int = 6, title: str = "") -> None:
+    """Per-dataset mAP of b against a, coloured by domain; the largest gaps are named."""
+    pa, pb = per_ds(a), per_ds(b)
+    ks = sorted(set(pa) & set(pb))
+    xa, xb = np.array([pa[k] for k in ks]), np.array([pb[k] for k in ks])
+    _fig, ax = plt.subplots(figsize=(5, 5))
+    for d in DOMAIN_ORDER:
+        m = np.array([DOMAINS[k] == d for k in ks])
+        ax.scatter(xa[m], xb[m], s=16, c=DOMAIN_COLOR[d], label=d)
+    lim = max(xa.max(), xb.max()) + 3
+    ax.plot([0, lim], [0, lim], "k--", lw=0.8)
+    for i in np.argsort(-np.abs(xb - xa))[:annotate]:
+        ax.annotate(ks[i][:20], (xa[i], xb[i]), fontsize=6)
+    ax.set_xlabel(f"{la} mAP")
+    ax.set_ylabel(f"{lb} mAP")
+    wins = int((xb > xa).sum())
+    ax.set_title(title or f"{lb} > {la} on {wins} of {len(ks)} datasets", fontsize=9)
+    ax.legend(fontsize=6)
+    ax.grid(alpha=0.3)
+    plt.show()
+
+
+def delta_bars(a: str, b: str, la: str, lb: str, k: int = 10) -> None:
+    """The k datasets where b gains most and loses most against a."""
+    pa, pb = per_ds(a), per_ds(b)
+    ks = sorted(set(pa) & set(pb), key=lambda d: pb[d] - pa[d])
+    sel = ks[:k] + ks[-k:]
+    d = [pb[x] - pa[x] for x in sel]
+    _fig, ax = plt.subplots(figsize=(7, 0.22 * len(sel) + 0.8))
+    ax.barh(range(len(sel)), d, color=[DOMAIN_COLOR[DOMAINS[x]] for x in sel])
+    ax.set_yticks(range(len(sel)), [f"{x[:28]} ({pa[x]:.0f}→{pb[x]:.0f})" for x in sel], fontsize=6)
+    ax.axvline(0, color="k", lw=0.8)
+    ax.set_xlabel(f"mAP {lb} − {la}")
+    ax.set_title(f"largest losses (top) and gains (bottom) of {lb} vs {la}", fontsize=9)
+    plt.show()
+
+
+def ds_table(datasets: list[str], rows: list[tuple[str, str]], key: str = "mAP") -> None:
+    head = ["dataset"] + [label for label, _ in rows]
+    lines = ["| " + " | ".join(head) + " |", "|---|" + "---:|" * len(rows)]
+    for d in datasets:
+        cells = [d]
+        for _, name in rows:
+            v = per_ds(name, key).get(d)
+            cells.append("–" if v is None else f"{v:.1f}")
+        lines.append("| " + " | ".join(cells) + " |")
+    md("\n".join(lines) + f"\n\n({key}; sources: " + ", ".join(f"`{n}`" for _, n in rows) + ")")
+
+
+def ladder(steps: list[tuple[str, str]], title: str) -> None:
+    v = [res(n)["summary"]["mAP"] for _, n in steps]
+    _fig, ax = plt.subplots(figsize=(7, 0.3 * len(steps) + 0.8))
+    ax.barh(range(len(v)), v, color="#4c78a8")
+    ax.set_yticks(range(len(v)), [s for s, _ in steps], fontsize=7)
+    ax.invert_yaxis()
+    for i, x in enumerate(v):
+        ax.text(x + 0.2, i, f"{x:.2f}", va="center", fontsize=7)
+    ax.set_xlabel("mAP")
+    ax.set_title(title, fontsize=9)
+    plt.show()
+
+
+# ----------------------------------------------------------------------------- MLLM / agents
+
+
+def raw_answers(pipe: str, ds: str, iids: list[str], chars: int = 400) -> None:
+    """Raw MLLM answers (test.raw.jsonl) next to the parsed record."""
+    path = PIPES.get(pipe, pipe)
+    split = iids[0].split("/")[0]
+    raw = _read_jsonl(CACHE / path / ds / f"{split}.raw.jsonl")
+    nm = names(ds, split)
+    md(f"**{pipe} on {ds}** — class names given: {nm}")
+    for iid in iids:
+        r = raw.get(iid, {}).get("raw", "(no raw answer cached)")
+        p = pred(pipe, ds, iid) or {"boxes": []}
+        show_text(
+            " ".join(r[:chars].split()) + (" …" if len(r) > chars else ""),
+            f"`{iid}` raw answer → {len(p['boxes'])} boxes kept after parsing",
+        )
+
+
+def name_expansions(ds: str, model: str = "mistral-large-4", k: int = 8) -> None:
+    f = common.CONFIG / "names" / f"{model}.json"
+    ex = json.loads(f.read_text()).get(ds)
+    if not ex:
+        md(f"(no expansion of {ds} in `{f.name}`)")
+        return
+    items = ex.items() if isinstance(ex, dict) else [(e[0], e[1:]) for e in ex]
+    lines = [f"Name expansions by {model} for **{ds}** (first {k}):", ""]
+    lines += [f"- `{n}` → " + "; ".join(v) for n, v in list(items)[:k]]
+    md("\n".join(lines))
+
+
+def _records(tag: str) -> dict[str, dict]:
+    out = {}
+    f = CACHE / "agent_c" / tag / "records.jsonl"
+    if f.exists():
+        for line in f.read_text().splitlines():
+            if line.strip():
+                r = json.loads(line)
+                out[r.get("image_id_full") or f"{r.get('dataset')}/{r.get('image_id')}"] = r
+    return out
+
+
+def agent_trace(pipe: str, ds: str, iid: str, chars: int = 160) -> None:
+    """Summary of one agent run: every tool call (from the MCP server log) and the final text."""
+    tag = PIPES.get(pipe, pipe).split("/")[-1]
+    raw_tag = tag.replace("_m0.3_0.1", "")
+    rec = _records(raw_tag).get(f"{ds}/{iid}", {})
+    ra = CACHE / "agent_c" / raw_tag / "run_args.json"
+    model = rec.get("model_id") or (json.loads(ra.read_text()).get("model") if ra.exists() else "?")
+    tf = CACHE / "agent_c" / raw_tag / "transcripts" / f"{ds}__{iid.replace('/', '_')}.tools.jsonl"
+    lines = [
+        f"**{pipe}** on `{ds}/{iid}` — model `{model}`, "
+        f"wall {rec.get('wall_s', '?')} s, turns {rec.get('num_turns', '?')}, "
+        f"audit_ok {rec.get('audit_ok', '?')}, submitted {rec.get('submitted', '?')}",
+        "",
+    ]
+    if tf.exists():
+        for i, line in enumerate(tf.read_text().splitlines(), 1):
+            t = json.loads(line)
+            args = json.dumps(t.get("args", {}))
+            if len(args) > chars:
+                args = args[:chars] + "…"
+            first = (t.get("text") or "").splitlines()[0][:chars] if t.get("text") else ""
+            lines.append(f"{i}. `{t['tool']}` {args}  \n   → {first}")
+    else:
+        lines.append("(no tool log for this image)")
+    if rec.get("final_text"):
+        ft = " ".join(rec["final_text"].split("\n\n")[0].split())  # first paragraph only
+        lines += ["", f"Final message (first paragraph): *{ft[:400]}*"]
+    md("\n".join(lines))
+
+
+def agent_stats(pipe: str) -> dict:
+    tag = PIPES.get(pipe, pipe).split("/")[-1].replace("_m0.3_0.1", "")
+    recs = list(_records(tag).values())
+    calls = [len(r.get("tool_calls", [])) for r in recs]
+    return {
+        "images": len(recs),
+        "submitted": sum(bool(r.get("submitted")) for r in recs),
+        "audit_ok": sum(bool(r.get("audit_ok", True)) for r in recs),
+        "tool_calls_per_image": float(np.mean(calls)) if calls else float("nan"),
+        "wall_s_per_image": float(np.mean([r.get("wall_s", np.nan) for r in recs]))
+        if recs
+        else float("nan"),
+    }
+
+
+def size_ratio(pipe: str, ds: str, iids: list[str], k: int = 10) -> float:
+    """Median linear size of a pipeline's top-k boxes / median ground-truth size."""
+    ps, gs = [], []
+    for iid in iids:
+        b, _, _ = top(pred(pipe, ds, iid), k)
+        g, _ = gt(ds, iid)
+        ps += list(np.sqrt((b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1]))) if len(b) else []
+        gs += list(np.sqrt((g[:, 2] - g[:, 0]) * (g[:, 3] - g[:, 1]))) if len(g) else []
+    return float(np.median(ps) / np.median(gs)) if ps and gs else float("nan")
+
+
+def mt(name: str = "mt2") -> dict[str, list[str]]:
+    return json.loads((common.LISTS / f"{name}_test.json").read_text())
+
+
+def new_results(since: str = "2026-11-21 01:45", pattern: str = "**/*.json") -> None:
+    """Results JSONs written after ``since`` (e.g. by workstreams A and B), with their mAP."""
+    import datetime as dt
+
+    t0 = dt.datetime.fromisoformat(since).timestamp()
+    rows = []
+    for f in sorted(RES.glob(pattern)):
+        if f.stat().st_mtime > t0 and "notebooks" not in f.parts and "methods" not in f.parts:
+            try:
+                s = json.loads(f.read_text())["summary"]
+                rows.append(
+                    f"| `{f.relative_to(RES)}` | {s['n_datasets']} | {s['mAP']:.2f} | "
+                    f"{s['AP50']:.2f} |"
+                )
+            except (KeyError, json.JSONDecodeError, TypeError):
+                continue
+    if not rows:
+        md(f"No new results JSON since {since}.")
+        return
+    md(
+        f"Results JSONs written since {since} (not yet described in the text above; see "
+        "`ws/A.md`, `ws/B.md` for what they are):\n\n| file | datasets | mAP | AP50 |\n"
+        "|---|---:|---:|---:|\n" + "\n".join(rows)
+    )
+
+
+# ----------------------------------------------------------------------------- prompts
+
+
+def show_text(text: str, title: str = "") -> None:
+    fence = "````" if "```" in text else "```"
+    display(Markdown((f"**{title}**\n\n" if title else "") + f"{fence}text\n{text}\n{fence}"))
+
+
+def prompt_file(rel: str, key: str | None = None) -> None:
+    """Show a prompt file verbatim (path relative to the repository; ``key`` for a JSON entry)."""
+    f = ROOT / rel
+    text = f.read_text()
+    if key:
+        text = json.loads(text)[key]
+        text = json.dumps(text, indent=1) if not isinstance(text, str) else text
+    show_text(text.rstrip("\n"), f"`{rel}`" + (f" → `{key}`" if key else ""))
+
+
+def prompt_const(rel: str, name: str) -> None:
+    """Show a string constant of a Python script verbatim (e.g. expand_names.py PROMPT)."""
+    import ast
+
+    tree = ast.parse((ROOT / rel).read_text())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and any(
+            getattr(t, "id", None) == name for t in node.targets
+        ):
+            show_text(ast.literal_eval(node.value), f"`{rel}` → `{name}`")
+            return
+    md(f"(constant {name} not found in {rel})")
+
+
+def show_png(rel: str, width: int = 1400) -> None:
+    """Embed an existing analysis figure as a JPEG ``width`` pixels wide."""
+    import io
+
+    from IPython.display import Image as IImage
+
+    im = Image.open(ROOT / rel).convert("RGB")
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=70)
+    display(IImage(data=buf.getvalue(), format="jpeg"))
