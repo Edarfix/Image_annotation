@@ -1,97 +1,70 @@
-# ovannot: a testbed for automatic image annotation on out-of-distribution data
+# ovannot: automatic image annotation on out-of-distribution data
 
-`ovannot` compares pipelines that annotate images automatically, with open-vocabulary models
-served locally, on datasets that are unlike internet pre-training data (medical, industrial,
-aerial, documents...). It covers two tasks:
+`ovannot` compares pipelines that annotate images automatically with open-vocabulary models, on
+datasets unlike internet pre-training data (medical, industrial, aerial, documents...). Two tasks:
 
-- **Task 1, classification.** Given the classes of interest, give each image one class, or
-  "none" when it shows none of them.
-- **Task 2, detection.** Given the classes of interest (names, optionally descriptions and a
-  few annotated examples), find every instance in every image: a box with a score, optionally
-  a mask.
+- **Task 2, detection** (the main track): given the class names (and, in the 10-shot setting, 10
+  labelled images per class), find every instance: a box, a label and a score. Benchmark:
+  **RF100-VL** (100 public datasets, official test protocol).
+- **Task 1, classification**: give each image one of the classes of interest, or "none".
+  Benchmark: an open-set split of ELEVATER (dev only so far).
 
-Pipelines are measured first on public benchmarks with their official protocols (RF100-VL for
-detection; ELEVATER with an open-set split for classification, see
-[decision D9](docs/decisions.md)), then on proprietary datasets. The repository is built so
-that pipelines can be compared at a glance, a new one can be added without touching the
-others, and each one can be understood from its README without reading its code.
+## Results
 
-The full specification is [docs/BRIEF.md](docs/BRIEF.md); the choices made since are logged in
-[docs/decisions.md](docs/decisions.md).
+**Start with [`results/REPORT_FULL.ipynb`](results/REPORT_FULL.ipynb)** (the full report, with
+images) and [`results/leaderboard.md`](results/leaderboard.md) (every number, ranked).
 
-## Status
-
-| Milestone | Content | State |
-|---|---|---|
-| M0 | Skeleton, core contract, papers and reading notes | done ([recap](docs/milestones/M0.md)) |
-| M1 | Datasets (RF100-VL, task 1 benchmark), official evaluation, sanity tests; evaluation frozen | done; evaluation frozen 2026-11-26 ([recap](docs/milestones/M1-M3.md)) |
-| M2 | Model serving, wrappers, call cache | done for Qwen3-VL, Qwen3.5/3.6, SAM 3 and SigLIP 2 |
-| M3 | Runner; first pipelines on the dev subset; first leaderboard | runner, p00, p01, leaderboard script done |
-| M4 | Concept-card and verifier pipelines; error analysis | |
-| M5 | Final RF100-VL test run and report | |
-
-Since 2026-10-31 the work has moved to the **RF100-VL state-of-the-art hunt** in
-[`research/rf100vl_sota/`](research/rf100vl_sota/), with scripts in `scripts/sota/`. On the full
-test the best zero-shot pipeline scores 27.68 mAP, against 15.7 published, and the best 10-shot
-pipeline 40.97, against 41.9 published ([leaderboard](results/leaderboard.md)). Start with its
-[HANDOFF.md](research/rf100vl_sota/HANDOFF.md).
-
-## Quickstart
-
-Requires [uv](https://docs.astral.sh/uv/) and Linux (x86_64 or aarch64).
-
-```bash
-uv sync                                        # create .venv with the pinned dependencies
-uv run pytest                                  # tests that need neither GPU nor network
-uv run ruff check . && uv run ruff format --check .
-uv run python papers/download_papers.py        # fetch and check the papers (git-ignored)
-scripts/setup_mermaid.sh                       # optional: mermaid-cli, to edit diagrams
-uv run python scripts/render_diagrams.py       # re-render changed pipeline diagrams
-```
-
-Run a pipeline with
-`uv run python scripts/run.py --exp configs/experiments/<name>.yaml [--subset dev|test]`, on a
-node where its models are served; on the cluster, `scripts/slurm/run_experiment.sbatch` serves
-them and runs it (see [serving/](serving/)). Then `uv run python scripts/make_leaderboard.py`.
+| RF100-VL full test, mean mAP over 100 datasets | Ours | Best published |
+|---|---:|---:|
+| Zero-shot, top ([`p15_zs_top`](pipelines/p15_zs_top/)) | **27.68** | 15.7 |
+| Zero-shot, open models only ([`p15_zs_top`](pipelines/p15_zs_top/), no API) | 25.08 | |
+| Zero-shot, efficient: one detector, 0.15 GPU-s per image ([`p11_zs_sam3_mx`](pipelines/p11_zs_sam3_mx/)) | 18.70 | |
+| 10-shot, top ([`p21_fs_top`](pipelines/p21_fs_top/)) | 40.97 | 41.9 |
+| 10-shot, efficient ([`p22_fs_efficient`](pipelines/p22_fs_efficient/)) | 37.49 | |
 
 ## Repository map
 
 | Path | What it holds |
 |---|---|
-| [`docs/`](docs/) | The brief, the decision log, one recap per milestone |
-| [`papers/`](papers/) | The papers the project builds on, with reading notes |
-| [`src/ovannot/`](src/ovannot/) | The library: shared types, registries, config, model access, stages, evaluation, runner |
-| [`pipelines/`](pipelines/) | One self-contained folder per pipeline (code, config, prompts, README, diagram) |
-| [`datasets/`](datasets/) | One folder per dataset (download, loader, protocol notes) |
-| [`configs/`](configs/) | Model, dataset and experiment configurations |
-| [`serving/`](serving/) | Scripts that serve models on the cluster |
-| [`scripts/`](scripts/) | Every command that produces a reported number or artefact |
-| [`results/`](results/) | Versioned metrics, concept cards, leaderboard, reports |
-| [`research/`](research/) | Research campaigns outside the pipeline framework (RF100-VL SOTA hunt: logs, results JSONs, reports) |
-| [`tests/`](tests/) | Unit tests, evaluation sanity tests, pipeline contract and smoke tests |
+| [`results/`](results/) | `REPORT_FULL.ipynb`, `leaderboard.md`, detailed notebooks with images (`notebooks/`), every results JSON (`metrics/`), analyses, API usage |
+| [`pipelines/`](pipelines/) | One folder per pipeline: README (what, diagram, results, how to reproduce) + `recipe.yaml` (RF100-VL) or `pipeline.py` (task 1) |
+| [`src/ovannot/`](src/ovannot/) | The library: `rf100vl/` (detection pipelines: detectors, MLLMs, fusion, verifier, tightening, fine-tuning, agents, evaluation, analysis), `core/`, `eval/` (frozen evaluation), `models/`, `runner/` (task 1) |
+| [`configs/`](configs/) | Models (revision, licence), datasets, task-1 experiments, `rf100vl/` (evaluation lists, LLM-expanded names, prompts) |
+| [`datasets/`](datasets/) | Dataset loaders and download scripts |
+| [`scripts/`](scripts/) | Leaderboard and report builders, `slurm/` GPU jobs, `serving/` model servers |
+| [`papers/`](papers/) | The papers the project builds on, and the RF100-VL literature with sources |
+| [`tests/`](tests/) | Unit tests, evaluation sanity tests, pipeline contract tests |
 
-## Reading the leaderboard
+Git-ignored: `data/` (datasets), `cache/` (model outputs, e.g. `cache/rf100vl/` predictions),
+`logs/`.
 
-[`results/leaderboard.md`](results/leaderboard.md) is generated by `scripts/make_leaderboard.py`
-from versioned runs, never edited by hand. It has one row per pipeline and dataset (first runs
-at M3).
+## Quickstart
 
-- **Setting.** `zero_shot` runs see class names only. `few_shot` runs also see the annotator
-  instructions and the official examples (decision D4). Never compare rows with different
-  settings without saying so.
-- **mAP and AP50.** These follow the official RF100-VL protocol: pycocotools with up to 500
-  detections per image, each dataset scored on its own, then averaged per domain and overall.
-- **Precision, recall and F1 at IoU 0.5.** Measured at the pipeline's operating threshold,
-  which is tuned on the dev split only.
-- **Cost.** Mean and p95 time per image, MLLM calls per image, and the share of images with a
-  recorded failure.
-- **Dev vs test.** Dev numbers serve iteration. Test numbers are reported once per final
-  pipeline, over all datasets and over the datasets never used for tuning (decision D3).
+Requires [uv](https://docs.astral.sh/uv/) and Linux. On the cluster, CPU work runs on the x86
+login node, GPU work in SLURM jobs on the aarch64 nodes (see `scripts/slurm/`).
+
+```bash
+uv sync                                          # dependencies (CPU base)
+uv run pytest                                    # tests without GPU or network
+source scripts/env.sh                            # login node: x86 tooling venv
+python -m ovannot.rf100vl.recipe p15_zs_top      # CPU steps of a pipeline from the cached model outputs
+python scripts/make_leaderboard.py               # results/leaderboard.md + pipeline READMEs
+python scripts/build_report.py                   # results/REPORT_FULL.ipynb + results/notebooks/
+```
 
 ## Data and confidentiality
 
-Datasets, model weights, caches and run outputs never enter git. `data/` is a git-ignored
-directory inside the repo (RF100-VL, ELEVATER, `zeroshot_sirpa_private/`), and only `metrics.json` and the resolved config of each run are versioned.
-Proprietary datasets are processed by local models only, and everything about them (loaders'
-outputs, runs, concept cards, reports) lives in folders whose name ends with `_private`, which
-git ignores.
+Datasets, model weights, caches and predictions never enter git. Proprietary datasets are
+processed by local models only; everything about them (loaders' outputs, runs, reports) lives in
+folders whose name ends with `_private`, which git ignores.
+
+## Evaluation sets and paid models
+
+Tuning uses the dev sets only; reported numbers use the RF100-VL test split (full test, or the
+seeded mini-tests mt10 ⊃ mt5 ⊃ mt2 of `configs/rf100vl/lists/`, 10 / 5 / 2 images per dataset).
+
+**API and subscription models (GLM 5.3, Mistral Large 4, Claude, GPT) are evaluated by default on
+mt2 or mt5 only, never more.** A run on mt10 or on the full test needs the owner's explicit OK
+first (rule set by the owner on 2026-11-26). Mistral Large 4 v2 and GLM 5.3 flash v2 were run on
+the full test before this rule; they are part of the zero-shot top pipeline. Local models (Qwen,
+detectors) can run on the full test.

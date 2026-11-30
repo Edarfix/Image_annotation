@@ -1,8 +1,11 @@
 # Working in this repository (agents and developers)
 
-Read first: [docs/BRIEF.md](docs/BRIEF.md) (the specification),
-[docs/decisions.md](docs/decisions.md) (what changed since, and why), then this file. The
-latest milestone recap in [docs/milestones/](docs/milestones/) says where the work stands.
+Cluster, tooling and workflow rules live in `../AGENTS.md`; read it too. Then read
+[README.md](README.md), [results/REPORT_FULL.ipynb](results/REPORT_FULL.ipynb) (what was done and
+why, with images) and [results/leaderboard.md](results/leaderboard.md). History before
+2026-11-26 (briefs, decision log, lab notebooks, dropped experiments) is in git tag
+`pre-reorg-2026-11-26`; code comments cite its decisions as D1–D17
+(`git show pre-reorg-2026-11-26:docs/decisions.md`).
 
 ## Rules that are never bent
 
@@ -13,110 +16,87 @@ latest milestone recap in [docs/milestones/](docs/milestones/) says where the wo
 2. **Proprietary data stays local.** No external API calls on it. No data, predictions,
    class names or metrics about it in git: they live in `*_private/` folders, which git
    ignores.
-3. **Dev / test separation.**
-   - Prompts, thresholds and hyper-parameters are tuned on dev splits only.
-   - Test splits are for final reporting.
-   - On RF100-VL, only settings shared by all datasets are tuned (D3).
-4. **The evaluation is frozen after M1.** Changing `src/ovannot/eval/` needs an entry in its
-   changelog and a re-run of the affected pipelines.
-5. **Settings are explicit.** Every run declares `zero_shot` or `few_shot` (D4), and the
-   runner hides from the pipeline what the setting does not allow. Never put
-   `DatasetSpec.name` in a prompt.
+3. **Dev / test separation.** Prompts, thresholds, weights and hyper-parameters are tuned on dev
+   only, then frozen before any test or mini-test run. On RF100-VL only settings shared by all
+   datasets are tuned. A combination never run on dev is not reported as a result.
+4. **The evaluation is frozen** (2026-11-26). Changing `src/ovannot/eval/` needs an entry in its
+   `CHANGELOG.md` and a re-run of the affected pipelines.
+5. **Settings are explicit.** `zero_shot` = image + class names (an LLM may rewrite the names from
+   the names alone); `few_shot` = + the official 10-shot split; anything else (e.g. unlabelled
+   train images) is a separate, named setting. Never put the dataset name in a prompt.
 6. **Licences.** Check every checkpoint's licence before using it and record it in
    `configs/models/<name>.yaml`.
-7. **No notebooks for results.** Every reported number comes from a script in `scripts/` run
-   on a versioned configuration.
-8. **Small, atomic commits.** At the end of each milestone, write
-   `docs/milestones/M<n>.md`: what works, what is TODO, numbers, decisions and why.
+7. **Numbers come from results files.** Every reported number is read from a results JSON
+   written by a script (`ovannot.rf100vl.evaluate`, `ovannot.rf100vl.recipe`, `scripts/run.py`).
+   Notebooks only display them; `scripts/make_leaderboard.py` and `scripts/build_report.py`
+   regenerate the leaderboard and the report.
+8. **Small, atomic commits**, only when the owner asks. Log non-trivial changes in
+   `improvement.txt`, open choices in `question.txt` before implementing.
 
-## Conventions
+## Layout
 
-- **Boxes** are `(x_min, y_min, x_max, y_max)` in absolute pixels of the original image,
-  everywhere. Only model wrappers convert to and from model formats (0–1000 relative,
-  quantised tokens...). COCO `[x, y, w, h]` appears only in `core/coco_io.py`.
-- **Image ids** are strings, unique within a dataset across splits (e.g. `"test/42"`).
-- **Shared types** are in `src/ovannot/core/types.py`. Ground truth never reaches a pipeline:
-  loaders keep `spec()`, `images()` and `ground_truth()` apart (`core/dataset.py`).
-- **Plugins.** `pipelines/<id>/pipeline.py` and `datasets/<name>/loader.py` are imported by
-  path and must register exactly their folder name. Folders starting with `_` are templates
-  (D8).
-- **Failures.** `Pipeline.annotate` never raises. Wrap each stage in
-  `with stage(ann, "<name>") as st:` and check `st.failed`. Raise the errors of
-  `core/errors.py` so failures get the right kind.
-- **Configs** are YAML. `extends:` composes files, `key.sub=value` overrides from the command
-  line, and pydantic models validate them (`extra="forbid"`: a typo is an error).
-- **Prompts** live in `pipelines/<id>/prompts/*.jinja` (or `.txt`), rendered with
-  `self.prompt(...)`, which fails on any missing variable.
-- **Paths** come from configs or the environment: `OVANNOT_DATA` (datasets), `OVANNOT_CACHE`
-  (model-call cache), `OVANNOT_ROOT` (repository). Secrets come from the environment only:
-  `HF_TOKEN`, `ROBOFLOW_API_KEY`.
+| Path | Content |
+|---|---|
+| `src/ovannot/rf100vl/` | RF100-VL detection: `common.py` (paths, prediction-cache format), `propose` (detectors), `names` (LLM name expansion), `mllm` (one-call MLLM boxes), `verify` (crop verifier), `tighten` (SAM 3 boxes), `finetune`, `distill`, `agent/`, `fusion`, `rescore`, `evaluate`, `recipe` (runs a pipeline's CPU steps), `analysis/`, `viz` (notebook figures) |
+| `src/ovannot/{core,eval,models,runner,stages}/` | Shared types, frozen evaluation, model clients, the per-image runner (task 1) |
+| `pipelines/<id>/` | `recipe.yaml` + `README.md` (RF100-VL) or `pipeline.py` + `config.yaml` + `prompts/` + `README.md` + diagram (task 1) |
+| `configs/` | `models/`, `datasets/`, `experiments/` (task 1), `rf100vl/` (`lists/` evaluation sets, `names/` LLM-expanded names, `prompts/`, `agent/`) |
+| `results/` | `REPORT_FULL.ipynb`, `leaderboard.md` (+ its spec `leaderboard.yaml`), `notebooks/`, `metrics/` (every results JSON), `analysis/`, `usage/` (API / subscription logs), `runs/` (task 1) |
+| `scripts/` | `make_leaderboard.py`, `build_report.py`, `run.py` (task 1), `env.sh`, `budget.sh`, `slurm/` (GPU jobs), `serving/` (model servers) |
+| `cache/`, `data/`, `logs/` | git-ignored: model outputs (`cache/rf100vl/{proposals,fused,verify,tight,agent_c,...}`), datasets, job logs |
 
-## Add a pipeline
+## Prediction cache and recipes (RF100-VL)
 
-1. Copy `pipelines/_template/` to `pipelines/<id>/`. Ids are `pNN_<idea>` for detection and
-   `cNN_<idea>` for classification. Register the class with `@register_pipeline("<id>")`.
-2. Declare hyper-parameters in the config class and their defaults in `config.yaml`.
-3. Write the prompts in `prompts/`. Reuse stages from `src/ovannot/stages/` and add new
-   reusable stages there, not in the pipeline. Never copy code between pipelines.
-4. Fill the 11 sections of `README.md`, edit `diagram.mmd`, then run
-   `uv run python scripts/render_diagrams.py`.
-5. Add `configs/experiments/<id>_<dataset>_<setting>.yaml` (format fixed at M3).
-6. Run `uv run pytest`: the contract tests check the folder, and the smoke test runs on
-   3 images (`-m gpu` on the cluster for pipelines that need models).
-7. Run on the dev subset, then `scripts/make_leaderboard.py` (M3).
+- One JSON line per image in `cache/rf100vl/<dir>/<dataset>/<split>.jsonl`:
+  `{"image_id": "test/42", "boxes": [[x0, y0, x1, y1], ...], "scores": [...], "labels": [...]}`;
+  boxes in absolute pixels of the EXIF-transposed image, labels index the categories sorted by id.
+- A pipeline = model steps (GPU / API, they fill the cache; listed under `model_steps`) + CPU steps
+  (`fuse`, `rescore`, `tighten`, `evaluate`, run by `python -m ovannot.rf100vl.recipe <id>`).
+  `include:` reuses another recipe; an `evaluate` step names the stored result it reproduces
+  (`expect:`). `--work DIR` writes outputs elsewhere so that stored caches are never overwritten.
+- Add a pipeline: a folder `pipelines/pNN_<zs|fs>_<idea>/` with `recipe.yaml` and a `README.md`
+  (what it does, mermaid diagram, `<!-- BEGIN results -->` block, how to reproduce, notes); tune
+  on dev; run on test; add its rows to `results/leaderboard.yaml`; run
+  `scripts/make_leaderboard.py` and `scripts/build_report.py`.
+- Evaluation sets: dev = `valid` of the 5 dev datasets (472 images; all tuning); full test (100
+  datasets); mini-tests mt5 / mt2 (5 / 2 test images per dataset) for costly models. Mini-test mAP
+  is inflated and only compared on the same images; differences under 2 (mt5) / 3 (mt2) mAP are
+  noise.
 
-A pipeline is **done** when:
-- it is registered and configured;
-- its README is complete with the rendered diagram;
-- its prompts are in files;
-- its smoke test passes;
-- it has run on the dev subset;
-- its results are in the leaderboard.
+## Task 1 (per-image pipelines)
 
-## Add a dataset
+Copy `pipelines/_template/`; register with `@register_pipeline("<id>")` (folder name); prompts in
+`prompts/*.jinja`; fill the 11 README sections and run `scripts/render_diagrams.py`; add
+`configs/experiments/<id>_<dataset>_<setting>.yaml`; `uv run pytest` runs the contract tests.
+`Pipeline.annotate` never raises (wrap stages in `with stage(ann, "<name>") as st:`) and keeps
+per-image state local: the runner calls it from 32 threads on the same object.
 
-1. Create `datasets/<name>/` with `loader.py`, a subclass of `DatasetLoader` registered with
-   `@register_dataset("<name>")`, and a `README.md` with the source, licence, splits,
-   protocol and settings.
-2. Add `configs/datasets/<name>.yaml` (and one file per subset, e.g. the dev subset).
-3. For proprietary data, start from `datasets/_template_proprietary/` (M1) and follow its
-   confidentiality checklist.
+## Cluster gotchas
 
-## Add a model
-
-1. Check the model card: exact id and revision, licence, input and output format (coordinate
-   convention), memory needs. Record them with their source in `configs/models/<name>.yaml`,
-   including a `kind` that selects the wrapper.
-2. Wrappers are classes registered with `@register_model_kind("<kind>")` (M2). Pipelines get
-   them with `self.hub.get("<name>")` and never see endpoints or devices.
-3. Add `serving/launch_<name>.sh` and a health check for served models (M2).
+- CPU work (recipes, evaluation, leaderboard, report): login node, `source scripts/env.sh`.
+  GPU work: `sbatch scripts/slurm/<job>.sbatch` (always `--time`; jobs named `rfvl_*` are counted
+  by `scripts/budget.sh`). Workers run in the vLLM container with `PYTHONPATH=src`.
+- MM-GDINO must run under transformers 4.57.6
+  (`SOTA_PY=$WORKING_DIR/.envs/Image_annotation__arm-container-tf457/bin/python`): 5.13 shifts its
+  boxes. SAM 3 and SigLIP run in the vLLM container (transformers 5.13).
+- The Qwen3.5-122B vLLM engine (tensor parallel 2) dies every 10–25 min under load: the verifier
+  and MLLM jobs resume per image and refuse to write a dataset with a failed call; resubmit until
+  complete. Never turn a failed call into a neutral score.
+- vLLM binds with SO_REUSEPORT: two jobs on one node sharing a port split requests. The sbatch
+  wrappers use `20000 + jobid % 20000`; keep that.
+- `$HOME` holds 3 GB: vLLM, Triton and FlashInfer caches go to `$WORKING_DIR/.cache/`
+  (`scripts/serving/launch_vllm.sh`).
+- Mistral API (Mistral Large 4, GLM 5.3; public data only): the key is `MISTRAL_API_KEY` in
+  `~/.vibe/.env`, read by `ovannot.rf100vl.names.mistral_key()`; never print it or pass it on a
+  command line. Log every API / subscription call (`--usage-log`, `results/usage/`).
 
 ## Key commands
 
 ```bash
-uv sync                                     # install (CPU-only base; GPU extras on the cluster)
-uv run pytest                               # local tests (excludes -m gpu and -m network)
-uv run pytest -m gpu                        # cluster: smoke tests that need model servers
+uv sync && uv run pytest                         # tests without GPU or network (-m gpu on the cluster)
 uv run ruff check . && uv run ruff format .
-uv run python papers/download_papers.py     # papers + status table in papers/README.md
-uv run python scripts/render_diagrams.py    # diagrams (needs scripts/setup_mermaid.sh once)
-uv run python scripts/run.py --exp configs/experiments/<name>.yaml [--limit N]  # resumable
-uv run python scripts/make_leaderboard.py   # results/leaderboard.md and the README tables
-# cluster: serve the models on the job's GPUs, smoke-test, then run (see serving/README.md)
-SERVE="vllm:qwen3_vl_30b" sbatch scripts/slurm/run_experiment.sbatch --smoke --exp <yaml>
+source scripts/env.sh
+python -m ovannot.rf100vl.recipe p15_zs_top --split valid --group dev   # a pipeline on dev
+python scripts/make_leaderboard.py && python scripts/build_report.py
+bash scripts/budget.sh                           # GPU-hours and API spend since 2026-11-19
 ```
-
-## Concurrency
-
-The runner annotates images on a thread pool (`--workers`, 32 on the cluster): several
-`annotate` calls of the **same pipeline object** run at the same time. Keep per-image state in
-local variables of `annotate`, never in `self`; whatever `prepare` builds is read-only
-afterwards. Model wrappers are thread-safe (one HTTP client each, `ModelHub.get` is locked).
-The runner does not use processes: plugin classes are imported by path and cannot be pickled.
-
-## Where things run
-
-The laptop (x86_64, no GPU, little storage) holds the code, tests on synthetic data and the
-papers. Models, datasets and runs live on the B200 cluster: compute nodes are aarch64, the
-login node is x86_64. Keep GPU dependencies in optional extras, and every path and endpoint in
-configs or environment variables.
