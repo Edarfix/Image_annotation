@@ -1,0 +1,32 @@
+{
+ "bees": [
+  "test/302"
+ ],
+ "bibdetection": [
+  "test/24"
+ ],
+ "defect-detection": [
+  "test/38"
+ ],
+ "halo-infinite-angel-videogame": [
+  "test/51"
+ ],
+ "inbreast": [
+  "test/50"
+ ],
+ "lacrosse-object-detection": [
+  "test/33"
+ ],
+ "screwdetectclassification": [
+  "test/18"
+ ],
+ "signatures": [
+  "test/14"
+ ],
+ "sssod": [
+  "test/19"
+ ],
+ "train": [
+  "test/21"
+ ]
+}

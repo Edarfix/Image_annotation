@@ -22,11 +22,9 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-CLAUDE = os.environ.get(
-    "CLAUDE_CODE_EXECPATH",
-    "/lustre/work/pdl16831/udlf0da1f/.vscode-server/extensions/"
-    "anthropic.claude-code-2.1.327-linux-x64/resources/native-binary/claude",
-)
+from ovannot.rf100vl import common
+
+CLAUDE = common.claude_binary()
 CODEX = shutil.which("codex") or str(Path.home() / ".local/bin/codex")
 TMP = Path(os.environ.get("RFVL_CLI_TMP", "/tmp"))  # outside every repo: no AGENTS.md / CLAUDE.md
 CODEX_ALLOWED_ITEMS = {"reasoning", "agent_message"}

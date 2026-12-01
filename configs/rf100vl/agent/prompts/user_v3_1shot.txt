@@ -1,0 +1,4 @@
+The first image is an example from the same annotation project, with its labelled boxes drawn: it shows what each class looks like and how tightly the annotators draw boxes. The example may not box every instance; in the second image you must find every instance. The second image is the one to annotate ({width}x{height} pixels).
+{example}
+Classes ({n_classes}): {classes_json}
+Find every instance of these classes in the second image, then call submit.

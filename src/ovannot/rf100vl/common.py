@@ -32,6 +32,19 @@ LOGS = ROOT / "logs"
 WORKING_DIR = ROOT.parent  # shared caches ($WORKING_DIR/.cache), never inside the repository
 
 
+def claude_binary() -> str:
+    """CLAUDE_CODE_EXECPATH, else the newest Claude Code native binary of the VS Code extension."""
+    if os.environ.get("CLAUDE_CODE_EXECPATH"):
+        return os.environ["CLAUDE_CODE_EXECPATH"]
+    found = sorted(
+        (WORKING_DIR / ".vscode-server/extensions").glob(
+            "anthropic.claude-code-*/resources/native-binary/claude"
+        ),
+        key=lambda q: [int(x) for x in q.parts[-4].split("-")[2].split(".")],
+    )
+    return str(found[-1]) if found else "claude"
+
+
 def group(name: str) -> list[str]:
     """Datasets of a group: ``all`` (100) or ``dev`` (the 5 tuning datasets, D3)."""
     import yaml  # lazy: not needed by the GPU workers

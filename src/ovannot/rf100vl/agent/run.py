@@ -42,13 +42,14 @@ ROOT = common.ROOT
 WORK = common.WORKING_DIR
 DATA = common.DATA
 PY = ROOT / ".venv-x86/bin/python"
-CLAUDE = os.environ.get(
-    "CLAUDE_CODE_EXECPATH",
-    str(
-        WORK / ".vscode-server/extensions/anthropic.claude-code-2.1.327-linux-x64/resources/"
-        "native-binary/claude"
-    ),
-)
+CLAUDE = common.claude_binary()
+# Child CLIs keep the owner's privacy settings (no telemetry, no error or feedback upload);
+# `--setting-sources ""` (Claude) and the isolated CODEX_HOME would otherwise drop them.
+PRIVACY_ENV = {
+    "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1", "DISABLE_BUG_COMMAND": "1",
+    "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1", "DO_NOT_TRACK": "1",
+}  # fmt: skip
+CODEX_PRIVACY = '[analytics]\nenabled = false\n[feedback]\nenabled = false\n[otel]\nexporter = "none"\nmetrics_exporter = "none"\ntrace_exporter = "none"\nlog_user_prompt = false\n'
 PROMPTS = ROOT / "configs/rf100vl/agent/prompts"
 CODEX_DISABLE = [
     "shell_tool", "unified_exec", "shell_snapshot", "memories", "apps", "plugins",
@@ -60,6 +61,25 @@ CODEX_OK_ITEMS = {"agent_message", "reasoning", "mcp_tool_call", "todo_list", "e
 
 def server_address() -> str:
     return (ROOT / "cache/rf100vl/agent/server_C.txt").read_text().split()[0]
+
+
+def pick_example(dataset: str) -> tuple[dict, list[dict]]:
+    """1-shot example: the image of the dataset's 10-shot ``train`` split showing the most
+    classes (ties: fewest boxes, then the first id). Uses train labels only (few_shot setting)."""
+    c = common.coco(dataset, "train")
+    anns: dict[int, list[dict]] = {}
+    for a in c["annotations"]:
+        anns.setdefault(a["image_id"], []).append(a)
+    cands = [im for im in c["images"] if anns.get(im["id"])]
+    im = min(
+        cands,
+        key=lambda i: (
+            -len({a["category_id"] for a in anns[i["id"]]}),
+            len(anns[i["id"]]),
+            i["id"],
+        ),
+    )
+    return im, anns[im["id"]]
 
 
 def prior_record(prior: Path | None, dataset: str, split: str, image_id: str) -> dict | None:
@@ -82,6 +102,7 @@ def make_session(
     max_calls: int,
     prior: Path | None = None,
     prior_k: int = 40,
+    shots: int = 0,
 ) -> Path:
     """Session dir with the image copy + class names only (no dataset name, no labels); for C2
     also the top-``prior_k`` boxes of the prior fusion's predictions for this image."""
@@ -93,6 +114,16 @@ def make_session(
     shutil.copyfile(src, sdir / f"image{src.suffix.lower()}")
     (sdir / "classes.json").write_text(json.dumps(names))
     (sdir / "meta.json").write_text(json.dumps({"server": server, "max_calls": max_calls}))
+    if shots:
+        cats = sorted(c["categories"], key=lambda x: x["id"])
+        cid = {x["id"]: k for k, x in enumerate(cats)}
+        ex, ex_anns = pick_example(dataset)
+        exsrc = DATA / "rf100vl" / dataset / "train" / "images" / ex["file_name"]
+        shutil.copyfile(exsrc, sdir / f"example{exsrc.suffix.lower()}")
+        (sdir / "example.json").write_text(json.dumps({
+            "boxes": [[a["bbox"][0], a["bbox"][1], a["bbox"][0] + a["bbox"][2], a["bbox"][1] + a["bbox"][3]] for a in ex_anns],
+            "labels": [cid[a["category_id"]] for a in ex_anns],
+        }))  # fmt: skip
     pr = prior_record(prior, dataset, split, image_id)
     if pr is not None:
         order = sorted(range(len(pr["scores"])), key=lambda i: -pr["scores"][i])[:prior_k]
@@ -103,18 +134,27 @@ def make_session(
 
 
 def first_images(sess) -> list[str]:
-    """Base64 JPEGs of the initial message: the image, plus the candidate overlay for C2."""
-    return [sess.display_image_b64()] + ([sess.prior_overlay_b64()] if sess.prior else [])
+    """Base64 JPEGs of the initial message: the 1-shot example (if any), the image, and the
+    candidate overlay for C2."""
+    return (
+        ([sess.example_b64()] if sess.example else [])
+        + [sess.display_image_b64()]
+        + ([sess.prior_overlay_b64()] if sess.prior else [])
+    )
 
 
 def user_text(sess, template: str) -> str:
-    return template.format(
-        width=sess.dw,
-        height=sess.dh,
-        n_classes=len(sess.classes),
-        classes_json=json.dumps(sess.classes),
-        n_prior=len(sess.prior),
-        prior_list=sess.prior_text() if sess.prior else "(none)",
+    return (
+        template.format(
+            width=sess.dw,
+            height=sess.dh,
+            n_classes=len(sess.classes),
+            classes_json=json.dumps(sess.classes),
+            n_prior=len(sess.prior),
+            prior_list=sess.prior_text() if sess.prior else "(none)",
+            example=sess.example_text() if sess.example else "",
+        ).strip()
+        + "\n"
     )
 
 
@@ -123,7 +163,7 @@ def run_claude(sdir: Path, args, system: str, template: str, tlog: Path) -> dict
     from ovannot.rf100vl.agent.tools import Session
 
     sess = Session(sdir)
-    cfg = {"mcpServers": {"det": {"command": str(PY), "args": [str(Path(__file__).parent / "agent_mcp.py"), str(sdir)]}}}  # fmt: skip
+    cfg = {"mcpServers": {"det": {"command": str(PY), "args": [str(Path(__file__).parent / "mcp.py"), str(sdir)]}}}  # fmt: skip
     cwd = Path(tempfile.mkdtemp(prefix="rfvl_C_cwd_"))
     cfg_path = sdir / "mcp.json"
     cfg_path.write_text(json.dumps(cfg))
@@ -151,6 +191,7 @@ def run_claude(sdir: Path, args, system: str, template: str, tlog: Path) -> dict
     try:
         p = subprocess.run(
             cmd,
+            env=dict(os.environ, **PRIVACY_ENV),
             input=json.dumps(msg) + "\n",
             capture_output=True,
             text=True,
@@ -211,7 +252,7 @@ def codex_home() -> Path:
     auth = home / "auth.json"
     if not auth.exists():
         auth.symlink_to(Path.home() / ".codex/auth.json")
-    (home / "config.toml").write_text("")
+    (home / "config.toml").write_text(CODEX_PRIVACY)
     return home
 
 
@@ -225,7 +266,7 @@ def run_codex(sdir: Path, args, system: str, template: str, tlog: Path) -> dict:
     for n, b64 in enumerate(first_images(sess)):
         imgs += ["-i", str(imgdir / f"image{n + 1}.jpg")]
         (imgdir / f"image{n + 1}.jpg").write_bytes(base64.b64decode(b64))
-    mcp_args = json.dumps([str(Path(__file__).parent / "agent_mcp.py"), str(sdir)])
+    mcp_args = json.dumps([str(Path(__file__).parent / "mcp.py"), str(sdir)])
     cmd = [
         "codex", "exec", "--skip-git-repo-check", "--sandbox", "read-only", "--json",
         "--ephemeral", "-C", str(cwd), *imgs, "-m", args.model,
@@ -238,7 +279,7 @@ def run_codex(sdir: Path, args, system: str, template: str, tlog: Path) -> dict:
         cmd += ["--disable", f]
     cmd.append("-")
     prompt = f"{system}\n\n---\n\n{user_text(sess, template)}"
-    env = dict(os.environ, CODEX_HOME=str(codex_home()))
+    env = dict(os.environ, CODEX_HOME=str(codex_home()), **PRIVACY_ENV)
     t0 = time.time()
     try:
         p = subprocess.run(
@@ -309,7 +350,20 @@ def write_predictions(base: Path, split: str) -> None:
 
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--agent", choices=["claude", "codex"], default="claude")
+    p.add_argument(
+        "--agent",
+        choices=["claude", "codex", "openai"],
+        default="claude",
+        help="openai: OpenAI-compatible chat API with tools (vLLM, Mistral API)",
+    )
+    p.add_argument(
+        "--shots",
+        type=int,
+        choices=[0, 1],
+        default=0,
+        help="1: show one annotated train image of the dataset (few_shot setting)",
+    )
+    p.add_argument("--server", default=None, help="SAM 3 server host:port (default: server_C.txt)")
     p.add_argument("--model", default="sonnet")
     p.add_argument("--effort", default="medium", help="codex reasoning effort")
     p.add_argument("--tag", required=True)
@@ -326,10 +380,13 @@ def main() -> None:
     p.add_argument("--usage-log", default="", help="task name: append a subscription_usage line")
     p.add_argument("--prior", type=Path, default=None, help="C2: fusion predictions dir (five)")
     p.add_argument("--prior-k", type=int, default=40)
+    from ovannot.rf100vl.agent import openloop
+
+    openloop.add_args(p)
     args = p.parse_args()
 
     system, template = Path(args.system).read_text(), Path(args.user).read_text()
-    server = server_address()
+    server = args.server or server_address()
     base = args.out / args.tag
     (base / "transcripts").mkdir(parents=True, exist_ok=True)
     (base / "run_args.json").write_text(json.dumps(vars(args), default=str, indent=1))
@@ -346,13 +403,20 @@ def main() -> None:
     if args.limit:
         todo = todo[: args.limit]
     lock = threading.Lock()
-    runner = run_claude if args.agent == "claude" else run_codex
+    runner = {"claude": run_claude, "codex": run_codex, "openai": openloop.run_openai}[args.agent]
+    spent = [0.0]
+    billed: list[dict] = []  # every API run, recorded or not (failed runs cost tokens too)
     new: list[dict] = []
 
     def one(item):
         ds, iid = item
         name = f"{ds}__{iid.replace('/', '_')}"
-        sdir = make_session(ds, args.split, iid, server, args.max_calls, args.prior, args.prior_k)
+        if args.usd_cap and spent[0] >= args.usd_cap:
+            print(f"usd cap {args.usd_cap} reached, skipped: {ds} {iid}", flush=True)
+            return
+        sdir = make_session(
+            ds, args.split, iid, server, args.max_calls, args.prior, args.prior_k, args.shots
+        )
         try:
             rec = runner(sdir, args, system, template, base / "transcripts" / f"{name}.jsonl")
             sub = sdir / "submission.json"
@@ -365,6 +429,10 @@ def main() -> None:
         finally:
             shutil.rmtree(sdir, ignore_errors=True)
         rec.update(dataset=ds, image_id=iid, image_id_full=f"{ds}/{iid}")
+        if rec.get("api_usd") is not None:
+            with lock:
+                billed.append(rec)
+                spent[0] += rec["api_usd"]
         if rec.get("infra_error") and not rec.get("submitted"):
             print(
                 f"infra error, not recorded (rerun resumes): {ds} {iid}: {rec['infra_error'][:200]}",
@@ -390,7 +458,9 @@ def main() -> None:
     with ThreadPoolExecutor(args.workers) as ex:
         list(ex.map(one, todo))
     write_predictions(base, args.split)
-    if args.usage_log and new:
+    if args.agent == "openai":
+        openloop.log_api_usage(args, billed)
+    elif args.usage_log and new:
         tin = sum(
             sum(
                 v

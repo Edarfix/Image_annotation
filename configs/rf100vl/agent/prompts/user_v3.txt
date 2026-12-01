@@ -1,0 +1,3 @@
+Image to annotate: {width}x{height} pixels.
+Classes ({n_classes}): {classes_json}
+Find every instance of these classes, then call submit.

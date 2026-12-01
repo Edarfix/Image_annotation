@@ -32,6 +32,7 @@ from ovannot.rf100vl import common
 
 MAX_SIDE = 1568
 ZOOM_SIDE = 1024
+EXAMPLE_SIDE = 1024  # 1-shot example image, long side
 SHOW_THRESHOLD = 0.05  # boxes listed in the detect text
 MAX_LISTED = 25  # per query
 
@@ -225,8 +226,48 @@ class Session:
                 self.dets[pid] = ([round(v * self.scale, 1) for v in b], float(sc))
                 self.prior.append(pid)
             self.prior_labels = [self.classes[x] for x in pr["labels"]]
+        # 1-shot setting: one annotated image of the dataset's 10-shot train split
+        # (``example.<ext>`` + ``example.json`` {"boxes": original pixels, "labels": class ids}).
+        self.example = None
+        ef = self.dir / "example.json"
+        if ef.exists():
+            ex = json.loads(ef.read_text())
+            img = common.load_rgb(
+                next(p for p in self.dir.glob("example.*") if p.suffix != ".json")
+            )
+            s = min(1.0, EXAMPLE_SIDE / max(img.size))
+            if s < 1:
+                img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+            boxes = [[round(v * s, 1) for v in b] for b in ex["boxes"]]
+            self.example = (img, boxes, [self.classes[x] for x in ex["labels"]])
 
     # ---- helpers -------------------------------------------------------------------------
+    def example_b64(self) -> str:
+        """The 1-shot example with its ground-truth boxes drawn and tagged by class."""
+        img, boxes, labels = self.example
+        img = img.copy()
+        draw = ImageDraw.Draw(img)
+        lw = max(2, round(max(img.size) / 500))
+        font = ImageFont.load_default(size=max(12, round(max(img.size) / 60)))
+        for b, lab in zip(boxes, labels, strict=True):
+            c = COLORS[self.classes.index(lab) % len(COLORS)]
+            draw.rectangle(b, outline=c, width=lw)
+            tb = draw.textbbox((b[0], b[1]), lab, font=font)
+            ty = b[1] - (tb[3] - tb[1]) - 2 if b[1] > (tb[3] - tb[1]) + 2 else b[1]
+            draw.rectangle([b[0], ty, b[0] + tb[2] - tb[0] + 4, ty + tb[3] - tb[1] + 4], fill=c)
+            draw.text((b[0] + 2, ty), lab, fill=(0, 0, 0), font=font)
+        return _jpeg_b64(img)
+
+    def example_text(self) -> str:
+        img, boxes, labels = self.example
+        rows = [
+            f"- {lab} [{', '.join(str(round(v)) for v in b)}]"
+            for b, lab in zip(boxes, labels, strict=True)
+        ]
+        return f"Example image ({img.width}x{img.height} pixels), {len(rows)} boxes:\n" + "\n".join(
+            rows
+        )
+
     def display_image_b64(self) -> str:
         return _jpeg_b64(self.display)
 

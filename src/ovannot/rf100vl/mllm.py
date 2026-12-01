@@ -164,7 +164,7 @@ def to_boxes(items, names, coords, sent_wh, orig_wh, lenient=False) -> tuple[lis
 
 def chat(args, key: str | None, b64: str, text: str) -> tuple[str, str, dict]:
     if args.backend in CLI:  # subscription CLIs (mllm_cli.py): usage also carries the audit
-        import mllm_cli
+        from ovannot.rf100vl import mllm_cli
 
         err = ""
         for attempt in range(3):
@@ -280,7 +280,7 @@ def main() -> None:
     args = p.parse_args()
     key = None
     if args.backend == "mistral" and not args.reparse_from:
-        from expand_names import mistral_key
+        from ovannot.rf100vl.names import mistral_key
 
         key = mistral_key()
     conc = args.concurrency or {"vllm": 64, "claude_cli": 6, "codex_cli": 4}.get(args.backend, 2)
