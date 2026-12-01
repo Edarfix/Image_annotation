@@ -139,7 +139,43 @@ def gpu_cost() -> dict[str, float]:
 
 
 def link(pid: str, prefix: str = "../pipelines/") -> str:
-    return f"[`{pid}`]({prefix}{pid}/)"
+    """``p10_fusion:top`` links to the pipeline folder, shown with its variant."""
+    return f"[`{pid}`]({prefix}{pid.partition(':')[0]}/)"
+
+
+EVAL_NAMES = {"test": "full test", "mt5": "mini-test mt5", "mt2": "mini-test mt2", "valid": "dev"}
+
+
+def fusion_rows(folder: Path) -> list[tuple[str, dict, str, str]]:
+    """(variant, variant spec, evaluation set, results file) of a fusion pipeline, stored only."""
+    v = yaml.safe_load((folder / "variants.yaml").read_text())["variants"]
+    return [
+        (name, spec, ev, f)
+        for name, spec in v.items()
+        for ev, f in spec.get("eval", {}).items()
+        if f and (METRICS / f).exists()
+    ]
+
+
+def fusion_results(folder: Path) -> str:
+    """Results block of the fusion pipeline's README: one row per variant and evaluation set."""
+    cost = gpu_cost()
+    lines = [
+        "| Variant | Setting | Sources (weight) | Evaluation set | mAP | AP50 | GPU-s/img "
+        "| Results JSON |",
+        "|---|---|---|---|---:|---:|---:|---|",
+    ]
+    for name, spec, ev, f in fusion_rows(folder):
+        s = metrics(f)
+        src = ", ".join(f"{k}:{w:g}" for k, w in spec["src"].items())
+        src += " → judge" if spec.get("judge") else ""
+        c = cost.get(f)
+        lines.append(
+            f"| `{name}` | {spec['setting']} | {src} | {EVAL_NAMES.get(ev, ev)} "
+            f"| **{s['mAP']:.2f}** | {s['AP50']:.2f} | {f'{c:.2f}' if c else ''} "
+            f"| [`{f}`](../../results/metrics/{f}) |"
+        )
+    return "\n".join(lines)
 
 
 def rf100vl_sections(spec: dict) -> str:
@@ -250,7 +286,17 @@ def main(argv: list[str] | None = None) -> int:
     index = ["| Pipeline | Task | Setting | What | Best result |", "|---|---|---|---|---|"]
     for folder in sorted((ROOT / "pipelines").glob("[!_]*/")):
         pid = folder.name
-        if (folder / "recipe.yaml").exists():
+        if (folder / "variants.yaml").exists():
+            rows = [(metrics(f)["mAP"], n) for n, sp, ev, f in fusion_rows(folder) if ev == "test"]
+            settings = sorted({sp["setting"] for _, sp, _, _ in fusion_rows(folder)})
+            best = max(rows)
+            index.append(
+                f"| [`{pid}`]({pid}/) | detection | {', '.join(settings)} "
+                f"| sources (SAM 3, MM-GDINO, MLLMs) → WBF → optional judge; {len(rows)} variants "
+                f"on the full test | {best[0]:.2f} mAP (`{best[1]}`, full test) |"
+            )
+            replace_block(folder / "README.md", "results", fusion_results(folder))
+        elif (folder / "recipe.yaml").exists():
             r = yaml.safe_load((folder / "recipe.yaml").read_text())
             evs = [
                 s["evaluate"]

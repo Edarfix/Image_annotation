@@ -1,0 +1,198 @@
+# Box sources of the fusion pipeline (pipelines/p10_fusion): every model whose boxes can be fused.
+# A source is the cached output of ONE model step (GPU or API), one JSON line per image in
+# cache/rf100vl/<cache>/<dataset>/<split>.jsonl. Fields:
+#   family    detector | mllm (one call per image, boxes in the answer) | finetuned (detector trained
+#             on labels: few_shot, or on pseudo-labels: distilled)
+#   setting   zero_shot | few_shot | distilled (zero-shot + unlabelled train images)
+#   names     what the model is prompted with: raw class names, or names rewritten by an LLM from
+#             the names alone (configs/rf100vl/names/<llm>.json)
+#   cache     directory per split: test (full test, or the mini-test images when `coverage` says
+#             so) and valid (the 472 dev images, used for every tuning)
+#   self_fuse several phrases per class -> WBF of the source with itself (one box per object)
+#   tighten   SAM 3 box prompt per box (GPU, tighten.py) applied on CPU (tighten_apply.py)
+#   cost      measured on the full test (results/metrics/efficiency.json; B200, batch 1) or from the
+#             API / subscription usage logs (results/usage/)
+#   call      the model step that filled the cache (run on the cluster / login node)
+defaults:
+  iou: 0.7  # WBF IoU of self_fuse
+
+sources:
+  sam3:
+    model: SAM 3 (facebook/sam3, revision in configs/models/sam3.yaml)
+    family: detector
+    setting: zero_shot
+    names: raw
+    how: >-
+      One text prompt per class (the raw class name); the image encoder runs once per image and its
+      features are shared by a batch of prompts; every box with score > 0.01 is kept (propose.py).
+    cache: {test: proposals/sam3, valid: proposals/sam3}
+    cost: {gpu_s_per_image: 0.101}
+    call: sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch sam3 @configs/rf100vl/lists/all.txt --splits test,valid
+    results: {test: zs_sam3_all_test.json}
+
+  sam3_mx:
+    model: SAM 3 + Mistral Large 4 name expansion
+    family: detector
+    setting: zero_shot
+    names: llm (mistral-large-4, one API call per dataset, class names only)
+    how: >-
+      SAM 3 as `sam3`, prompted with the raw name AND up to 3 phrases per class written by Mistral
+      Large 4 from the class names alone; the phrases of a class are merged by a WBF of the source
+      with itself.
+    cache: {test: proposals/sam3_mx, valid: proposals/sam3_mx}
+    self_fuse: {out: fused/sam3_mx_self}
+    cost: {gpu_s_per_image: 0.152, api_usd_per_dataset: "< 0.01 (one name-expansion call)"}
+    call: |-
+      python -m ovannot.rf100vl.names --model mistral-large-4   # -> configs/rf100vl/names/mistral-large-4.json
+      sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch sam3 @configs/rf100vl/lists/all.txt --splits test,valid --names-file configs/rf100vl/names/mistral-large-4.json --tag mx
+    results: {test: zs_sam3_mx_all_test.json}
+
+  mmgdino_l:
+    model: MM-Grounding-DINO-L (openmmlab-community/mm_grounding_dino_large_all; revision TODO(verify))
+    family: detector
+    setting: zero_shot
+    names: raw
+    how: >-
+      All class names in one caption "a. b. c." (split in chunks under the 256-token limit); class
+      score = mean sigmoid logit over the class's tokens; top 300 boxes per chunk with score > 0.01.
+      Runs under transformers 4.57.6 (5.13 shifts its boxes).
+    cache: {test: proposals/mmgdino_l, valid: proposals/mmgdino_l}
+    cost: {gpu_s_per_image: 0.217}
+    call: SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_l @configs/rf100vl/lists/all.txt --splits test,valid
+    results: {test: zs_mmgdino_l_all_test.json}
+
+  mmgdino_l_mx:
+    model: MM-Grounding-DINO-L + Mistral Large 4 name expansion
+    family: detector
+    setting: zero_shot
+    names: llm (mistral-large-4)
+    how: As `mmgdino_l`, captions built from the raw names and the LLM phrases; phrases merged by self-WBF.
+    cache: {test: proposals/mmgdino_l_mx, valid: proposals/mmgdino_l_mx}
+    self_fuse: {out: fused/mmgdino_l_mx_self}
+    cost: {gpu_s_per_image: 0.246}
+    call: SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_l @configs/rf100vl/lists/all.txt --splits test,valid --names-file configs/rf100vl/names/mistral-large-4.json --tag mx
+
+  mmgdino_b:
+    model: MM-Grounding-DINO-B (local transformers conversion /lustre/work/pdl16831/shared/models/hf_local/mmgdino_base; original checkpoint and licence TODO(verify))
+    family: detector
+    setting: zero_shot
+    names: raw
+    how: As `mmgdino_l`, base model.
+    cache: {test: proposals/mmgdino_b, valid: proposals/mmgdino_b}
+    cost: {gpu_s_per_image: 0.126}
+    call: SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_b @configs/rf100vl/lists/all.txt --splits test,valid
+    results: {test: zs_mmgdino_b_all_test.json}
+
+  mllm_q122:
+    model: Qwen3.5-122B-A10B (configs/models/qwen3_5_122b.yaml), vLLM, tensor parallel 2
+    family: mllm
+    setting: zero_shot
+    names: raw
+    how: >-
+      One call per image (long side 1280 px) with prompt v1 (configs/rf100vl/prompts/mllm_detect_v1.json):
+      class names in, a JSON list of {label, box (0-1000 relative), confidence} out; thinking off,
+      greedy (mllm.py).
+    cache: {test: proposals/mllm_q122, valid: proposals/mllm_q122}
+    tighten: {tight: {test: tight/mllm_q122, valid: tight/mllm_q122}, lam: 0.5, beta: 1, out: {test: A/test_mllm_q122}}
+    cost: {gpu_s_per_image: 0.440}
+    call: sbatch --gres=gpu:2 scripts/slurm/mllm.sbatch qwen3_5_122b q122 --split test --datasets @configs/rf100vl/lists/all.txt  # prompt v1, rel1000; exact flags TODO(verify) (tag pre-reorg-2026-11-26)
+    results: {test: zs_mllm_q122_all_test.json}
+
+  mllm_q9:
+    model: Qwen3.5-9B (configs/models/qwen3_5_9b.yaml), vLLM, one GPU
+    family: mllm
+    setting: zero_shot
+    names: raw
+    how: As `mllm_q122`.
+    cache: {test: proposals/mllm_q9, valid: proposals/mllm_q9}
+    cost: {gpu_s_per_image: 0.121}
+    call: sbatch --gres=gpu:1 scripts/slurm/mllm.sbatch qwen3_5_9b q9 --split test --datasets @configs/rf100vl/lists/all.txt  # prompt v1, rel1000; exact flags TODO(verify)
+    results: {test: zs_mllm_q9_all_test.json}
+
+  mllm_ml4:
+    model: Mistral Large 4 (Mistral API)
+    family: mllm
+    setting: zero_shot
+    names: raw
+    how: >-
+      One API call per image (long side 1280 px) with prompt v2 (class names as a JSON list,
+      configs/rf100vl/prompts/mllm_detect_v2.json); boxes asked in 0-1000 relative coordinates,
+      reasoning effort low, greedy (top_p 1), lenient label matching.
+    cache: {test: proposals/mllm_B2_ml4_v2low, valid: proposals/mllm_B2_ml4_v2low_dev}
+    tighten: {tight: {test: tight/mllm_B2_ml4_v2low, valid: tight/mllm_B2_ml4_v2low_dev}, lam: 0.5, beta: 1, out: {test: A/test_mllm_B2_ml4_v2low}}
+    cost: {api_usd_per_image: 0.0045}
+    call: python -m ovannot.rf100vl.mllm --backend mistral --model mistral-large-4 --tag B2_ml4_v2low --coords rel1000_explicit --prompt-file configs/rf100vl/prompts/mllm_detect_v2.json --effort low --lenient --split test --datasets @configs/rf100vl/lists/all.txt --concurrency 8 --dataset-workers 6
+    results: {test: zs_mllm_ml4v2_all_test.json}
+
+  mllm_glm:
+    model: GLM 5.3 flash (zai-glm-5-3-flash, Mistral API)
+    family: mllm
+    setting: zero_shot
+    names: raw
+    how: As `mllm_ml4`, boxes asked in pixels (better for GLM on dev), max 16384 output tokens.
+    cache: {test: proposals/mllm_B2_glm_v2, valid: proposals/mllm_B2_glm_v2_dev}
+    tighten: {tight: {test: tight/mllm_B2_glm_v2, valid: tight/mllm_B2_glm_v2_dev}, lam: 0.5, beta: 1, out: {test: A/test_mllm_B2_glm_v2}}
+    cost: {api_usd_per_image: 0.0012}
+    call: python -m ovannot.rf100vl.mllm --backend mistral --model zai-glm-5-3-flash --tag B2_glm_v2 --coords pixel --prompt-file configs/rf100vl/prompts/mllm_detect_v2.json --effort low --max-tokens 16384 --lenient --split test --datasets @configs/rf100vl/lists/all.txt --concurrency 8 --dataset-workers 6
+    results: {test: zs_mllm_glmv2_all_test.json}
+
+  # ---- mini-test sources (subscription models: mt5 images only, owner's rule) ------------------
+  mllm_sonnet:
+    model: Claude Sonnet 5.5 (claude -p, Anthropic subscription, no tools)
+    family: mllm
+    setting: zero_shot
+    names: raw
+    coverage: mt5
+    how: One call per image, prompt v2, boxes in pixels (chosen on dev10).
+    cache: {test: proposals/mllm_B2_sonnet_v2}
+    cost: {subscription: "Claude, about 30k tokens per image (results/usage/subscription_usage.jsonl)"}
+    call: python -m ovannot.rf100vl.mllm --backend claude_cli --model sonnet --coords pixel --prompt-file configs/rf100vl/prompts/mllm_detect_v2.json --images configs/rf100vl/lists/mt5_test.json --tag B2_sonnet_v2  # exact flags TODO(verify)
+
+  mllm_gpt:
+    model: GPT-5.6 (gpt-5.6-sol, codex exec, OpenAI subscription, no tools)
+    family: mllm
+    setting: zero_shot
+    names: raw
+    coverage: mt5
+    how: One call per image, prompt v1, boxes in pixels.
+    cache: {test: proposals/mllm_B_gpt}
+    cost: {subscription: "ChatGPT (results/usage/subscription_usage.jsonl)"}
+    call: python -m ovannot.rf100vl.mllm --backend codex_cli --model gpt-5.6-sol --coords pixel --images configs/rf100vl/lists/mt5_test.json --tag B_gpt  # exact flags TODO(verify)
+
+  mllm_q3vl30:
+    model: Qwen3-VL-30B-A3B-Instruct (configs/models/qwen3_vl_30b.yaml), vLLM
+    family: mllm
+    setting: zero_shot
+    names: raw
+    coverage: mt5
+    how: One call per image, prompt v1, 0-1000 relative boxes.
+    cache: {test: proposals/mllm_B_q3vl30}
+    call: sbatch --gres=gpu:1 scripts/slurm/mllm.sbatch qwen3_vl_30b B_q3vl30 --split test --images configs/rf100vl/lists/mt5_test.json  # exact flags TODO(verify)
+
+  # ---- trained detectors ----------------------------------------------------------------------
+  ft_mmgdino_b:
+    model: MM-Grounding-DINO-B fine-tuned per dataset on the official 10 shots (v2; pipelines/p20_finetune)
+    family: finetuned
+    setting: few_shot
+    names: raw
+    cache: {test: proposals/ft_mmgdino_b_v2, valid: proposals/ft_mmgdino_b_v2}
+    cost: {gpu_s_per_image: 0.126, training: "per dataset, see p20_finetune"}
+    results: {test: fs_ft_b_v2_all_test.json}
+
+  ft_mmgdino_l:
+    model: MM-Grounding-DINO-L fine-tuned per dataset on the official 10 shots (v2)
+    family: finetuned
+    setting: few_shot
+    names: raw
+    cache: {test: proposals/ft_mmgdino_l_v2, valid: proposals/ft_mmgdino_l_v2}
+    cost: {gpu_s_per_image: 0.217, training: "per dataset, see p20_finetune"}
+    results: {test: fs_ft_l_v2_all_test.json}
+
+  distilled_b:
+    model: MM-Grounding-DINO-B fine-tuned per dataset on pseudo-labels of unlabelled train images (teacher five:5 + mllm_q122:1, score >= 0.3)
+    family: finetuned
+    setting: distilled
+    names: raw
+    cache: {test: proposals/ft_mmgdino_b_dist5q_t0.3}
+    cost: {gpu_s_per_image: 0.126, training: "per dataset, see p20_finetune"}
+    results: {test: zs_distill5q_t0.3_all_test.json}

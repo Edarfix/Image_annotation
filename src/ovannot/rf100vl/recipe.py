@@ -11,7 +11,13 @@ after them is CPU work, done here:
 - ``evaluate``: official-protocol mAP (``evaluate.py``), compared with the stored result file
   named by ``expect`` (``results/metrics/<expect>``).
 
-``include: [p12_zs_five]`` runs another recipe's steps first. Directories are relative to
+``include: [p12_zs_five]`` runs another recipe's steps first.
+
+The fusion pipeline (``pipelines/p10_fusion``) has no step list: its ``sources.yaml`` (box
+sources: cache per split, self-fusion, SAM 3 tightening) and ``variants.yaml`` (named fusions:
+sources and weights, IoU, optional judge, evaluation sets) are compiled into the same steps by
+``FusionPlan``. ``p10_fusion:top`` runs one variant (and what it is built from), ``p10_fusion``
+all of them. Directories are relative to
 ``cache/rf100vl``. Steps whose output already exists are skipped unless ``--force``.
 
 Usage (login node, CPU):
@@ -41,6 +47,151 @@ from ovannot.rf100vl.tighten_apply import tighten_dirs
 
 PIPELINES = common.ROOT / "pipelines"
 STEP_KINDS = ("fuse", "rescore", "tighten", "evaluate")
+
+
+class FusionPlan:
+    """Compile variants of a fusion pipeline into recipe steps for one split (each source and
+    each variant compiled once; outputs keep the names given in the YAML files)."""
+
+    def __init__(self, folder: Path, split: str) -> None:
+        self.src = yaml.safe_load((folder / "sources.yaml").read_text())
+        self.sources, self.iou = self.src["sources"], self.src["defaults"]["iou"]
+        self.variants = yaml.safe_load((folder / "variants.yaml").read_text())["variants"]
+        self.split = split
+        self.steps: list[dict] = []
+        self.dirs: dict[str, str] = {}
+
+    def _per_split(self, x, default=None):
+        if isinstance(x, dict):
+            return x.get(self.split, default)
+        return x if x is not None else default
+
+    def source(self, name: str) -> str:
+        """Cache directory of a source (after its self-fusion or tightening)."""
+        if name in self.dirs:
+            return self.dirs[name]
+        base, _, mod = name.partition("@")
+        s = self.sources[base]
+        d = self._per_split(s["cache"])
+        if d is None:
+            raise ValueError(f"source {base} has no cache for split {self.split!r}")
+        if s.get("self_fuse"):
+            out = self._per_split(s["self_fuse"]["out"])
+            self.steps.append({"fuse": {"out": out, "iou": self.iou, "src": [f"{d}:1"]}})
+            d = out
+        if mod == "tight":
+            t = s["tighten"]
+            out = self._per_split(t.get("out"), f"fused/{base}_tight")
+            tight = self._per_split(t["tight"])
+            self.steps.append(
+                {
+                    "tighten": {
+                        "pred": d,
+                        "tight": tight,
+                        "out": out,
+                        "lam": t["lam"],
+                        "beta": t["beta"],
+                    }
+                }
+            )
+            d = out
+        elif mod:
+            raise ValueError(f"unknown source modifier @{mod}")
+        self.dirs[name] = d
+        return d
+
+    def variant(self, name: str) -> str:
+        """Cache directory of a variant's predictions (fused, then judged)."""
+        key = f"variant:{name}"
+        if key in self.dirs:
+            return self.dirs[key]
+        v = self.variants[name]
+        ins = [
+            (self.source(k) if k.partition("@")[0] in self.sources else self.variant(k), w)
+            for k, w in v["src"].items()
+        ]
+        out = self._per_split(v.get("out"), f"fused/{name}")
+        if len(ins) == 1 and not v.get("judge"):
+            d = ins[0][0]  # a source alone
+        elif v.get("judge"):
+            j = v["judge"]
+            pred = ins[0][0]
+            if len(ins) > 1:
+                pred = f"fused/{name}_prejudge"
+                self.steps.append(
+                    {
+                        "fuse": {
+                            "out": pred,
+                            "iou": v.get("iou", self.iou),
+                            "src": [f"{x}:{w}" for x, w in ins],
+                        }
+                    }
+                )
+            self.steps.append(
+                {
+                    "rescore": {
+                        "pred": pred,
+                        "verify": j["verify"],
+                        "out": out,
+                        "alpha": j["alpha"],
+                        "p_rest": j["p_rest"],
+                    }
+                }
+            )
+            d = out
+        else:
+            self.steps.append(
+                {
+                    "fuse": {
+                        "out": out,
+                        "iou": v.get("iou", self.iou),
+                        "src": [f"{x}:{w}" for x, w in ins],
+                    }
+                }
+            )
+            d = out
+        self.dirs[key] = d
+        return d
+
+    def compile(self, names: list[str], evaluate: bool = True) -> list[dict]:
+        for n in names:
+            d = self.variant(n)
+            if not evaluate:
+                continue
+            ev = self.variants[n].get("eval", {})
+            if self.split == "test":
+                for s, expect in ev.items():
+                    if s == "test":
+                        self.steps.append({"evaluate": {"pred": d, "expect": expect, "name": n}})
+                    elif s in ("mt5", "mt2"):
+                        self.steps.append(
+                            {"evaluate": {"pred": d, "images": s, "expect": expect, "name": n}}
+                        )
+            else:
+                self.steps.append(
+                    {"evaluate": {"pred": d, "expect": ev.get(self.split), "name": n}}
+                )
+        return self.steps
+
+
+def fusion_steps(spec: str, split: str) -> list[dict] | None:
+    """Steps of ``<folder>:<variant>`` or ``<folder>`` when the folder is a fusion pipeline."""
+    name, _, var = str(spec).partition(":")
+    folder = Path(name) if Path(name).is_dir() else PIPELINES / name
+    if not (folder / "variants.yaml").exists():
+        return None
+    plan = FusionPlan(folder, split)
+    names = [var] if var else list(plan.variants)
+    if not var:  # every variant whose sources have a cache for this split
+        ok = []
+        for n in names:
+            try:
+                FusionPlan(folder, split).variant(n)
+                ok.append(n)
+            except ValueError:
+                pass
+        names = ok
+    return plan.compile(names)
 
 
 def load_recipe(name: str | Path) -> dict:
@@ -76,6 +227,7 @@ class Runner:
         self.split, self.group, self.work, self.force, self.jobs = split, group, work, force, jobs
         self.datasets = common.dataset_list(group)
         self.results: list[dict] = []
+        self.store = False
 
     def src(self, rel: str) -> Path:
         """An input directory: the work copy if the recipe made one, else the stored cache."""
@@ -141,14 +293,31 @@ class Runner:
         print(f"tighten {a['out']} <- {a['pred']} x {a['tight']}")
 
     def evaluate(self, a: dict) -> None:
+        if a.get("split") and a["split"] != self.split:  # step for another split
+            return
+        if not self.src(a["pred"]).exists():  # e.g. a run not made: never score it as 0
+            print(f"evaluate {a.get('name') or a['pred']}: no predictions, skipped", flush=True)
+            return
         subset = None
         if a.get("images"):
             subset = json.loads((common.LISTS / f"{a['images']}_{self.split}.json").read_text())
         per = evaluate_dir(self.src(a["pred"]), self.split, self.datasets, subset, jobs=self.jobs)
         s = summarise(per)
-        row = {"pred": a["pred"], "images": a.get("images"), "summary": s, "per_dataset": per}
+        row = {
+            "pred": a["pred"],
+            "name": a.get("name"),
+            "images": a.get("images"),
+            "summary": s,
+            "per_dataset": per,
+        }
         expect = a.get("expect")
-        line = f"evaluate {a['pred']}{' on ' + a['images'] if a.get('images') else ''}: "
+        if expect and self.store and not (common.METRICS / expect).exists():
+            out = common.METRICS / expect
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps({"summary": s, "per_dataset": per}, indent=1))
+            print(f"stored {out.relative_to(common.ROOT)}", flush=True)
+        where = f" on {a['images']}" if a.get("images") else ""
+        line = f"evaluate {a.get('name') or a['pred']}{where}: "
         line += f"mAP {s['mAP']:.2f} AP50 {s['AP50']:.2f} ({s['n_datasets']} datasets)"
         if expect and self.split in expect:  # stored results are per split
             ref = json.loads((common.METRICS / expect).read_text())["summary"]
@@ -167,11 +336,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--force", action="store_true", help="redo steps whose output exists")
     p.add_argument("--check", action="store_true", help="fail if an expect differs")
     p.add_argument("--write", default=None, help="store the last evaluation under this name")
+    p.add_argument(
+        "--store", action="store_true", help="write each missing expect file from its evaluation"
+    )
     p.add_argument("--jobs", type=int, default=8, help="datasets processed in parallel")
     args = p.parse_args(argv)
     work = args.work if args.work is None or args.work.is_absolute() else common.ROOT / args.work
     runner = Runner(args.split, args.group, work, args.force, args.jobs)
-    for step in expand(load_recipe(args.pipeline)):
+    runner.store = args.store
+    steps = fusion_steps(args.pipeline, args.split)
+    if steps is None:
+        steps = expand(load_recipe(args.pipeline))
+    for step in steps:
         runner.run(step)
     if args.write and runner.results:
         last = runner.results[-1]

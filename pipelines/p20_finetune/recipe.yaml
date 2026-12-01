@@ -1,0 +1,16 @@
+id: p20_finetune
+title: MM-GDINO fine-tuned per dataset, on the 10 shots (few_shot) or on a teacher's pseudo-labels (distilled)
+setting: few_shot, distilled
+flavour: single model; its outputs are sources of p10_fusion (ft_mmgdino_b, ft_mmgdino_l, distilled_b)
+model_steps:
+  # few_shot: official 10-shot train split, checkpoint selected on the dataset's 10-shot valid split
+  - SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=08:00:00 scripts/slurm/finetune.sbatch mmgdino_b @configs/rf100vl/lists/all.txt --tag v2  # v2 hyper-parameters: exact flags TODO(verify) (tag pre-reorg-2026-11-26)
+  - SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=12:00:00 scripts/slurm/finetune.sbatch mmgdino_l @configs/rf100vl/lists/all.txt --tag v2  # exact flags TODO(verify)
+  # distilled: teacher p10_fusion:five_q122 on the unlabelled train images, pseudo-labels with score >= 0.3
+  - "teacher on train images: python -m ovannot.rf100vl.recipe p10_fusion:five_q122 --split train (after the source model steps with --split train) -> fused/five_q122_train"
+  - python -m ovannot.rf100vl.distill --pred fused/five_q122_train --split train --group all --threshold 0.3 --out cache/rf100vl/distill/t5q122_all_0.3
+  - SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=08:00:00 scripts/slurm/finetune.sbatch mmgdino_b @configs/rf100vl/lists/all.txt --tag dist5q_t0.3 --train-ann cache/rf100vl/distill/t5q122_all_0.3 --select none --bs 4 --steps 900 --budget 600
+steps:
+  - evaluate: {pred: proposals/ft_mmgdino_b_v2, expect: fs_ft_b_v2_all_test.json}
+  - evaluate: {pred: proposals/ft_mmgdino_l_v2, expect: fs_ft_l_v2_all_test.json}
+  - evaluate: {pred: proposals/ft_mmgdino_b_dist5q_t0.3, expect: zs_distill5q_t0.3_all_test.json}

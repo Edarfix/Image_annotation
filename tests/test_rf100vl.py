@@ -78,7 +78,36 @@ def test_leaderboard_rows_point_to_results_and_pipelines():
     for sec in spec["sections"]:
         for row in sec["rows"]:
             assert (common.METRICS / row["result"]).exists(), row["result"]
-            assert (ROOT / "pipelines" / row["pipeline"] / "recipe.yaml").exists(), row["pipeline"]
+            folder, _, variant = row["pipeline"].partition(":")
+            d = ROOT / "pipelines" / folder
+            assert (d / "recipe.yaml").exists() or (d / "variants.yaml").exists(), row["pipeline"]
+            if variant:
+                v = yaml.safe_load((d / "variants.yaml").read_text())["variants"]
+                assert variant in v, row["pipeline"]
+
+
+@pytest.mark.parametrize("split", ["test", "valid"])
+def test_fusion_variants_compile(split):
+    """Every variant of p10_fusion compiles (sources, nesting, judge); its results files exist."""
+    folder = ROOT / "pipelines" / "p10_fusion"
+    variants = yaml.safe_load((folder / "variants.yaml").read_text())["variants"]
+    ok = 0
+    for name, v in variants.items():
+        try:
+            steps = recipe.FusionPlan(folder, split).compile([name])
+        except ValueError:  # a source without a cache for this split (e.g. mt5-only on dev)
+            continue
+        ok += 1
+        for step in steps:
+            ((kind, a),) = step.items()
+            if kind == "fuse":
+                assert all(":" in s for s in a["src"])
+            if kind == "evaluate" and a.get("expect"):
+                assert (common.METRICS / a["expect"]).exists(), (name, a["expect"])
+        for f in v.get("eval", {}).values():
+            if f and split == "test":
+                assert (common.METRICS / f).exists(), (name, f)
+    assert ok > 10
 
 
 def test_recipe_runner_end_to_end(tmp_path, monkeypatch):

@@ -29,6 +29,14 @@ flowchart LR
 | `agent_c/c1_gpt_mt2` | mini-test mt2 (100 datasets) | **33.68** | 54.24 | 33.08 |  | [`M_mt2_c1_gpt_mt2_mt2_all_test.json`](../../results/metrics/M_mt2_c1_gpt_mt2_mt2_all_test.json) |
 | `agent_c/c2_gpt_mt2_m0.3_0.1` | mini-test mt2 (100 datasets) | **39.63** | 62.68 | 38.98 |  | [`M_mt2_c2_gpt_mt2_m0.3_0.1_mt2_all_test.json`](../../results/metrics/M_mt2_c2_gpt_mt2_m0.3_0.1_mt2_all_test.json) |
 | `fused/five` | mini-test mt2 (100 datasets) | **31.30** | 47.25 | 30.68 |  | [`M_mt2_five_mt2_all_test.json`](../../results/metrics/M_mt2_five_mt2_all_test.json) |
+| `proposals/sam3` | mini-test agent_dev10 (5 datasets) | **40.72** | 47.81 | nan |  | [`p30_ref_sam3_agent_dev10_dev_valid.json`](../../results/metrics/p30_ref_sam3_agent_dev10_dev_valid.json) |
+| `fused/five` | mini-test agent_dev10 (5 datasets) | **36.25** | 42.73 | nan |  | [`p30_ref_five_agent_dev10_dev_valid.json`](../../results/metrics/p30_ref_five_agent_dev10_dev_valid.json) |
+| `fused/all9` | mini-test agent_dev10 (5 datasets) | **43.24** | 56.55 | nan |  | [`p30_ref_all9_agent_dev10_dev_valid.json`](../../results/metrics/p30_ref_all9_agent_dev10_dev_valid.json) |
+| `fused/top_tight` | mini-test agent_dev10 (5 datasets) | **42.88** | 51.60 | nan |  | [`p30_ref_top_tight_agent_dev10_dev_valid.json`](../../results/metrics/p30_ref_top_tight_agent_dev10_dev_valid.json) |
+| `proposals/sam3` | mini-test agent_test10 (10 datasets) | **32.88** | 52.16 | 32.88 |  | [`p30_ref_sam3_agent_test10_all_test.json`](../../results/metrics/p30_ref_sam3_agent_test10_all_test.json) |
+| `fused/five` | mini-test agent_test10 (10 datasets) | **44.26** | 71.40 | 44.26 |  | [`p30_ref_five_agent_test10_all_test.json`](../../results/metrics/p30_ref_five_agent_test10_all_test.json) |
+| `fused/all9` | mini-test agent_test10 (10 datasets) | **48.02** | 75.37 | 48.02 |  | [`p30_ref_all9_agent_test10_all_test.json`](../../results/metrics/p30_ref_all9_agent_test10_all_test.json) |
+| `A/five_q122_4way_tight` | mini-test agent_test10 (10 datasets) | **52.64** | 80.43 | 52.64 |  | [`p30_ref_top_tight_agent_test10_all_test.json`](../../results/metrics/p30_ref_top_tight_agent_test10_all_test.json) |
 <!-- END results -->
 
 ## Reproduce
