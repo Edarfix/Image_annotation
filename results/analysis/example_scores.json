@@ -4,7 +4,7 @@
   "SAM 3": "proposals/sam3",
   "sam3_mx": "fused/sam3_mx_self",
   "five": "fused/five",
-  "top (27.68)": "A/top_q122_4way"
+  "top": "A/top_q122_4way"
  },
  "images": {
   "zebrasatasturias/test/16": {
@@ -773,7 +773,7 @@
       "n_boxes": 499
      }
     },
-    "top (27.68)": {
+    "top": {
      "mAP": 33.555775780572404,
      "AP50": 87.87419918462437,
      "AP75": 5.0495049504950495,
@@ -2393,7 +2393,7 @@
       }
      ]
     },
-    "top (27.68)": {
+    "top": {
      "mAP": 16.89516129032258,
      "AP50": 56.25,
      "AP75": 0.0,
@@ -3401,50 +3401,50 @@
       }
      ]
     },
-    "top (27.68)": {
-     "mAP": 38.05974347434744,
-     "AP50": 51.69966996699671,
-     "AP75": 44.22029702970297,
+    "top": {
+     "mAP": 42.079954424013835,
+     "AP50": 56.078107810781084,
+     "AP75": 48.47359735973597,
      "AP_by_iou": [
-      51.69966996699671,
-      51.69966996699671,
-      51.69966996699671,
-      51.69966996699671,
-      47.49924992499251,
-      44.22029702970297,
-      33.96039603960396,
-      33.96039603960396,
-      9.158415841584159,
-      5.0
+      56.078107810781084,
+      56.078107810781084,
+      56.078107810781084,
+      56.078107810781084,
+      51.54015401540154,
+      48.47359735973597,
+      37.82413955681283,
+      37.82413955681283,
+      12.49174917491749,
+      8.333333333333332
      ],
      "AP_by_class": {
-      "fish": 66.11948694869487,
-      "shark": 10.000000000000002
+      "fish": 67.493242181361,
+      "shark": 16.666666666666664
      },
      "AP_by_class_iou": {
       "fish": [
-       93.3993399339934,
-       93.3993399339934,
-       93.3993399339934,
-       93.3993399339934,
-       84.99849984998502,
-       78.44059405940594,
-       57.920792079207914,
-       57.920792079207914,
+       95.48954895489548,
+       95.48954895489548,
+       95.48954895489548,
+       95.48954895489548,
+       86.41364136413641,
+       80.28052805280528,
+       58.98161244695898,
+       58.98161244695898,
        8.316831683168317,
        0.0
       ],
       "shark": [
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998,
-       9.999999999999998
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667,
+       16.66666666666667
       ]
      },
      "n_boxes": 498,
@@ -3452,112 +3452,112 @@
       {
        "rank": 1,
        "label": "fish",
-       "score": 0.76472,
+       "score": 0.83789,
        "status": "tp",
-       "best_iou": 0.8799868813844084,
+       "best_iou": 0.8802638319451586,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.8799868813844084,
-       "max_inside_gt": 0.8804932645590241
+       "best_iou_same_class": 0.8802638319451586,
+       "max_inside_gt": 0.8807029017456661
       },
       {
        "rank": 2,
        "label": "fish",
-       "score": 0.75516,
+       "score": 0.82715,
        "status": "tp",
-       "best_iou": 0.8865071357455976,
+       "best_iou": 0.8861373541867897,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.8865071357455976,
+       "best_iou_same_class": 0.8861373541867897,
        "max_inside_gt": 1.0
       },
       {
        "rank": 3,
        "label": "fish",
-       "score": 0.7502,
+       "score": 0.81804,
        "status": "tp",
-       "best_iou": 0.8851806370835488,
+       "best_iou": 0.8844367383758748,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.8851806370835488,
-       "max_inside_gt": 0.9606883878017283
+       "best_iou_same_class": 0.8844367383758748,
+       "max_inside_gt": 0.9612506215813027
       },
       {
        "rank": 4,
        "label": "fish",
-       "score": 0.7442,
+       "score": 0.81108,
        "status": "tp",
-       "best_iou": 0.9198561530826842,
+       "best_iou": 0.9203505698155717,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.9198561530826842,
+       "best_iou_same_class": 0.9203505698155717,
        "max_inside_gt": 1.0
       },
       {
        "rank": 5,
        "label": "fish",
-       "score": 0.7392,
+       "score": 0.80544,
        "status": "tp",
-       "best_iou": 0.9111389342139342,
+       "best_iou": 0.9098116915594691,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.9111389342139342,
+       "best_iou_same_class": 0.9098116915594691,
        "max_inside_gt": 1.0
       },
       {
        "rank": 6,
        "label": "fish",
-       "score": 0.70049,
-       "status": "fp",
-       "best_iou": 0.04462006698573773,
+       "score": 0.74536,
+       "status": "tp",
+       "best_iou": 0.7851382338440046,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.04462006698573773,
-       "max_inside_gt": 0.0930780801858774
+       "best_iou_same_class": 0.7851382338440046,
+       "max_inside_gt": 1.0
       },
       {
        "rank": 7,
        "label": "fish",
-       "score": 0.69272,
+       "score": 0.74473,
        "status": "tp",
-       "best_iou": 0.7859885699832059,
+       "best_iou": 0.8592824754044558,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.7859885699832059,
-       "max_inside_gt": 1.0
+       "best_iou_same_class": 0.8592824754044558,
+       "max_inside_gt": 0.9782281455373206
       },
       {
        "rank": 8,
        "label": "fish",
-       "score": 0.69077,
-       "status": "tp",
-       "best_iou": 0.8620657576593636,
+       "score": 0.67283,
+       "status": "fp",
+       "best_iou": 0.04465013197156193,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.8620657576593636,
-       "max_inside_gt": 0.9816690608616648
+       "best_iou_same_class": 0.04465013197156193,
+       "max_inside_gt": 0.09314045346473089
       },
       {
        "rank": 9,
        "label": "fish",
-       "score": 0.59008,
+       "score": 0.64289,
        "status": "tp",
-       "best_iou": 0.732230863727107,
+       "best_iou": 0.7350449976795503,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.732230863727107,
-       "max_inside_gt": 0.9818619670516117
+       "best_iou_same_class": 0.7350449976795503,
+       "max_inside_gt": 0.9817905253827383
       },
       {
        "rank": 10,
        "label": "fish",
-       "score": 0.32702,
+       "score": 0.29038,
        "status": "fp",
-       "best_iou": 0.07844624454253009,
+       "best_iou": 0.07851665610544807,
        "best_iou_class": "shark",
-       "best_iou_same_class": 0.01669703928216256,
-       "max_inside_gt": 0.8936951492674327
+       "best_iou_same_class": 0.016666889853709815,
+       "max_inside_gt": 0.8939930625653825
       },
       {
        "rank": 11,
        "label": "fish",
-       "score": 0.22022,
+       "score": 0.24323,
        "status": "tp",
-       "best_iou": 0.7793993889015365,
+       "best_iou": 0.6998666988607374,
        "best_iou_class": "fish",
-       "best_iou_same_class": 0.7793993889015365,
-       "max_inside_gt": 0.9642767143445249
+       "best_iou_same_class": 0.6998666988607374,
+       "max_inside_gt": 0.7243417475337484
       }
      ]
     }
@@ -4229,8 +4229,8 @@
       }
      ]
     },
-    "top (27.68)": {
-     "mAP": 55.47860321023427,
+    "top": {
+     "mAP": 57.32348769868312,
      "AP50": 72.90827983897292,
      "AP75": 67.27834437579097,
      "AP_by_iou": [
@@ -4242,11 +4242,11 @@
       67.27834437579097,
       47.09918360257077,
       47.09918360257077,
-      26.930693069306926,
+      45.37953795379537,
       4.29042904290429
      ],
      "AP_by_class": {
-      "Aircraft": 71.32673267326733,
+      "Aircraft": 75.01650165016501,
       "Connected Pushback Tug": 39.63047374720121
      },
      "AP_by_class_iou": {
@@ -4259,7 +4259,7 @@
        95.04950495049505,
        57.095709570957084,
        57.095709570957084,
-       20.198019801980198,
+       57.095709570957084,
        8.58085808580858
       ],
       "Connected Pushback Tug": [
@@ -4280,72 +4280,72 @@
       {
        "rank": 1,
        "label": "Aircraft",
-       "score": 0.77005,
+       "score": 0.84378,
        "status": "tp",
-       "best_iou": 0.8978707988209533,
+       "best_iou": 0.901927191839583,
        "best_iou_class": "Aircraft",
-       "best_iou_same_class": 0.8978707988209533,
-       "max_inside_gt": 0.9868421052631583
+       "best_iou_same_class": 0.901927191839583,
+       "max_inside_gt": 0.9864815491413959
       },
       {
        "rank": 2,
        "label": "Aircraft",
-       "score": 0.6339,
+       "score": 0.70421,
        "status": "tp",
-       "best_iou": 0.7636163107013382,
+       "best_iou": 0.7623748775412335,
        "best_iou_class": "Aircraft",
-       "best_iou_same_class": 0.7636163107013382,
-       "max_inside_gt": 0.8480213722198867
+       "best_iou_same_class": 0.7623748775412335,
+       "max_inside_gt": 0.8437904090350568
       },
       {
        "rank": 3,
-       "label": "Connected Pushback Tug",
-       "score": 0.54715,
+       "label": "Aircraft",
+       "score": 0.5881,
        "status": "tp",
-       "best_iou": 0.9050862710286268,
-       "best_iou_class": "Connected Pushback Tug",
-       "best_iou_same_class": 0.9050862710286268,
-       "max_inside_gt": 0.9997668182348143
+       "best_iou": 0.9716647729540564,
+       "best_iou_class": "Aircraft",
+       "best_iou_same_class": 0.9716647729540564,
+       "max_inside_gt": 0.9891563192052799
       },
       {
        "rank": 4,
-       "label": "Aircraft",
-       "score": 0.53492,
+       "label": "Connected Pushback Tug",
+       "score": 0.5738,
        "status": "tp",
-       "best_iou": 0.9707521942048509,
-       "best_iou_class": "Aircraft",
-       "best_iou_same_class": 0.9707521942048509,
-       "max_inside_gt": 0.987730199531667
+       "best_iou": 0.9061603986909879,
+       "best_iou_class": "Connected Pushback Tug",
+       "best_iou_same_class": 0.9061603986909879,
+       "max_inside_gt": 0.9980469332617412
       },
       {
        "rank": 5,
        "label": "Cargo Loading Equipment",
-       "score": 0.38797,
+       "score": 0.34615,
        "status": "cls",
-       "best_iou": 0.8867228149689822,
+       "best_iou": 0.8864032026560835,
        "best_iou_class": "Connected Pushback Tug",
        "best_iou_same_class": 0.0,
-       "max_inside_gt": 0.976355345821664
+       "max_inside_gt": 0.978623202697758
       },
       {
        "rank": 6,
        "label": "Aircraft",
-       "score": 0.30741,
+       "score": 0.34105,
        "status": "dup",
-       "best_iou": 0.6575440167846623,
+       "best_iou": 0.6536558156614002,
        "best_iou_class": "Aircraft",
-       "best_iou_same_class": 0.6575440167846623,
-       "max_inside_gt": 0.6606708799222167
+       "best_iou_same_class": 0.6536558156614002,
+       "max_inside_gt": 0.6566818050053146
       },
       {
        "rank": 7,
-       "label": "Connected Catering Truck",
-       "score": 0.2436,
-       "status": "fp",
-       "best_iou": 0.08620296296296302,
+       "label": "Aircraft",
+       "score": 0.26417,
+       "status": "tp",
+       "best_iou": 0.9106753243141,
        "best_iou_class": "Aircraft",
-       "best_iou_same_class": 0.0,
-       "max_inside_gt": 1.0
+       "best_iou_same_class": 0.9106753243141,
+       "max_inside_gt": 0.9909024513768588
       }
      ]
     }
@@ -5104,7 +5104,7 @@
       }
      ]
     },
-    "top (27.68)": {
+    "top": {
      "mAP": 14.117351098505074,
      "AP50": 29.51172040280951,
      "AP75": 21.296460680550812,
@@ -5747,7 +5747,7 @@
       }
      ]
     },
-    "top (27.68)": {
+    "top": {
      "mAP": 53.1903190319032,
      "AP50": 74.91749174917489,
      "AP75": 74.91749174917489,
@@ -6393,7 +6393,7 @@
       }
      ]
     },
-    "top (27.68)": {
+    "top": {
      "mAP": 25.057755775577554,
      "AP50": 80.74807480748075,
      "AP75": 13.916391639163919,
@@ -7168,7 +7168,7 @@
       }
      ]
     },
-    "top (27.68)": {
+    "top": {
      "mAP": 63.84615384615383,
      "AP50": 99.99999999999997,
      "AP75": 66.66666666666666,

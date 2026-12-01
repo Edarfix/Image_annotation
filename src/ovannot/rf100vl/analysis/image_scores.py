@@ -56,7 +56,7 @@ PIPES = {  # label -> cache folder under cache/rf100vl
     "SAM 3": "proposals/sam3",
     "sam3_mx": "fused/sam3_mx_self",
     "five": "fused/five",
-    "top (27.68)": "A/top_q122_4way",
+    "top": "A/top_q122_4way",
 }
 OUT = ROOT / "results" / "analysis" / "example_scores.json"
 INSIDE = 0.8  # fragment: >= 80% of the box area inside one ground-truth box

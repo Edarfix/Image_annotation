@@ -17,7 +17,7 @@
 
 variants:
   # ---- each source alone ----------------------------------------------------------------------
-  sam3: {src: {sam3: 1}, setting: zero_shot, eval: {test: zs_sam3_all_test.json}}
+  sam3: {src: {sam3: 1}, setting: zero_shot, eval: {test: zs_sam3_all_test.json, mt5: B/B_ref_sam3_mt5_all_test.json}}
   sam3_mx: {src: {sam3_mx: 1}, setting: zero_shot, eval: {test: zs_sam3_mx_all_test.json}}
   mmgdino_l: {src: {mmgdino_l: 1}, setting: zero_shot, eval: {test: zs_mmgdino_l_all_test.json}}
   mmgdino_l_mx: {src: {mmgdino_l_mx: 1}, setting: zero_shot, eval: {test: zs_mmgdino_l_mx_all_test.json}}
@@ -25,7 +25,7 @@ variants:
   mllm_q122: {src: {mllm_q122: 1}, setting: zero_shot, eval: {test: zs_mllm_q122_all_test.json}}
   mllm_q122_tight: {src: {mllm_q122@tight: 1}, setting: zero_shot, eval: {test: A/A_tight_mllm_q122_all_test.json}}
   mllm_q9: {src: {mllm_q9: 1}, setting: zero_shot, eval: {test: zs_mllm_q9_all_test.json}}
-  mllm_ml4: {src: {mllm_ml4: 1}, setting: zero_shot, eval: {test: zs_mllm_ml4v2_all_test.json}}
+  mllm_ml4: {src: {mllm_ml4: 1}, setting: zero_shot, eval: {test: zs_mllm_ml4v2_all_test.json, mt5: zs_mllm_ml4v2_mt5_all_test.json}}
   mllm_glm: {src: {mllm_glm: 1}, setting: zero_shot, eval: {test: zs_mllm_glmv2_all_test.json}}
   mllm_ml4_tight: {src: {mllm_ml4@tight: 1}, setting: zero_shot, eval: {test: zs_mllm_ml4v2_tight_all_test.json}}
   mllm_glm_tight: {src: {mllm_glm@tight: 1}, setting: zero_shot, eval: {test: zs_mllm_glmv2_tight_all_test.json}}
@@ -43,7 +43,7 @@ variants:
     title: "`five`: the five detector sources"
     src: {sam3: 1, mmgdino_l: 1, mmgdino_b: 1, sam3_mx: 1, mmgdino_l_mx: 1}
     setting: zero_shot
-    eval: {test: zs_five_all_test.json}
+    eval: {test: zs_five_all_test.json, mt5: B/B_ref_five_mt5_all_test.json}
 
   # ---- detectors + MLLM boxes (the MLLM as a box source) --------------------------------------
   eff3_q9:
@@ -72,7 +72,7 @@ variants:
     src: {five: 5, mllm_q122: 1, mllm_ml4: 1, mllm_glm: 1}
     out: fused/five_q122_ml4v2_glmv2
     setting: zero_shot
-    eval: {test: zs_five_q122_ml4v2_glmv2_all_test.json, valid: A/A_dev_4way_dev_valid.json}
+    eval: {test: zs_five_q122_ml4v2_glmv2_all_test.json, mt5: zs_five_q122_ml4v2_glmv2_mt5_all_test.json, valid: A/A_dev_4way_dev_valid.json}
   five_sonnet_ml4:
     title: "`five` + Claude Sonnet 5.5 + Mistral L4 boxes (best on mt5)"
     src: {five: 5, mllm_sonnet: 5, mllm_ml4: 1}

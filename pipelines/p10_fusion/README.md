@@ -58,6 +58,7 @@ dev (472 valid images of 5 datasets) and frozen before the test run.
 | Variant | Setting | Sources (weight) | Evaluation set | mAP | AP50 | GPU-s/img | Results JSON |
 |---|---|---|---|---:|---:|---:|---|
 | `sam3` | zero_shot | sam3:1 | full test | **15.37** | 26.34 | 0.10 | [`zs_sam3_all_test.json`](../../results/metrics/zs_sam3_all_test.json) |
+| `sam3` | zero_shot | sam3:1 | mini-test mt5 | **20.19** | 32.07 |  | [`B/B_ref_sam3_mt5_all_test.json`](../../results/metrics/B/B_ref_sam3_mt5_all_test.json) |
 | `sam3_mx` | zero_shot | sam3_mx:1 | full test | **18.70** | 31.81 | 0.15 | [`zs_sam3_mx_all_test.json`](../../results/metrics/zs_sam3_mx_all_test.json) |
 | `mmgdino_l` | zero_shot | mmgdino_l:1 | full test | **15.86** | 25.19 | 0.22 | [`zs_mmgdino_l_all_test.json`](../../results/metrics/zs_mmgdino_l_all_test.json) |
 | `mmgdino_l_mx` | zero_shot | mmgdino_l_mx:1 | full test | **15.63** | 25.87 |  | [`zs_mmgdino_l_mx_all_test.json`](../../results/metrics/zs_mmgdino_l_mx_all_test.json) |
@@ -66,6 +67,7 @@ dev (472 valid images of 5 datasets) and frozen before the test run.
 | `mllm_q122_tight` | zero_shot | mllm_q122@tight:1 | full test | **16.94** | 28.32 | 0.52 | [`A/A_tight_mllm_q122_all_test.json`](../../results/metrics/A/A_tight_mllm_q122_all_test.json) |
 | `mllm_q9` | zero_shot | mllm_q9:1 | full test | **11.98** | 22.10 | 0.12 | [`zs_mllm_q9_all_test.json`](../../results/metrics/zs_mllm_q9_all_test.json) |
 | `mllm_ml4` | zero_shot | mllm_ml4:1 | full test | **16.48** | 31.72 |  | [`zs_mllm_ml4v2_all_test.json`](../../results/metrics/zs_mllm_ml4v2_all_test.json) |
+| `mllm_ml4` | zero_shot | mllm_ml4:1 | mini-test mt5 | **22.88** | 39.34 |  | [`zs_mllm_ml4v2_mt5_all_test.json`](../../results/metrics/zs_mllm_ml4v2_mt5_all_test.json) |
 | `mllm_glm` | zero_shot | mllm_glm:1 | full test | **13.07** | 26.21 |  | [`zs_mllm_glmv2_all_test.json`](../../results/metrics/zs_mllm_glmv2_all_test.json) |
 | `mllm_ml4_tight` | zero_shot | mllm_ml4@tight:1 | full test | **19.41** | 34.29 |  | [`zs_mllm_ml4v2_tight_all_test.json`](../../results/metrics/zs_mllm_ml4v2_tight_all_test.json) |
 | `mllm_glm_tight` | zero_shot | mllm_glm@tight:1 | full test | **16.24** | 29.56 |  | [`zs_mllm_glmv2_tight_all_test.json`](../../results/metrics/zs_mllm_glmv2_tight_all_test.json) |
@@ -74,11 +76,13 @@ dev (472 valid images of 5 datasets) and frozen before the test run.
 | `mllm_q3vl30` | zero_shot | mllm_q3vl30:1 | mini-test mt5 | **19.22** | 31.92 |  | [`B/B_q3vl30_mt5_all_test.json`](../../results/metrics/B/B_q3vl30_mt5_all_test.json) |
 | `eff3` | zero_shot | sam3:1, sam3_mx:1, mmgdino_b:1 | full test | **20.07** | 33.56 | 0.38 | [`zs_eff3_all_test.json`](../../results/metrics/zs_eff3_all_test.json) |
 | `five` | zero_shot | sam3:1, mmgdino_l:1, mmgdino_b:1, sam3_mx:1, mmgdino_l_mx:1 | full test | **21.56** | 35.05 | 0.84 | [`zs_five_all_test.json`](../../results/metrics/zs_five_all_test.json) |
+| `five` | zero_shot | sam3:1, mmgdino_l:1, mmgdino_b:1, sam3_mx:1, mmgdino_l_mx:1 | mini-test mt5 | **27.91** | 42.35 |  | [`B/B_ref_five_mt5_all_test.json`](../../results/metrics/B/B_ref_five_mt5_all_test.json) |
 | `eff3_q9` | zero_shot | eff3:5, mllm_q9:1 | full test | **21.62** | 36.05 | 0.50 | [`zs_eff3_mllmq9_all_test.json`](../../results/metrics/zs_eff3_mllmq9_all_test.json) |
 | `five_q122` | zero_shot | five:5, mllm_q122:1 | full test | **24.14** | 39.45 | 1.28 | [`zs_five_mllmq122_all_test.json`](../../results/metrics/zs_five_mllmq122_all_test.json) |
 | `five_ml4` | zero_shot | five:5, mllm_ml4:1 | full test | **25.77** | 43.24 |  | [`zs_five_mllmml4v2_all_test.json`](../../results/metrics/zs_five_mllmml4v2_all_test.json) |
 | `five_q122_ml4` | zero_shot | five:5, mllm_q122:1, mllm_ml4:1 | full test | **26.52** | 44.22 |  | [`zs_five_q122_ml4v2_all_test.json`](../../results/metrics/zs_five_q122_ml4v2_all_test.json) |
 | `five_4way` | zero_shot | five:5, mllm_q122:1, mllm_ml4:1, mllm_glm:1 | full test | **27.35** | 45.85 |  | [`zs_five_q122_ml4v2_glmv2_all_test.json`](../../results/metrics/zs_five_q122_ml4v2_glmv2_all_test.json) |
+| `five_4way` | zero_shot | five:5, mllm_q122:1, mllm_ml4:1, mllm_glm:1 | mini-test mt5 | **35.05** | 54.24 |  | [`zs_five_q122_ml4v2_glmv2_mt5_all_test.json`](../../results/metrics/zs_five_q122_ml4v2_glmv2_mt5_all_test.json) |
 | `five_4way` | zero_shot | five:5, mllm_q122:1, mllm_ml4:1, mllm_glm:1 | dev | **25.46** | 34.59 |  | [`A/A_dev_4way_dev_valid.json`](../../results/metrics/A/A_dev_4way_dev_valid.json) |
 | `five_sonnet_ml4` | zero_shot | five:5, mllm_sonnet:5, mllm_ml4:1 | mini-test mt5 | **37.24** | 59.05 |  | [`B/B2_five_sonnetv2_ml4_mt5_all_test.json`](../../results/metrics/B/B2_five_sonnetv2_ml4_mt5_all_test.json) |
 | `all9` | zero_shot | sam3:1, sam3_mx:1, mmgdino_l:1, mmgdino_l_mx:1, mmgdino_b:1, mllm_q122:1, mllm_q9:1, mllm_ml4:1, mllm_glm:1 | full test | **27.01** | 45.05 |  | [`zs_all9_all_test.json`](../../results/metrics/zs_all9_all_test.json) |
