@@ -9,7 +9,7 @@
 # from the local Hugging Face cache, offline. Logs: $OVANNOT_LOGS (default ./logs)/vllm_<name>.log
 set -euo pipefail
 NAME=${1:?model name}; PORT=${2:-8000}; shift $(( $# > 1 ? 2 : 1 ))
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SIF=${VLLM_SIF:-/lustre/work/pdl16831/shared/vllm-sifs/vllm_cuda13.sif}
 HF_CACHE=${HF_HUB_CACHE:?set HF_HUB_CACHE to the Hugging Face cache}
 LOGS=${OVANNOT_LOGS:-$ROOT/logs}; mkdir -p "$LOGS"
