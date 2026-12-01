@@ -16,18 +16,25 @@ images) and [`results/leaderboard.md`](results/leaderboard.md) (every number, ra
 
 | RF100-VL full test, mean mAP over 100 datasets | Ours | Best published |
 |---|---:|---:|
-| Zero-shot, top ([`p15_zs_top`](pipelines/p15_zs_top/)) | **27.68** | 15.7 |
-| Zero-shot, open models only ([`p15_zs_top`](pipelines/p15_zs_top/), no API) | 25.08 | |
-| Zero-shot, efficient: one detector, 0.15 GPU-s per image ([`p11_zs_sam3_mx`](pipelines/p11_zs_sam3_mx/)) | 18.70 | |
-| 10-shot, top ([`p21_fs_top`](pipelines/p21_fs_top/)) | 40.97 | 41.9 |
-| 10-shot, efficient ([`p22_fs_efficient`](pipelines/p22_fs_efficient/)) | 37.49 | |
+| Zero-shot, best ([`p10_fusion:top_tight`](pipelines/p10_fusion/)) | **28.21** | 15.7 |
+| Zero-shot, all nine sources, equal weights ([`p10_fusion:all9`](pipelines/p10_fusion/)) | 27.01 | |
+| Zero-shot, open models only ([`p10_fusion:top_q122`](pipelines/p10_fusion/), no API) | 25.08 | |
+| Zero-shot, efficient: one detector, 0.15 GPU-s per image ([`p10_fusion:sam3_mx`](pipelines/p10_fusion/)) | 18.70 | |
+| 10-shot, top ([`p10_fusion:fs_top`](pipelines/p10_fusion/)) | 40.97 | 41.9 |
+| 10-shot, efficient ([`p10_fusion:fs_eff`](pipelines/p10_fusion/)) | 37.49 | |
+
+Three pipelines: [`p10_fusion`](pipelines/p10_fusion/) (box sources → weighted box fusion →
+optional MLLM judge; every result above is one of its variants),
+[`p20_finetune`](pipelines/p20_finetune/) (MM-GDINO fine-tuned per dataset, a source of
+`p10_fusion`) and [`p30_agent`](pipelines/p30_agent/) (an MLLM calling SAM 3, zoom and drawing
+tools).
 
 ## Repository map
 
 | Path | What it holds |
 |---|---|
 | [`results/`](results/) | `REPORT_FULL.ipynb`, `leaderboard.md`, detailed notebooks with images (`notebooks/`), every results JSON (`metrics/`), analyses, API usage |
-| [`pipelines/`](pipelines/) | One folder per pipeline: README (what, diagram, results, how to reproduce) + `recipe.yaml` (RF100-VL) or `pipeline.py` (task 1) |
+| [`pipelines/`](pipelines/) | One folder per pipeline: README (what, diagram, results, how to reproduce) + `sources.yaml` / `variants.yaml` (fusion), `recipe.yaml` (fine-tuning, agent) or `pipeline.py` (task 1) |
 | [`src/ovannot/`](src/ovannot/) | The library: `rf100vl/` (detection pipelines: detectors, MLLMs, fusion, verifier, tightening, fine-tuning, agents, evaluation, analysis), `core/`, `eval/` (frozen evaluation), `models/`, `runner/` (task 1) |
 | [`configs/`](configs/) | Models (revision, licence), datasets, task-1 experiments, `rf100vl/` (evaluation lists, LLM-expanded names, prompts) |
 | [`datasets/`](datasets/) | Dataset loaders and download scripts |
@@ -47,7 +54,7 @@ login node, GPU work in SLURM jobs on the aarch64 nodes (see `scripts/slurm/`).
 uv sync                                          # dependencies (CPU base)
 uv run pytest                                    # tests without GPU or network
 source scripts/env.sh                            # login node: x86 tooling venv
-python -m ovannot.rf100vl.recipe p15_zs_top      # CPU steps of a pipeline from the cached model outputs
+python -m ovannot.rf100vl.recipe p10_fusion:top_tight   # a fusion variant from the cached model outputs (CPU)
 python scripts/make_leaderboard.py               # results/leaderboard.md + pipeline READMEs
 python scripts/build_report.py                   # results/REPORT_FULL.ipynb + results/notebooks/
 ```

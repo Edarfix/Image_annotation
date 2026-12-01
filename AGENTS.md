@@ -37,9 +37,9 @@ why, with images) and [results/leaderboard.md](results/leaderboard.md). History 
 
 | Path | Content |
 |---|---|
-| `src/ovannot/rf100vl/` | RF100-VL detection: `common.py` (paths, prediction-cache format), `propose` (detectors), `names` (LLM name expansion), `mllm` (one-call MLLM boxes), `verify` (crop verifier), `tighten` (SAM 3 boxes), `finetune`, `distill`, `agent/`, `fusion`, `rescore`, `evaluate`, `recipe` (runs a pipeline's CPU steps), `analysis/`, `viz` (notebook figures) |
+| `src/ovannot/rf100vl/` | RF100-VL detection: `common.py` (paths, prediction-cache format), `propose` (detectors), `names` (LLM name expansion), `mllm` (one-call MLLM boxes), `verify` (crop verifier), `tighten` (SAM 3 boxes), `finetune`, `distill`, `agent/`, `fusion`, `rescore`, `evaluate`, `recipe` (runs a pipeline's CPU steps; compiles the fusion variants), `tune_fusion` (dev grid of fusion weights), `analysis/`, `viz` (notebook figures) |
 | `src/ovannot/{core,eval,models,runner,stages}/` | Shared types, frozen evaluation, model clients, the per-image runner (task 1) |
-| `pipelines/<id>/` | `recipe.yaml` + `README.md` (RF100-VL) or `pipeline.py` + `config.yaml` + `prompts/` + `README.md` + diagram (task 1) |
+| `pipelines/` | RF100-VL: `p10_fusion/` (`sources.yaml`: every box source, how it is called, cache, cost; `variants.yaml`: named fusions; `README.md`), `p20_finetune/` and `p30_agent/` (`recipe.yaml` + `README.md`). Task 1: `cNN_*/` (`pipeline.py` + `config.yaml` + `prompts/` + `README.md` + diagram) |
 | `configs/` | `models/`, `datasets/`, `experiments/` (task 1), `rf100vl/` (`lists/` evaluation sets, `names/` LLM-expanded names, `prompts/`, `agent/`) |
 | `results/` | `REPORT_FULL.ipynb`, `leaderboard.md` (+ its spec `leaderboard.yaml`), `notebooks/`, `metrics/` (every results JSON), `analysis/`, `usage/` (API / subscription logs), `runs/` (task 1) |
 | `scripts/` | `make_leaderboard.py`, `build_report.py`, `run.py` (task 1), `env.sh`, `budget.sh`, `slurm/` (GPU jobs), `serving/` (model servers) |
@@ -50,18 +50,31 @@ why, with images) and [results/leaderboard.md](results/leaderboard.md). History 
 - One JSON line per image in `cache/rf100vl/<dir>/<dataset>/<split>.jsonl`:
   `{"image_id": "test/42", "boxes": [[x0, y0, x1, y1], ...], "scores": [...], "labels": [...]}`;
   boxes in absolute pixels of the EXIF-transposed image, labels index the categories sorted by id.
-- A pipeline = model steps (GPU / API, they fill the cache; listed under `model_steps`) + CPU steps
-  (`fuse`, `rescore`, `tighten`, `evaluate`, run by `python -m ovannot.rf100vl.recipe <id>`).
-  `include:` reuses another recipe; an `evaluate` step names the stored result it reproduces
-  (`expect:`). `--work DIR` writes outputs elsewhere so that stored caches are never overwritten.
-- Add a pipeline: a folder `pipelines/pNN_<zs|fs>_<idea>/` with `recipe.yaml` and a `README.md`
-  (what it does, mermaid diagram, `<!-- BEGIN results -->` block, how to reproduce, notes); tune
-  on dev; run on test; add its rows to `results/leaderboard.yaml`; run
-  `scripts/make_leaderboard.py` and `scripts/build_report.py`.
+- Every RF100-VL detection result except the agent's is a variant of ONE pipeline,
+  `pipelines/p10_fusion`: box sources → weighted box fusion (per class) → optional MLLM judge.
+  A source (`sources.yaml`) is the cached output of one model step (detector, MLLM, fine-tuned
+  detector; optional self-fusion of LLM phrases, optional SAM 3 tightening `<source>@tight`). A
+  variant (`variants.yaml`) names its sources and weights (a variant can be a source of another),
+  IoU, optional `judge`, and `eval` (results JSON per evaluation set: `test`, `mt5`, `valid`).
+  `python -m ovannot.rf100vl.recipe p10_fusion:<variant> [--split valid --group dev]` compiles it
+  into CPU steps (`fuse`, `rescore`, `tighten`, `evaluate`) over the cache.
+- `p20_finetune` and `p30_agent` keep a `recipe.yaml`: `model_steps` (GPU / API commands that fill
+  the cache) and CPU `steps`; an `evaluate` step names the stored result it reproduces (`expect:`).
+- Recipe options: `--work DIR` writes outputs elsewhere (stored caches are never overwritten);
+  `--check` fails if a result differs from its stored file; `--store` writes the results file of an
+  evaluation whose file does not exist yet; a missing prediction folder is skipped, never scored 0.
+- Add a fusion: a new variant in `variants.yaml` (new model: a new source in `sources.yaml` with its
+  `call`, caches per split and cost); tune weights on dev (`ovannot.rf100vl.tune_fusion`), freeze
+  them in the YAML, run on test with `--store`; add rows to `results/leaderboard.yaml`; run
+  `scripts/make_leaderboard.py` and `scripts/build_report.py`. A new kind of pipeline gets a folder
+  `pipelines/pNN_<idea>/` with `recipe.yaml` and a `README.md` (what it does, mermaid diagram,
+  `<!-- BEGIN results -->` block, how to reproduce, notes).
 - Evaluation sets: dev = `valid` of the 5 dev datasets (472 images; all tuning); full test (100
   datasets); mini-tests mt5 / mt2 (5 / 2 test images per dataset) for costly models. Mini-test mAP
   is inflated and only compared on the same images; differences under 2 (mt5) / 3 (mt2) mAP are
-  noise.
+  noise. Caveat: the dev labels are sparse (the mirror's `valid` split is a 10-shot sample, about
+  1.5 boxes per image against 8.4 on test), so dev mAP penalises unlabelled objects that are found
+  (`question.txt` Q5).
 
 ## Task 1 (per-image pipelines)
 
@@ -96,7 +109,8 @@ per-image state local: the runner calls it from 32 threads on the same object.
 uv sync && uv run pytest                         # tests without GPU or network (-m gpu on the cluster)
 uv run ruff check . && uv run ruff format .
 source scripts/env.sh
-python -m ovannot.rf100vl.recipe p15_zs_top --split valid --group dev   # a pipeline on dev
+python -m ovannot.rf100vl.recipe p10_fusion:top_tight --split valid --group dev   # a fusion on dev
+python -m ovannot.rf100vl.recipe p10_fusion --work .tmp/check --check            # recompute every variant
 python scripts/make_leaderboard.py && python scripts/build_report.py
 bash scripts/budget.sh                           # GPU-hours and API spend since 2026-11-19
 ```

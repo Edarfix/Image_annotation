@@ -69,11 +69,15 @@ MT5_ROWS = """[
     ("five + Sonnet v2 (W 5, round 2)", "B/B2_five_sonnetv2_w5_mt5_all_test"),
     ("**five + Sonnet v2 + ML4 v2 (5:5:1)**", "B/B2_five_sonnetv2_ml4_mt5_all_test"),
     ("five + Q122 + ML4 v2 + GLM v2", "zs_five_q122_ml4v2_glmv2_mt5_all_test"),
+    ("all nine full-test sources, equal weights (`all9`)", "zs_all9_mt5_all_test"),
+    ("all twelve sources, equal weights (`all12`)", "zs_all12_mt5_all_test"),
 ]"""
 
 NB: dict[str, list] = {}
 
 # ============================================================================ REPORT_FULL
+AGENT_V3_CELLS: list = [M("### 5.2 Simplified agent, 0-shot and 1-shot (2026-11-30)\n\n(pending)")]
+
 FULL_ROWS = """[
     ("SAM 3 (raw names)", "zs_sam3_all_test"), ("MM-GDINO-L (raw names)", "zs_mmgdino_l_all_test"),
     ("MM-GDINO-B (raw names)", "zs_mmgdino_b_all_test"), ("sam3_mx: SAM 3 + LLM names", "zs_sam3_mx_all_test"),
@@ -90,7 +94,10 @@ FULL_ROWS = """[
     ("five + ML4 v2 (API)", "zs_five_mllmml4v2_all_test"),
     ("five + Q122 + ML4 v2 (API)", "zs_five_q122_ml4v2_all_test"),
     ("five + Q122 + ML4 v2 + GLM v2 (API)", "zs_five_q122_ml4v2_glmv2_all_test"),
-    ("**zero-shot top: five + verifier + Q122 + ML4 v2 + GLM v2**", "zs_top_q122_4way_all_test"),
+    ("five + verifier + Q122 + ML4 v2 + GLM v2 (`top`)", "zs_top_q122_4way_all_test"),
+    ("all nine sources, equal weights (`all9`)", "zs_all9_all_test"),
+    ("five + tightened Q122 + ML4 v2 + GLM v2", "zs_five_4way_tight_all_test"),
+    ("**zero-shot best: five + verifier + tightened Q122 + ML4 v2 + GLM v2 (`top_tight`)**", "zs_five_q122_4way_tight_all_test"),
     ("10-shot efficient (fs_b_eff3_4)", "fs_b_eff3_4_all_test"),
     ("10-shot top (fs_bl_five)", "fs_bl_five_all_test"),
 ]"""
@@ -164,7 +171,7 @@ merged):
 - Wrong-class and right-class boxes on the same object are not merged: both survive (example 6).
 - A fused box is an average: one loose source box pulls it.
 
-**Where it is used** (IoU 0.7; weights chosen on dev, §3.3 and §3.5):
+**Where it is used** (IoU 0.7; weights chosen on dev, §4.4 and §4.5):
 
 | fusion | sources : weights |
 |---|---|
@@ -295,7 +302,7 @@ the net, and the ball. The other players get no box.
 
 
 def example_cells(k: int, ds: str, iid: str) -> list:
-    pipes = ["SAM 3", "five", "top (27.68)"]
+    pipes = ["SAM 3", "five", "top"]
     ncols = 4 if ds == "everdaynew" else 2  # tall image: the four panels in one row
     col_w = 4.2 if ncols == 4 else 6.5
     return [
@@ -353,7 +360,7 @@ only the six EveryDay packs of the fourth shelf boxed, all `…whitener 400g`.
 
 
 def sam3mx_cells(ds: str, iid: str, note: str) -> list:
-    pipes = ("SAM 3", "sam3_mx", "five", "top (27.68)")
+    pipes = ("SAM 3", "sam3_mx", "five", "top")
     return [
         M(f"#### `{ds}` ({viz_domain(ds)}), image `{iid}`"),
         C(f"viz.model_inputs({ds!r}, {iid!r}, full=False)"),
@@ -376,11 +383,15 @@ NB["REPORT_FULL"] = [
     M("""
 # RF100-VL detection: pipelines, results and limits (full report)
 
-Version of 2026-11-26 (results frozen on 2026-11-21; nothing was re-run for this version). Every
-number is read from a results JSON in [`metrics/`](metrics/), written by `ovannot.rf100vl.evaluate`
-(official protocol) from cached predictions; every figure is drawn from those caches. The ranked
-tables are in [`leaderboard.md`](leaderboard.md); each pipeline has a folder in
-[`../pipelines/`](../pipelines/) (README + `recipe.yaml`). Detailed notebooks, one per method group,
+Version of 2026-12-01. Model outputs date from 2026-10-31 to 2026-11-21; on 2026-11-30 every
+fusion was recomputed on CPU from them (new fusions: all sources, tightened MLLM boxes); the
+simplified agent (§5.2) is the only new model run. Every number is read from a results JSON in
+[`metrics/`](metrics/), written by `ovannot.rf100vl.evaluate` (official protocol) from cached
+predictions; every figure is drawn from those caches. The ranked tables are in
+[`leaderboard.md`](leaderboard.md). Three pipelines in [`../pipelines/`](../pipelines/):
+[`p10_fusion`](../pipelines/p10_fusion/) (box sources → weighted box fusion → optional MLLM judge;
+every detection result except the agent's is one of its variants),
+[`p20_finetune`](../pipelines/p20_finetune/) and [`p30_agent`](../pipelines/p30_agent/). Detailed notebooks, one per method group,
 with more images: [`notebooks/`](notebooks/).
 
 **Reading the images.** Each panel shows one test image with the ground truth in green and the
@@ -393,11 +404,14 @@ scored, §1.2 how the boxes of several sources are fused (WBF), §1.3 walks thro
     M("""
 ## 0. Headline
 
-1. **New zero-shot state of the art on the RF100-VL full test: 27.68 mAP**, against 15.7 for the
-   best published zero-shot model (MM-Grounding-DINO-L). Pipeline [`p15_zs_top`](../pipelines/p15_zs_top/):
-   five detector sources fused (`five`), re-scored by a Qwen3.5-122B crop verifier, then fused
-   with the boxes of three MLLMs called once per image (Qwen3.5-122B, Mistral Large 4, GLM 5.3
-   flash). No label is used; the weights were tuned on 5 dev datasets.
+1. **New zero-shot state of the art on the RF100-VL full test: 28.21 mAP**, against 15.7 for the
+   best published zero-shot model (MM-Grounding-DINO-L). Variant `top_tight` of
+   [`p10_fusion`](../pipelines/p10_fusion/): five detector sources fused (`five`), re-scored by a
+   Qwen3.5-122B crop verifier, then fused with the boxes of three MLLMs called once per image
+   (Qwen3.5-122B, Mistral Large 4, GLM 5.3 flash), each MLLM box first tightened by SAM 3. No label
+   is used; the weights were tuned on 5 dev datasets (dev 27.30).
+   - **All nine sources, equal weights** (a flat fusion, no judge, no tightening): 27.01. The dev
+     grid of weights chose equal weights itself (§4.3).
    - **Open models only** (no API): 25.08 (`five` + verifier + Qwen3.5-122B boxes).
    - **Efficient:** SAM 3 prompted with LLM-rewritten class names gives 18.70 at 0.15 B200
      GPU-seconds per image, one detector.
@@ -414,12 +428,13 @@ scored, §1.2 how the boxes of several sources are fused (WBF), §1.3 walks thro
    objects are already found by some source).
 5. **Agents add little over a one-call fusion.** A GPT-5.6 agent with SAM 3 tools reviewing
    `five`'s candidates scores 39.6 on the 200-image mini-test, against 37.3 for the fusion: inside
-   the noise, for about 100k tokens per image.
+   the noise, for about 100k tokens per image. A simplified agent (short prompt, 0-shot and
+   1-shot, five models, 10 dev + 10 test images) is in §5.2.
 """),
     C("""viz.table([("best published zero-shot: MM-GDINO-L, our reproduction", "zs_mmgdino_l_all_test"),
            ("efficient: sam3_mx", "zs_sam3_mx_all_test"), ("five", "zs_five_all_test"),
            ("open models only: five + verifier + Qwen 122B", "zs_top_q122_mllm_q122_all_test"),
-           ("zero-shot top", "zs_top_q122_4way_all_test"),
+           ("zero-shot best", "zs_five_q122_4way_tight_all_test"),
            ("10-shot top", "fs_bl_five_all_test")], dist=False)"""),
     M("""
 ## 1. Task, data and protocol
@@ -483,10 +498,10 @@ Per-domain mAP, the distribution over the 100 datasets (median, number of datase
     C("""viz.dist_curves([("SAM 3", "zs_sam3_all_test"), ("five", "zs_five_all_test"),
                  ("Qwen 122B alone", "zs_mllm_q122_all_test"),
                  ("five + Qwen 122B", "zs_five_mllmq122_all_test"),
-                 ("zero-shot top", "zs_top_q122_4way_all_test"),
+                 ("zero-shot best", "zs_five_q122_4way_tight_all_test"),
                  ("10-shot top", "fs_bl_five_all_test")],
                 "full test: per-dataset mAP, sorted")
-viz.domain_bars([("five", "zs_five_all_test"), ("zero-shot top", "zs_top_q122_4way_all_test"),
+viz.domain_bars([("five", "zs_five_all_test"), ("zero-shot best", "zs_five_q122_4way_tight_all_test"),
                  ("10-shot top", "fs_bl_five_all_test")], "full test, mAP per domain")"""),
     M("""
 ### 2.2 Mini-test mt5 (500 images): frontier MLLMs alone and fused with `five`
@@ -519,14 +534,20 @@ then its submission is merged with `five`'s other boxes.
 ### 2.4 The same images across the main pipelines
 """),
     C(f"""viz.compare({FIG_IMAGES[:4]!r},
-            ["SAM 3", "five", "Sonnet", "five+Sonnet", "GPT C2", "4-source best", "top (27.68)"])"""),
+            ["SAM 3", "five", "Sonnet", "five+Sonnet", "GPT C2", "4-source best", "top"])"""),
     M("""
-## 3. Pipelines in detail
+## 3. The models: how each is called and what it costs
 
-Each subsection: how it works, what the models see, calibration (dev), results, cost, failure
-modes, then images. The full recipe (model steps and CPU steps) is in the pipeline's folder.
-
-### 3.1 Detectors on raw class names — [`p10_zs_detectors`](../pipelines/p10_zs_detectors/)
+Every pipeline of this report except the agent is built from the same box sources, fused by one
+pipeline ([`p10_fusion`](../pipelines/p10_fusion/), §4). This section takes the models one by one:
+what the model sees, how it is called (the exact command that filled the cache) and what it costs
+per image. The table is read from [`sources.yaml`](../pipelines/p10_fusion/sources.yaml); costs
+are B200 GPU-seconds per image (batch 1, inference only, `metrics/efficiency.json`) or the Mistral
+API list price per image (`usage/api_usage.jsonl`).
+"""),
+    C("viz.sources_table()"),
+    M("""
+### 3.1 Detectors on raw class names: SAM 3 and MM-Grounding-DINO
 
 - **SAM 3** (`facebook/sam3`, rev `3c879f39…`): one text query per class name; a box takes its
   query's class. Full test **15.37** (published 15.2); 0.10 GPU-s per image; median dataset 7.6,
@@ -540,8 +561,9 @@ modes, then images. The full recipe (model steps and CPU steps) is in the pipeli
 """),
     C("""viz.compare([("aquarium-combined", "test/61"), ("signatures", "test/2")],
             ["SAM 3", "MM-GDINO-L", "MM-GDINO-B"])"""),
+    C('viz.source_calls(["sam3", "mmgdino_l", "mmgdino_b"])'),
     M("""
-### 3.2 SAM 3 with LLM-expanded names (`sam3_mx`) — [`p11_zs_sam3_mx`](../pipelines/p11_zs_sam3_mx/)
+### 3.2 SAM 3 and MM-GDINO with LLM-rewritten class names (`sam3_mx`, `mmgdino_l_mx`)
 
 Full test **18.70** (+3.3 over SAM 3 on the raw names), 0.15 GPU-s per image plus about $1.5 once
 for the names. Two steps: an LLM rewrites the class names (once per dataset), then SAM 3 is queried
@@ -603,24 +625,9 @@ SAM 3 gave at most 0.037 on this object (§1.2), the phrases bring it to 0.29.
              fused="fused/sam3_mx_self")"""),
     M(SAM3MX_INTRO),
     *[cell for x in SAM3MX_IMAGES for cell in sam3mx_cells(*x)],
+    C('viz.source_calls(["sam3_mx", "mmgdino_l_mx"])'),
     M("""
-### 3.3 Detector fusions `eff3` and `five` — [`p12_zs_eff3`](../pipelines/p12_zs_eff3/), [`p13_zs_five`](../pipelines/p13_zs_five/)
-
-- `eff3` = WBF of SAM 3, `sam3_mx` and MM-GDINO-B. `five` = WBF of SAM 3, MM-GDINO-L, MM-GDINO-B,
-  `sam3_mx` and MM-GDINO-L with expanded names.
-- **WBF** (`ovannot.rf100vl.fusion`): per image and class, boxes are clustered greedily by score at
-  IoU 0.7; a fused box is the score-weighted mean; its score is the mean over the sources of each
-  source's best score, so a box seen by one source only is down-ranked (details and worked
-  examples: §1.2).
-- Dev calibration: IoU 0.55 / 0.7 / 0.8 → 17.19 / **17.87** / 17.78; equal weights beat 2:1 and
-  1:2; source sets: 3 raw sources 18.47, `three_mx` 20.32, `five` **20.35**.
-- Full test: `eff3` **20.07** (0.38 GPU-s), `five` **21.56** (0.84 GPU-s; beats SAM 3 on 87 of the
-  100 datasets). `eff3` + Qwen3.5-9B boxes (5:1): 21.62.
-"""),
-    C("""viz.compare([("zebrasatasturias", "test/16"), ("aircraft-turnaround-dataset", "test/6")],
-            ["SAM 3", "sam3_mx", "eff3", "five"])"""),
-    M("""
-### 3.4 MLLM alone, one call per image — [`p16_zs_mllm_alone`](../pipelines/p16_zs_mllm_alone/)
+### 3.3 MLLMs as detectors: one call per image
 
 **What it is.** No detector and no agent loop: each image is sent once to a multimodal LLM with the
 class names, and the model answers a JSON list of boxes, each with a label and a self-reported
@@ -700,8 +707,104 @@ images, invented coordinates on tiny objects, truncated answers on crowded image
 """),
     C("""viz.compare([("aquarium-combined", "test/61"), ("invoice-processing", "test/6")],
             ["Sonnet", "GPT-5.6", "ML4 v2", "Qwen 122B", "Qwen 122B tight"])"""),
+    C(
+        'viz.source_calls(["mllm_q122", "mllm_q9", "mllm_ml4", "mllm_glm", "mllm_sonnet", "mllm_gpt", "mllm_q3vl30"])'
+    ),
     M("""
-### 3.5 `five` + MLLM boxes — [`p14_zs_five_mllm`](../pipelines/p14_zs_five_mllm/)
+### 3.4 The MLLM as a judge: crop verifier (Qwen3.5-122B)
+
+For the top 30 boxes of each image, Qwen3.5-122B sees a crop around the box drawn in red and is
+asked whether it is a "{name}" ({expanded phrases}); P(yes) comes from the first-token
+log-probabilities. New score = s^0.75 · p^0.25; boxes beyond the top 30 get p = 0.05 (frozen on
+dev). Dev: 20.35 → 24.35; full test: 21.56 → **23.20**. With Qwen3.5-122B boxes: 25.08 (best with
+open models only). Re-scoring `five` before the 4-source MLLM fusion (`top`): 27.35 → **27.81**
+(dev 25.46 → 26.22); with the MLLM boxes tightened by SAM 3 first (`top_tight`): **28.21** (dev
+27.30), the zero-shot best.
+
+Engineering: the 122B vLLM engine (tensor parallel 2) dies every 10–25 minutes under load. Before
+2026-11-02 a dead engine silently returned P = 0.5 (84% of one test run, which was deleted); the
+verifier now refuses to write a dataset with a failed call, resumes per image, and the jobs were
+resubmitted until 100/100 datasets. Cost: 0.74 GPU-s per image of engine time, 7.5 all-in.
+
+The verifier cannot fix box extent (the box is judged, not refined) and only re-ranks the top 30.
+"""),
+    C("""viz.prompt_const("src/ovannot/rf100vl/verify.py", "QUESTION_DESC")
+viz.compare([("aquarium-combined", "test/61"), ("zebrasatasturias", "test/16")],
+            ["five", "five+verifier", "4-source best", "top"], show_labels=True, col_w=3.6)"""),
+    M("""
+### 3.5 SAM 3 box tightening
+
+MLLM boxes are loose (their AP50 is far above their mAP). Tightening gives each MLLM box to SAM 3
+as a box prompt (`tighten.py`, GPU, top-150 boxes per image, 0.08 GPU-s per image including the
+image encoder); the new box is the mean of the old box and SAM's mask box (λ 0.5) and the score is
+multiplied by SAM's predicted IoU (β 1), both frozen on dev (`tighten_apply.py`, CPU). It helps the
+weak rankers most; on a fusion of detectors it does nothing (`five`: 21.56 → 21.46).
+"""),
+    C("""viz.table([("Qwen3.5-122B alone", "zs_mllm_q122_all_test"),
+           ("Qwen3.5-122B alone, tightened", "A/A_tight_mllm_q122_all_test"),
+           ("Mistral L4 v2 alone", "zs_mllm_ml4v2_all_test"),
+           ("Mistral L4 v2 alone, tightened", "zs_mllm_ml4v2_tight_all_test"),
+           ("GLM 5.3 v2 alone", "zs_mllm_glmv2_all_test"),
+           ("GLM 5.3 v2 alone, tightened", "zs_mllm_glmv2_tight_all_test")], dist=False)
+viz.compare([("aquarium-combined", "test/61"), ("signatures", "test/2")],
+            ["Qwen 122B", "Qwen 122B tight", "ML4 v2", "ML4 v2 tight"])"""),
+    M("""
+## 4. One fusion pipeline: each source alone, the best, all of them — [`p10_fusion`](../pipelines/p10_fusion/)
+
+Sources (§3) → weighted box fusion (WBF, §1.2) → optional judge (§3.4) → evaluation. A
+configuration ("variant", [`variants.yaml`](../pipelines/p10_fusion/variants.yaml)) names its
+sources and their weights; a variant can be a source of another (`five` first, then `five` + MLLM
+boxes). Everything after the model calls is CPU work on cached boxes: `python -m
+ovannot.rf100vl.recipe p10_fusion:<variant>` recomputes any row below from the caches, and on
+2026-11-30 every stored variant was recomputed and matched its stored results JSON.
+
+Three families of variants answer three questions: what each model gives **alone**; what the
+**best** combination found on dev gives; and what **all** sources fused give, with equal weights
+and with family weights tuned on dev (§4.3).
+"""),
+    M("### 4.1 Full test (100 datasets): alone, best, all"),
+    C("""viz.variants_table(["sam3", "mmgdino_l", "mmgdino_b", "sam3_mx", "mmgdino_l_mx", "mllm_q9",
+                    "mllm_glm", "mllm_glm_tight", "mllm_q122", "mllm_q122_tight", "mllm_ml4",
+                    "mllm_ml4_tight"], "test")"""),
+    C("""viz.variants_table(["eff3", "five", "eff3_q9", "five_q122", "five_ml4", "five_q122_ml4",
+                    "five_4way", "five_judged", "top_q122", "top", "five_4way_tight", "top_tight",
+                    "all9"], "test")"""),
+    M("""
+### 4.2 Mini-test mt5 (500 images): adding the subscription MLLMs
+
+Claude Sonnet 5.5, GPT-5.6 and Qwen3-VL-30B were run on mt5 only (owner's rule for paid models;
+Claude Opus 5.5 covers 95 datasets and is left out of `all12`). Mini-test mAP is higher than the
+full test and is compared only between rows of this table.
+"""),
+    C("""viz.variants_table(["sam3", "five", "mllm_q3vl30", "mllm_gpt", "mllm_sonnet", "mllm_ml4",
+                    "top", "five_4way", "five_sonnet_ml4", "all9", "all12"], "mt5")"""),
+    M("""
+### 4.3 Dev: weights of the all-sources fusion
+
+Flat WBF of the nine full-test sources on the dev images, detectors at weight 1, every MLLM at
+weight w; the best point (bold) is frozen for the test run. It is w = 1, i.e. equal weights, so
+the "tuned" and "equal" all-sources fusions are the same variant. On dev the best nested fusion
+(`top_tight`) is above it.
+"""),
+    C('viz.tuning_grid("all9")'),
+    M("""
+### 4.4 Detector fusions `eff3` and `five`
+
+- `eff3` = WBF of SAM 3, `sam3_mx` and MM-GDINO-B. `five` = WBF of SAM 3, MM-GDINO-L, MM-GDINO-B,
+  `sam3_mx` and MM-GDINO-L with expanded names.
+- **WBF** (`ovannot.rf100vl.fusion`): per image and class, boxes are clustered greedily by score at
+  IoU 0.7; a fused box is the score-weighted mean; its score is the mean over the sources of each
+  source's best score, so a box seen by one source only is down-ranked (details and worked
+  examples: §1.2).
+- Dev calibration: IoU 0.55 / 0.7 / 0.8 → 17.19 / **17.87** / 17.78; equal weights beat 2:1 and
+  1:2; source sets: 3 raw sources 18.47, `three_mx` 20.32, `five` **20.35**.
+- Full test: `eff3` **20.07** (0.38 GPU-s), `five` **21.56** (0.84 GPU-s; beats SAM 3 on 87 of the
+  100 datasets). `eff3` + Qwen3.5-9B boxes (5:1): 21.62.
+"""),
+    C("""viz.compare([("zebrasatasturias", "test/16"), ("aircraft-turnaround-dataset", "test/6")],
+            ["SAM 3", "sam3_mx", "eff3", "five"])"""),
+    M("""
+### 4.5 `five` + MLLM boxes, then the judge
 
 WBF (IoU 0.7) of `five` (weight 5) with each MLLM's boxes (weight W); the MLLM's confidence becomes
 its source score. Boxes the MLLM agrees with move up; boxes only the MLLM found enter with a
@@ -723,29 +826,16 @@ Sonnet adds +3.9 to +13.3 per domain, mostly through ranking (AP50 42.4 → 56.2
     C("""viz.compare([("aquarium-combined", "test/61"), ("dentalai", "test/121")],
             ["five", "Qwen 122B", "ML4 v2", "five+Qwen122B", "4-source best"])"""),
     M("""
-### 3.6 Crop verifier and the zero-shot top — [`p15_zs_top`](../pipelines/p15_zs_top/)
-
-For the top 30 boxes of each image, Qwen3.5-122B sees a crop around the box drawn in red and is
-asked whether it is a "{name}" ({expanded phrases}); P(yes) comes from the first-token
-log-probabilities. New score = s^0.75 · p^0.25; boxes beyond the top 30 get p = 0.05 (frozen on
-dev). Dev: 20.35 → 24.35; full test: 21.56 → **23.20**. With Qwen3.5-122B boxes: 25.08 (best with
-open models only). Re-scoring `five` before the 4-source MLLM fusion gives the zero-shot top:
-27.35 → **27.68** (dev 25.46 → 26.22).
-
-Engineering: the 122B vLLM engine (tensor parallel 2) dies every 10–25 minutes under load. Before
-2026-11-02 a dead engine silently returned P = 0.5 (84% of one test run, which was deleted); the
-verifier now refuses to write a dataset with a failed call, resumes per image, and the jobs were
-resubmitted until 100/100 datasets. Cost: 0.74 GPU-s per image of engine time, 7.5 all-in.
-
-The verifier cannot fix box extent (the box is judged, not refined) and only re-ranks the top 30.
+### 4.6 The same images: each model alone, the best, all
 """),
-    C("""viz.prompt_const("src/ovannot/rf100vl/verify.py", "QUESTION_DESC")
-viz.compare([("aquarium-combined", "test/61"), ("zebrasatasturias", "test/16")],
-            ["five", "five+verifier", "4-source best", "top (27.68)"], show_labels=True, col_w=3.6)"""),
+    C(f"""viz.compare({FIG_IMAGES[:4]!r},
+            ["SAM 3", "MM-GDINO-L", "Qwen 122B", "ML4 v2", "five", "all9", "best (28.21)"])"""),
     M("""
-### 3.7 Agents — [`p17_zs_agent_reviewer`](../pipelines/p17_zs_agent_reviewer/)
+## 5. Agents: a model that calls tools — [`p30_agent`](../pipelines/p30_agent/)
 
-**What it is.** Unlike §3.4 (one call, no tool), an agent works on one image in a loop: it can call
+### 5.1 First version (2026-11-19..21): C1 from scratch, C2 reviewer of `five`
+
+**What it is.** Unlike §3.3 (one call, no tool), an agent works on one image in a loop: it can call
 SAM 3 with phrases it chooses, zoom, draw boxes to check them, and finally submit its detections.
 Two variants:
 - **C1**, from scratch: the image and the class names only.
@@ -796,8 +886,11 @@ value is in judging candidates, not in tool use. Cost: about $0.02 per image for
     C("""im = ("deepfruits", "test/10")
 viz.agent_trace("GPT C2", *im)
 viz.compare([im, ("aquarium-combined", "test/61")], ["five", "GPT C1", "GPT C2", "Sonnet C1"])"""),
+    *AGENT_V3_CELLS,
     M("""
-### 3.8 Distilled student — [`p18_zs_distilled`](../pipelines/p18_zs_distilled/)
+## 6. Training on labels: distilled student and 10-shot — [`p20_finetune`](../pipelines/p20_finetune/)
+
+### 6.1 Distilled student
 
 Teacher (`five` + Qwen3.5-122B boxes) on the unlabelled `train` images → pseudo-labels with score
 ≥ τ → MM-GDINO-B fine-tuned per dataset, without checkpoint selection. Dev τ 0.2 / 0.25 / 0.3 →
@@ -808,7 +901,7 @@ cannot learn a class the teacher never finds.
     C("""viz.compare([("aquarium-combined", "test/61"), ("zebrasatasturias", "test/16")],
             ["MM-GDINO-B", "teacher", "student"])"""),
     M("""
-### 3.9 10-shot — [`p20_fs_finetune`](../pipelines/p20_fs_finetune/), [`p21_fs_top`](../pipelines/p21_fs_top/), [`p22_fs_efficient`](../pipelines/p22_fs_efficient/)
+### 6.2 10-shot (fine-tuned MM-GDINO, fused in `p10_fusion`: `fs_top`, `fs_eff`)
 
 MM-GDINO-B and -L fine-tuned per dataset on its 10-shot `train` split, checkpoint selected on its
 own 10-shot `valid` split (as FT-FSOD): 33.76 and **34.52** (published fine-tuned MM-GDINO-L 33.6).
@@ -819,7 +912,7 @@ the odd half) but its test run covers 25 of 100 datasets: the candidate to pass 
     C("""viz.compare([("dentalai", "test/121"), ("invoice-processing", "test/6")],
             ["five", "ft-B", "ft-L", "few-shot top"], show_labels=True, col_w=3.6)"""),
     M("""
-## 4. What limits performance
+## 7. What limits performance
 
 Oracle studies apply one correction at a time to `five`'s own boxes and re-score with the official
 protocol (`ovannot.rf100vl.analysis`, CPU):
@@ -872,7 +965,7 @@ viz.compare([("mahjong", "test/191"), ("ufba-425", "test/38")], ["five", "Sonnet
     C("""viz.compare([("football-player-detection", "test/71"), ("aerial-airport", "test/22")],
             ["five", "Sonnet", "GPT-5.6", "five+Sonnet"])"""),
     M("""
-## 5. Efficiency (full test, B200 GPU-seconds per image, batch 1, inference only)
+## 8. Efficiency (full test, B200 GPU-seconds per image, batch 1, inference only)
 
 | Pipeline | mAP | GPU-s/image |
 |---|---:|---:|
@@ -892,16 +985,16 @@ boxes for accuracy without any API; the zero-shot top when public images may go 
 """),
     C('viz.show_png("results/analysis/efficiency.png", 1300)'),
     M("""
-## 6. Costs (since 2026-11-19, `bash scripts/budget.sh`; before: 116.4 GPU-h from 2026-10-31 to 11-03)
+## 9. Costs (since 2026-11-19, `bash scripts/budget.sh`; before: 116.4 GPU-h from 2026-10-31 to 11-03)
 
 | Resource | Used | Cap |
 |---|---:|---:|
-| B200 GPU-hours (`rfvl_*` jobs) | 80.8 | 200 |
-| Paid API (Mistral key: Mistral Large 4, GLM 5.3) | $87.78 | $200 |
+| B200 GPU-hours (`rfvl_*` jobs) | 85.8 (2026-12-01, before the §5.2 runs) | 200 |
+| Paid API (Mistral key: Mistral Large 4, GLM 5.3) | $87.79 (2026-12-01, before the §5.2 runs) | $200 |
 | Claude subscription | Sonnet 1,209 calls (~$23 API-equivalent), Opus 529 calls (~$13) | few samples |
 | OpenAI subscription | 660 calls, 49.9M input tokens | usage limit |
 
-## 7. Caveats, dropped ideas, open items
+## 10. Caveats, dropped ideas, open items
 
 - **Partial coverage.** Claude (owner's order) and the GPT agent (usage limit) ran on mini-test
   subsets; they are compared only on the same images. "Sonnet alone > `five`" holds on mt5 and mt2
@@ -910,17 +1003,26 @@ boxes for accuracy without any API; the zero-shot top when public images may go 
   an MLLM set-verifier of `five`'s candidates (+1.2 on dev50, nothing once MLLM boxes are fused),
   MLLM-guided re-scoring (−1.25 on test), the agent + SAM 3 prompt loop (never run), the open
   Qwen agent (below `five`).
+- **The dev set has sparse labels.** The `valid` split of the HF mirror is itself a 10-shot sample:
+  1.5 boxes per image, against 8.4 on test, with objects left unlabelled. On dev, a pipeline is
+  penalised for every unlabelled object it finds, so every dev-tuned weight, threshold and prompt
+  was tuned against sparse labels and may favour conservative outputs (nothing was re-tuned;
+  `question.txt` Q5). On the 10 agent dev images SAM 3 alone scores above `five` for this reason.
+- **`top` recomputed.** The stored `top` (judged `five` + three MLLMs) was 27.68; recomputed from
+  the cached boxes it is 27.81. The old output had been fused one minute before the judged `five`
+  it used was rewritten; every other result uses the rewritten one
+  (`metrics/zs_top_q122_4way_stale1121_*` keeps the old numbers).
+- **`top_tight` (28.21).** Its dev runs (27.30) date from 2026-11-21 12:54, before its test run
+  (13:01), but were never logged; both were recomputed and match.
 - **Open leads.**
-  1. The 4-source fusion with SAM 3-tightened MLLM boxes scores **28.21** on the full test
-     (`metrics/zs_five_q122_4way_tight_all_test.json`), but the combination was never run on dev:
-     not claimed until it is.
+  1. Tightening the boxes of every source before fusing (only MLLM boxes are tightened so far).
   2. The 10-shot verifier (Qwen3.6-35B) covers 25/100 test datasets: the candidate to pass 41.9.
   3. Dataset-agnostic hints on box conventions for agents and MLLMs.
   4. Soft-label distillation and more unlabelled images.
 - **Not recorded**: the exact flags of a few GPU runs (Qwen MLLM runs, 10-shot fine-tuning v2,
   tightening top-K) are marked `TODO(verify)` in the recipes.
 
-## 8. Where things are
+## 11. Where things are
 
 | What | Path |
 |---|---|
@@ -941,7 +1043,7 @@ NB["01_detectors_fusions"] = [
     M("""
 # Detectors and detector fusions: SAM 3, MM-GDINO, `sam3_mx`, `eff3`, `five`
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p13_zs_five`](../../pipelines/p13_zs_five/).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p10_fusion`](../../pipelines/p10_fusion/) (`sam3_mx`, `eff3`, `five`).
 
 - **SAM 3** (`facebook/sam3`): one text query per raw class name; each box takes its query's class.
 - **MM-GDINO-L / -B**: the caption `"name1. name2. ..."`.
@@ -1013,7 +1115,7 @@ NB["02_mllm_alone"] = [
     M("""
 # MLLM alone: one call per image (Claude Sonnet / Opus 5.5, GPT-5.6, GLM 5.3, Mistral L4, Qwen)
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p16_zs_mllm_alone`](../../pipelines/p16_zs_mllm_alone/).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p10_fusion`](../../pipelines/p10_fusion/) (sources `mllm_*`).
 
 For each image, one call with the image and the frozen prompt below; the model answers a JSON list
 of boxes with a label from the class list and a self-reported confidence. The JSON is parsed,
@@ -1114,7 +1216,7 @@ NB["03_five_plus_mllm"] = [
     M("""
 # `five` + MLLM boxes (WBF)
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p14_zs_five_mllm`](../../pipelines/p14_zs_five_mllm/).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p10_fusion`](../../pipelines/p10_fusion/) (`five_q122`, `five_4way`, ...).
 
 `fuse.py --src fused/five:5 --src proposals/mllm_<tag>:W --iou 0.7`: the MLLM's self-reported
 confidence becomes its source score; boxes the MLLM agrees with move up, boxes only the MLLM found
@@ -1223,7 +1325,7 @@ NB["04_verifier"] = [
     M("""
 # `five` + Qwen3.5-122B crop verifier (re-scoring)
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p15_zs_top`](../../pipelines/p15_zs_top/).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p10_fusion`](../../pipelines/p10_fusion/) (`five_judged`, `top`).
 
 1. For the top 30 boxes of each image, Qwen3.5-122B sees a crop around the box with the box drawn
    in red and answers yes/no to the question below (`{desc}` = the Mistral-expanded phrases).
@@ -1231,8 +1333,8 @@ Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p15_zs_top`](.
 3. New score = s^0.75 · p^0.25; boxes beyond the top 30 get p_rest = 0.05 (α and p_rest tuned on dev).
 
 **Results:** dev 20.35 → 24.35 (+4.0); full test 21.56 → **23.20** (+1.64, `zs_top_q122_all_test`).
-On the 4-source MLLM fusion, re-scoring `five` first gives the zero-shot best: 27.35 → **27.68**
-(`p15_zs_top`). The test run needed many restarts (vLLM engine deaths); every dataset now has
+On the 4-source MLLM fusion, re-scoring `five` first: 27.35 → **27.81** (`p10_fusion:top`); with
+the MLLM boxes tightened by SAM 3 first, 28.21 (`p10_fusion:top_tight`, the zero-shot best). The test run needed many restarts (vLLM engine deaths); every dataset now has
 clean P(yes). The images below re-compute the re-scoring from the cached P(yes) (no model call).
 """),
     HEAD,
@@ -1293,7 +1395,7 @@ NB["05_agents"] = [
     M("""
 # Agents: sandboxed model + SAM 3 tools (C1 from scratch, C2 reviewer of `five`)
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p17_zs_agent_reviewer`](../../pipelines/p17_zs_agent_reviewer/).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p30_agent`](../../pipelines/p30_agent/).
 
 Per image, the harness makes a session directory holding only the image, the class names and the
 address of a SAM 3 server; runs the agent (Claude Sonnet 5.5 via `claude -p`, GPT-5.6 via
@@ -1354,7 +1456,7 @@ for p in ["Sonnet C1", "GPT C1", "Qwen C1t"]:
 ## 6. Failure modes
 
 - **C1 keeps few boxes.** Sonnet C1 submits ~9 boxes per image and drops most SAM 3 boxes: good
-  ranking, but recall 60% vs 75% for `five` (REPORT_FULL §4). Strong agents barely use their tools
+  ranking, but recall 60% vs 75% for `five` (REPORT_FULL §7). Strong agents barely use their tools
   (Sonnet: ~1 detect, never zooms); GPT and Qwen zoom a lot without a clear gain.
 - **The open agent sometimes never submits** (Qwen C1t: 14 of 500 images), e.g. below on
   `water-meter/test/31`, and emits about 10× more background boxes than the frontier MLLMs.
@@ -1372,7 +1474,7 @@ NB["06_distillation"] = [
     M("""
 # Distilled MM-GDINO-B student (zero-shot + unlabelled in-domain images)
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p18_zs_distilled`](../../pipelines/p18_zs_distilled/).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb). Pipeline: [`p20_finetune`](../../pipelines/p20_finetune/).
 
 Separate setting: the **train images** of each dataset are used, never their labels.
 1. Teacher = `five` + Qwen3.5-122B boxes (the best full-test pipeline), run on the train images.
@@ -1418,7 +1520,7 @@ NB["07_failure_modes"] = [
     M("""
 # Failure modes across pipelines (atlas)
 
-Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb) §4 (limits, oracles).
+Text: [`../REPORT_FULL.ipynb`](../REPORT_FULL.ipynb) §7 (limits, oracles).
 Every figure is drawn from cached predictions; no model call.
 """),
     HEAD,

@@ -76,12 +76,18 @@ PIPES = {
     "five+Q122+ML4v2": "fused/five_q122_ml4v2",  # five:5 + Qwen122:1 + ML4 v2:1
     "4-source best": "fused/five_q122_ml4v2_glmv2",  # five:5 + Qwen122:1 + ML4 v2:1 + GLM v2:1
     "five+Sonv2+ML4": "fused/B2mt_five_son2v_ml4",  # five:5 + Sonnet v2:5 + ML4 v2:1 (mt5)
-    # crop verifier (122B) re-scoring of five (p15_zs_top)
+    # crop verifier (122B) re-scoring of five (p10_fusion:five_judged)
     "five+verifier": "rescore:verify/q122_five_desc:fused/five",  # keeps P(yes) per box
     "five+verifier+Q122": "A/top_q122_mllmq122",
-    "top (27.68)": "A/top_q122_4way",  # five re-scored + Qwen122 + ML4 v2 + GLM v2, 5:1:1:1
-    # SAM 3 box tightening of MLLM boxes (p16_zs_mllm_alone)
+    "top": "A/top_q122_4way",  # five re-scored + Qwen122 + ML4 v2 + GLM v2, 5:1:1:1
+    # SAM 3 box tightening of MLLM boxes (p10_fusion sources)
     "Qwen 122B tight": "A/test_mllm_q122",
+    "ML4 v2 tight": "A/test_mllm_B2_ml4_v2low",
+    "GLM v2 tight": "A/test_mllm_B2_glm_v2",
+    # fusion pipeline variants (pipelines/p10_fusion/variants.yaml)
+    "all9": "fused/all9",  # nine full-test sources, equal weights (= dev-tuned)
+    "all12": "fused/all12",  # + Sonnet, GPT, Qwen3-VL (mt5 images)
+    "best (28.21)": "A/five_q122_4way_tight",  # top_tight: judged five + tightened MLLM boxes
     # agents (mini-test subsets)
     "Sonnet C1": "agent_c/c1_sonnet_mt2",
     "Sonnet C2": "agent_c/c2_sonnet_mt2_m0.3_0.1",
@@ -93,7 +99,7 @@ PIPES = {
     "ft-B": "proposals/ft_mmgdino_b_v2",
     "ft-L": "proposals/ft_mmgdino_l_v2",
     "few-shot top": "fused/fs_bl_five",
-    # distilled student (p18_zs_distilled; full test)
+    # distilled student (p20_finetune; full test)
     "student": "proposals/ft_mmgdino_b_dist5q_t0.3",
     "teacher": "fused/five_mllmq122",
     "pseudo-labels": "thresh:0.3:fused/five_mllmq122",
@@ -441,7 +447,7 @@ EXAMPLE_RESULTS = {  # pipeline label of example_scores.json -> full-test result
     "SAM 3": "zs_sam3_all_test",
     "sam3_mx": "zs_sam3_mx_all_test",
     "five": "zs_five_all_test",
-    "top (27.68)": "zs_top_q122_4way_all_test",
+    "top": "zs_top_q122_4way_all_test",
 }
 
 
@@ -518,9 +524,9 @@ LLM rewriting of the names (`{names_model}`, written once per dataset from the l
   and MM-GDINO-B on the raw names (MM-GDINO reads all of them in one caption:
   `{caption[:300]}{"…" if len(caption) > 300 else ""}`), plus SAM 3 and MM-GDINO-L queried with
   every entry of the table above, raw name included (a box keeps the class of its row).
-- **top (27.68)**: `five`, re-scored by a crop verifier, then fused (WBF, weights 5:1:1:1) with the
+- **top**: `five`, re-scored by a crop verifier, then fused (WBF, weights 5:1:1:1) with the
   boxes of three MLLMs that each see the whole image once (sent at {ws} × {hs} px; the exact
-  Qwen3.5-122B flags were not recorded, TODO(verify) in `pipelines/p14_zs_five_mllm/recipe.yaml`).
+  Qwen3.5-122B flags were not recorded, TODO(verify) in `pipelines/p10_fusion/sources.yaml`).
   - Verifier (Qwen3.5-122B), for each of the 30 best boxes of `five`: a crop around the box
     (margin 0.5 × the box size + 16 px) with the box drawn in red, and the question (here for the
     class `{nm[0]}`): *{q}* P(yes) is read from the first answer token; new score
@@ -534,7 +540,7 @@ LLM rewriting of the names (`{names_model}`, written once per dataset from the l
     show_text(fill(p2, "pixel"), "GLM 5.3 flash")
 
 
-FIVE_SOURCES = [  # (label, cache folder, weight) of fused/five (pipelines/p13_zs_five/recipe.yaml)
+FIVE_SOURCES = [  # (label, cache folder, weight) of fused/five (pipelines/p10_fusion/variants.yaml: five)
     ("SAM 3", "proposals/sam3", 1.0),
     ("MM-GDINO-L", "proposals/mmgdino_l", 1.0),
     ("MM-GDINO-B", "proposals/mmgdino_b", 1.0),
@@ -876,7 +882,7 @@ def _fmt(x: float) -> str:
 
 
 def image_scores(
-    ds: str, iid: str, boxes: bool = True, pipes: tuple[str, ...] = ("SAM 3", "five", "top (27.68)")
+    ds: str, iid: str, boxes: bool = True, pipes: tuple[str, ...] = ("SAM 3", "five", "top")
 ) -> None:
     """Per-image scores of an example image (``results/analysis/example_scores.json``, written by
     ``ovannot.rf100vl.analysis.image_scores``): ground-truth variants, then the pipelines."""
@@ -1266,3 +1272,99 @@ def show_png(rel: str, width: int = 1400) -> None:
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=70)
     display(IImage(data=buf.getvalue(), format="jpeg"))
+
+
+# ---- fusion pipeline (pipelines/p10_fusion) ------------------------------------------------
+def _fusion_yaml(name: str) -> dict:
+    import yaml
+
+    return yaml.safe_load((ROOT / "pipelines/p10_fusion" / name).read_text())
+
+
+def sources_table() -> None:
+    """Every box source of the fusion pipeline: family, setting, how it is called, cost, result
+    alone on the full test (sources.yaml + the results JSONs)."""
+    src = _fusion_yaml("sources.yaml")["sources"]
+    lines = [
+        "| Source | Model | Family | Setting | Prompted with | Cost per image | Alone, full test |",
+        "|---|---|---|---|---|---|---:|",
+    ]
+    for k, s in src.items():
+        c = s.get("cost", {})
+        cost = (
+            f"{c['gpu_s_per_image']:.2f} GPU-s"
+            if "gpu_s_per_image" in c
+            else (
+                f"${c['api_usd_per_image']}"
+                if "api_usd_per_image" in c
+                else ("subscription" if "subscription" in c else "not measured")
+            )
+        )
+        f = (s.get("results") or {}).get("test")
+        alone = (
+            f"{res(f[:-5])['summary']['mAP']:.2f}"
+            if f
+            else ("mt5 only" if s.get("coverage") else "")
+        )
+        lines.append(
+            f"| `{k}` | {s['model']} | {s['family']} | {s['setting']} | {s['names']} | {cost} "
+            f"| {alone} |"
+        )
+    md("\n".join(lines))
+
+
+def source_calls(keys: list[str]) -> None:
+    """How each of these sources is called (``how``) and the exact model step (``call``)."""
+    src = _fusion_yaml("sources.yaml")["sources"]
+    out = []
+    for k in keys:
+        s = src[k]
+        out.append(f"**`{k}`** — {s['model']}. {s.get('how', '').strip()}\n\n```bash\n"
+                   f"{s.get('call', '(see pipelines/p20_finetune)').strip()}\n```")  # fmt: skip
+    md("\n\n".join(out))
+
+
+def variants_table(names: list[str], evalset: str = "test", labels: dict | None = None) -> None:
+    """Variants of the fusion pipeline on one evaluation set: sources and weights, judge, mAP,
+    AP50, per-domain mAP (variants.yaml + the results JSONs)."""
+    var = _fusion_yaml("variants.yaml")["variants"]
+    lines = [
+        "| Variant | Sources (weight) | mAP | AP50 | "
+        + " | ".join(d[:3] for d in DOMAIN_ORDER)
+        + " | Results JSON |",
+        "|---|---|---:|---:|" + "---:|" * len(DOMAIN_ORDER) + "---|",
+    ]
+    for n in names:
+        v = var[n]
+        f = v.get("eval", {}).get(evalset)
+        src = ", ".join(f"{k}:{w:g}" for k, w in v["src"].items()) + (
+            " → judge" if v.get("judge") else ""
+        )
+        label = (labels or {}).get(n, f"`{n}`")
+        if not f or not (RES / f).exists():
+            lines.append(
+                f"| {label} | {src} | (not run on {evalset}) |" + " |" * (len(DOMAIN_ORDER) + 2)
+            )
+            continue
+        s = res(f[:-5])["summary"]
+        doms = " | ".join(f"{s['per_domain'].get(d, float('nan')):.1f}" for d in DOMAIN_ORDER)
+        lines.append(f"| {label} | {src} | **{s['mAP']:.2f}** | {s['AP50']:.2f} | {doms} | `{f}` |")
+    md("\n".join(lines))
+
+
+def tuning_grid(name: str) -> None:
+    """The dev grid of ``tune_fusion.py`` (results/metrics/<name>_tuning_dev_valid.json)."""
+    g = json.loads((RES / f"{name}_tuning_dev_valid.json").read_text())
+    ious = sorted({x["iou"] for x in g["grid"]})
+    ws = sorted({x["w_mllm"] for x in g["grid"]})
+    cell = {(x["w_mllm"], x["iou"]): x["mAP"] for x in g["grid"]}
+    best = (g["best"]["w_mllm"], g["best"]["iou"])
+    lines = ["| MLLM weight w \\ IoU | " + " | ".join(f"{i:g}" for i in ious) + " |",
+             "|---|" + "---:|" * len(ious)]  # fmt: skip
+    for w in ws:
+        row = [
+            (f"**{cell[(w, i)]:.2f}**" if (w, i) == best else f"{cell[(w, i)]:.2f}") for i in ious
+        ]
+        lines.append(f"| {w:g} | " + " | ".join(row) + " |")
+    md("\n".join(lines) + f"\n\nDev mAP, {len(g['datasets'])} dev datasets; sources: "
+       + ", ".join(f"`{s}`" for s in g["sources"]) + f". Source: `metrics/{name}_tuning_dev_valid.json`.")  # fmt: skip
