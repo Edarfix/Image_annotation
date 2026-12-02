@@ -31,6 +31,27 @@ def score_dataset(
     only_predicted: bool = False,
     images: list[str] | None = None,
 ) -> dict:
+    coco, results = coco_results(dataset, split, preds, parity, only_predicted, images)
+    ap = coco_map(coco, results)
+    missing = sum(f"{split}/{im['id']}" not in preds for im in coco["images"])
+    return {
+        "mAP": ap["mAP"],
+        "AP50": ap["AP50"],
+        "n_images": len(coco["images"]),
+        "missing_images": missing,
+    }
+
+
+def coco_results(
+    dataset: str,
+    split: str,
+    preds: dict[str, dict],
+    parity: str = "all",
+    only_predicted: bool = False,
+    images: list[str] | None = None,
+) -> tuple[dict, list[dict]]:
+    """The ground truth scored (restricted to the images that count) and the predictions as a
+    COCO results list (xywh boxes)."""
     coco = load_coco(data_root() / "rf100vl" / dataset / split / "_annotations.coco.json")
     if (
         parity != "all"
@@ -64,14 +85,7 @@ def score_dataset(
                     "score": s,
                 }
             )
-    ap = coco_map(coco, results)
-    missing = sum(f"{split}/{im['id']}" not in preds for im in coco["images"])
-    return {
-        "mAP": ap["mAP"],
-        "AP50": ap["AP50"],
-        "n_images": len(coco["images"]),
-        "missing_images": missing,
-    }
+    return coco, results
 
 
 def summarise(per_dataset: dict[str, dict]) -> dict:

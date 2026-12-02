@@ -1,0 +1,11 @@
+{
+ "bees": [
+  "test/302"
+ ],
+ "defect-detection": [
+  "test/38"
+ ],
+ "inbreast": [
+  "test/50"
+ ]
+}

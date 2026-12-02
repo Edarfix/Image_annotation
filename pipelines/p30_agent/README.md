@@ -37,6 +37,10 @@ flowchart LR
 | `fused/five` | mini-test agent_test10 (10 datasets) | **44.26** | 71.40 | 44.26 |  | [`p30_ref_five_agent_test10_all_test.json`](../../results/metrics/p30_ref_five_agent_test10_all_test.json) |
 | `fused/all9` | mini-test agent_test10 (10 datasets) | **48.02** | 75.37 | 48.02 |  | [`p30_ref_all9_agent_test10_all_test.json`](../../results/metrics/p30_ref_all9_agent_test10_all_test.json) |
 | `A/five_q122_4way_tight` | mini-test agent_test10 (10 datasets) | **52.64** | 80.43 | 52.64 |  | [`p30_ref_top_tight_agent_test10_all_test.json`](../../results/metrics/p30_ref_top_tight_agent_test10_all_test.json) |
+| `agent_c/v3_q122_s0_dev` | mini-test agent_dev10 (5 datasets) | **24.00** | 31.67 | nan |  | [`p30_v3_q122_s0_agent_dev10_dev_valid.json`](../../results/metrics/p30_v3_q122_s0_agent_dev10_dev_valid.json) |
+| `agent_c/v3_q122_s1_dev` | mini-test agent_dev10 (5 datasets) | **30.51** | 51.68 | nan |  | [`p30_v3_q122_s1_agent_dev10_dev_valid.json`](../../results/metrics/p30_v3_q122_s1_agent_dev10_dev_valid.json) |
+| `agent_c/v3_q122_s0_test` | mini-test agent_test10 (10 datasets) | **31.77** | 60.00 | 31.77 |  | [`p30_v3_q122_s0_agent_test10_all_test.json`](../../results/metrics/p30_v3_q122_s0_agent_test10_all_test.json) |
+| `agent_c/v3_q122_s1_test` | mini-test agent_test10 (10 datasets) | **30.16** | 59.02 | 30.16 |  | [`p30_v3_q122_s1_agent_test10_all_test.json`](../../results/metrics/p30_v3_q122_s1_agent_test10_all_test.json) |
 <!-- END results -->
 
 ## Reproduce
@@ -55,3 +59,8 @@ python -m ovannot.rf100vl.recipe p17_zs_agent_reviewer            # --split vali
 - About 100k input tokens per image for GPT; run on mt2 (200 images) only. On the same images
   the 27.35 fusion scores 37.33: the +2.3 of C2 is inside mt2 noise (3 mAP).
 - Strong agents barely use their tools; the value is in judging candidates.
+- v3 (2026-11-30; `system_v3.md`, `user_v3.txt` / `user_v3_1shot.txt`, no candidates, raw
+  submission scored without merge): only Qwen3.5-122B was run, on agent dev10 and agent test10.
+  The 1-shot rows are `few_shot` (one labelled train image), not zero-shot. Ten images per set:
+  see REPORT_FULL §5.2 for the reading. Opus 5.5, gpt-6.2-astra, Mistral L4 and GLM 5.3 v3 runs
+  are listed in `recipe.yaml` but were not made.

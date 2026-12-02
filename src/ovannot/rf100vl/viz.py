@@ -95,6 +95,10 @@ PIPES = {
     "GPT C2": "agent_c/c2_gpt_mt2_m0.3_0.1",
     "Qwen C1t": "agent_c/q36_c1t_mt5",
     "Qwen C2": "agent_c/q36_c2_mt5_m0.3_0.1",
+    "Qwen v3 0-shot": "agent_c/v3_q122_s0_test",  # agent test10 (test split)
+    "Qwen v3 1-shot": "agent_c/v3_q122_s1_test",  # few_shot
+    "Qwen v3 0-shot dev": "agent_c/v3_q122_s0_dev",  # agent dev10 (valid split)
+    "Qwen v3 1-shot dev": "agent_c/v3_q122_s1_dev",  # few_shot
     # few-shot (10-shot fine-tuned MM-GDINO, p20-p22)
     "ft-B": "proposals/ft_mmgdino_b_v2",
     "ft-L": "proposals/ft_mmgdino_l_v2",
@@ -792,15 +796,16 @@ AGENT_RUNS = [  # (label, run tag under cache/rf100vl/agent_c)
 ]
 
 
-def agent_runs() -> None:
-    """Settings of each agent run (``run_args.json``) and what its records show."""
+def agent_runs(runs: list[tuple[str, str]] | None = None) -> None:
+    """Settings of each agent run (``run_args.json``) and what its records show (default: the
+    runs of §5.1, ``AGENT_RUNS``)."""
     lines = [
         "| run | harness | model | sampling / effort | max turns | max tool calls | system prompt "
         "| user prompt | candidates given | images | audit ok | submitted | tool calls / image "
         "| most used tools |",
         "|---|---|---|---|---:|---:|---|---|---|---:|---:|---:|---:|---|",
     ]
-    for label, tag in AGENT_RUNS:
+    for label, tag in runs or AGENT_RUNS:
         d = CACHE / "agent_c" / tag
         a = json.loads((d / "run_args.json").read_text())
         recs = [json.loads(x) for x in (d / "records.jsonl").read_text().splitlines() if x.strip()]
@@ -837,9 +842,13 @@ def agent_runs() -> None:
     md(
         "\n".join(lines)
         + "\n\nSource: `cache/rf100vl/agent_c/<run>/run_args.json` and `records.jsonl`. "
-        "Prompts in "
-        "`configs/rf100vl/agent/prompts/` (identical to the files the runs read under "
-        "`research/rf100vl_sota/agent_c/prompts/`, tag `pre-reorg-2026-11-26`)."
+        "Prompts in `configs/rf100vl/agent/prompts/`"
+        + (
+            " (identical to the files the runs read under "
+            "`research/rf100vl_sota/agent_c/prompts/`, tag `pre-reorg-2026-11-26`)."
+            if runs is None
+            else "."
+        )
     )
 
 
@@ -1368,3 +1377,369 @@ def tuning_grid(name: str) -> None:
         lines.append(f"| {w:g} | " + " | ".join(row) + " |")
     md("\n".join(lines) + f"\n\nDev mAP, {len(g['datasets'])} dev datasets; sources: "
        + ", ".join(f"`{s}`" for s in g["sources"]) + f". Source: `metrics/{name}_tuning_dev_valid.json`.")  # fmt: skip
+
+
+# ---- AP as a function of the IoU threshold (results/analysis/iou_curve.json) ---------------
+# Categorical slots 1-6 of the dataviz reference palette, in fixed order (validated for adjacent
+# pairs on lines); a series keeps its colour in every chart (assigned by name, not by rank).
+IOU_COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"]
+IOU_CURVE = ROOT / "results" / "analysis" / "iou_curve.json"
+
+
+def iou_curves(names: list[str], title: str = "") -> None:
+    """AP and recall against the IoU threshold at which a detection counts as correct, one line
+    per pipeline (``ovannot.rf100vl.analysis.iou_curve``), then the same numbers as a table."""
+    data = json.loads(IOU_CURVE.read_text())
+    t = np.array(data["thresholds"])
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.6), sharex=True)
+    for ax, key, ylab in (
+        (axes[0], "AP", "AP (%), mean over the datasets"),
+        (axes[1], "recall", "recall (%), mean over the datasets"),
+    ):
+        ax.axvspan(0.5, 0.95, color="0.92", lw=0, zorder=0)
+        ax.text(0.725, 1.0, "range averaged by mAP@[.50:.95]", transform=ax.get_xaxis_transform(),
+                ha="center", va="bottom", fontsize=7, color="0.35")  # fmt: skip
+        for k, n in enumerate(names):
+            p = data["pipelines"][n]
+            ax.plot(t, p[key], color=IOU_COLORS[k % len(IOU_COLORS)], lw=2, marker="o", ms=3,
+                    label=p["label"], zorder=3)  # fmt: skip
+        ax.set_xlabel("IoU threshold t (a box counts as correct if IoU ≥ t)")
+        ax.set_ylabel(ylab)
+        ax.set_xlim(0.03, 0.97)
+        ax.set_ylim(0, None)
+        ax.set_xticks(np.round(np.arange(0.1, 0.91, 0.1), 1))
+        ax.grid(alpha=0.25, lw=0.6)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+    axes[0].legend(fontsize=7, frameon=False, loc="lower left")
+    if title:
+        fig.suptitle(title, fontsize=10, y=1.04)
+    plt.show()
+    cols = [0.1, 0.3, 0.5, 0.75, 0.9]
+    idx = [int(np.argmin(abs(t - c))) for c in cols]
+    off = (t >= 0.5 - 1e-9) & (t <= 0.95 + 1e-9)
+    lines = [
+        "| pipeline | " + " | ".join(f"AP@{c:g}" for c in cols)
+        + " | mAP@[.50:.95] | AP@0.9 / AP@0.5 | " + " | ".join(f"recall@{c:g}" for c in cols) + " |",
+        "|---|" + "---:|" * (2 * len(cols) + 2),
+    ]  # fmt: skip
+    for n in names:
+        p = data["pipelines"][n]
+        ap, rc = np.array(p["AP"]), np.array(p["recall"])
+        lines.append(
+            f"| {p['label']} | " + " | ".join(f"{ap[i]:.1f}" for i in idx)
+            + f" | **{ap[off].mean():.2f}** | {ap[idx[4]] / ap[idx[2]]:.2f} | "
+            + " | ".join(f"{rc[i]:.1f}" for i in idx) + " |"
+        )  # fmt: skip
+    sets = sorted({data["pipelines"][n]["evalset"] for n in names})
+    md(
+        "\n".join(lines) + f"\n\nSource: `results/analysis/iou_curve.json` (`python -m "
+        "ovannot.rf100vl.analysis.iou_curve`, frozen matching with `params.iouThrs` = 0.05…0.95), "
+        f"evaluation set: {', '.join(sets)}. The mAP column is the mean of the points 0.50…0.95 and "
+        "equals the stored results JSON of each row (checked per dataset by the script)."
+    )
+
+
+# ---- one agent run in full (Codex transcript: every tool call, its text and its images) ----
+def _b64_image(data: str) -> Image.Image:
+    import base64
+    import io
+
+    return Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+
+
+def _show_b64(data: str, width: int | None = None) -> None:
+    import base64
+
+    from IPython.display import Image as IImage
+
+    display(IImage(data=base64.b64decode(data), format="jpeg", width=width))
+
+
+def agent_full_trace(tag: str, ds: str, iid: str, user_template: str) -> None:
+    """Everything one Codex agent run saw and did on one image, in order.
+
+    The first message is rebuilt with the harness's own code (``agent.run.make_session``,
+    ``user_text``, ``first_images``; candidates from ``fused/five`` for C2) and checked against
+    the boxes the agent submitted; tool answers (text and images) are read from the run's
+    transcript ``cache/rf100vl/agent_c/<tag>/transcripts/<ds>__<id>.jsonl``, i.e. exactly what the
+    model received."""
+    import shutil
+
+    from ovannot.rf100vl.agent.run import first_images, make_session, user_text
+    from ovannot.rf100vl.agent.tools import Session
+
+    run_dir = CACHE / "agent_c" / tag
+    args = json.loads((run_dir / "run_args.json").read_text())
+    rec = _records(tag)[f"{ds}/{iid}"]
+    events = [
+        json.loads(x)
+        for x in (run_dir / "transcripts" / f"{ds}__{iid.replace('/', '_')}.jsonl")
+        .read_text()
+        .splitlines()
+        if x.strip()
+    ]
+    # ---- first message, rebuilt
+    prior = CACHE / "fused" / "five" if args.get("prior") else None
+    sdir = make_session(
+        ds, "test", iid, "-", int(args["max_calls"]), prior, int(args.get("prior_k", 40))
+    )
+    try:
+        sess = Session(sdir)
+        text = user_text(sess, (ROOT / user_template).read_text())
+        imgs = first_images(sess)
+        sub = rec["submission"]
+        worst = max(
+            (
+                max(abs(a - b / sess.scale) for a, b in zip(box, sess.dets[src][0], strict=True))
+                for box, src in zip(sub["boxes"], sub["src"], strict=True)
+                if src.startswith("p")
+            ),
+            default=0.0,
+        )
+        scale, dw, dh = sess.scale, sess.dw, sess.dh
+        full = sess.display.copy()
+    finally:
+        shutil.rmtree(sdir, ignore_errors=True)
+    usage = [e["usage"] for e in events if e.get("type") == "turn.completed"]
+    tok = {k: sum(u.get(k, 0) for u in usage) for k in usage[0]} if usage else {}
+    md(
+        f"**Run** `{tag}`: model `{args['model']}`, reasoning effort {args.get('effort')}, image "
+        f"`{ds}` `{iid}` ({dw} × {dh} px as shown, scale {scale:g}), wall time {rec['wall_s']} s, "
+        f"{len(rec['tool_calls'])} tool calls, audit ok: {rec['audit_ok']}. Tokens: "
+        f"{tok.get('input_tokens', 0):,} input ({tok.get('cached_input_tokens', 0):,} of them "
+        f"cached), {tok.get('output_tokens', 0):,} output, of which "
+        f"{tok.get('reasoning_output_tokens', 0):,} reasoning. Codex does not write the reasoning "
+        "text to its event log, so the trace below has the calls, their answers and the final "
+        "message, not the model's thoughts.\n\n"
+        f"**Step 0: the message the model receives.** One user message: the system prompt "
+        f"(`{Path(args['system']).name}`, verbatim in the prompts above), a line `---`, then the "
+        f"text below; {len(imgs)} images attached (`-i`): the image, then the image with the "
+        f"candidates drawn. Rebuilt with the harness's code; the boxes of the candidates the agent "
+        f"submitted match its submission within {worst:.1f} px (clipping to the image border)."
+        f"\n\n```text\n{text}```"
+    )
+    for k, b64 in enumerate(imgs, 1):
+        md(f"*Attached image {k} of {len(imgs)}*")
+        _show_b64(b64, width=min(900, 2 * dw))
+    # ---- tool calls, in order
+    step = 0
+    for e in events:
+        it = e.get("item") or {}
+        if e.get("type") != "item.completed":
+            continue
+        if it.get("type") == "agent_message":
+            md(f"**Final message of the agent:** {it.get('text') or '(empty)'}")
+            continue
+        if it.get("type") != "mcp_tool_call":
+            continue
+        step += 1
+        tool, a = it["tool"], it.get("arguments") or {}
+        content = (it.get("result") or {}).get("content", []) or []
+        txt = "\n".join(c["text"] for c in content if c.get("type") == "text")
+        ims = [c["data"] for c in content if c.get("type") == "image"]
+        head = f"**Step {step}: `{tool}`** `{json.dumps(a)}`"
+        if tool == "detect":
+            first = "; ".join(x for x in txt.splitlines() if x.startswith("query"))
+            md(
+                f"{head}\n\nAnswer (text only, no image): {first}\n\n<details><summary>full "
+                f"answer, as the model read it</summary>\n\n```text\n{txt}\n```\n</details>"
+            )
+        elif tool == "submit":
+            rows = "\n".join(
+                f"| {x.get('id', '')} | {x.get('label', '')} | {x.get('score', '')} |"
+                for x in a.get("ids", [])
+            )
+            md(
+                f"**Step {step}: `submit`** (its `ids` argument)\n\n| id | label | score |\n"
+                f"|---|---|---:|\n{rows}\n\nAnswer: {txt}"
+            )
+        else:
+            md(f"{head}\n\nAnswer: {txt}" if txt else head)
+        if ims and tool == "zoom":
+            r = a["region"]
+            crop = _b64_image(ims[0])
+            _fig, (a0, a1) = plt.subplots(
+                1,
+                2,
+                figsize=(10, 2.6),
+                gridspec_kw={"width_ratios": [dw / dh, crop.width / crop.height]},
+            )
+            a0.imshow(full)
+            a0.add_patch(plt.Rectangle((r[0], r[1]), r[2] - r[0], r[3] - r[1], fill=False,
+                                       ec="#ff2020", lw=1.6))  # fmt: skip
+            a0.set_title("where: the zoomed region on the image", fontsize=8)
+            a1.imshow(crop)
+            a1.set_title(f"what the model received ({crop.width} × {crop.height} px)", fontsize=8)
+            for ax in (a0, a1):
+                ax.axis("off")
+            plt.show()
+        elif ims:
+            for d in ims:
+                _show_b64(d, width=900)
+
+
+# ---- agent v3 (short prompt, 0-shot / 1-shot; open-loop backend) ----------------------------
+V3_RUNS = [  # (label, run tag under cache/rf100vl/agent_c, setting)
+    ("Qwen3.5-122B v3 0-shot, dev10", "v3_q122_s0_dev", "zero_shot"),
+    ("Qwen3.5-122B v3 1-shot, dev10", "v3_q122_s1_dev", "few_shot"),
+    ("Qwen3.5-122B v3 0-shot, test10", "v3_q122_s0_test", "zero_shot"),
+    ("Qwen3.5-122B v3 1-shot, test10", "v3_q122_s1_test", "few_shot"),
+]
+
+
+def _tool_log(tag: str, ds: str, iid: str) -> list[dict]:
+    f = CACHE / "agent_c" / tag / "transcripts" / f"{ds}__{iid.replace('/', '_')}.tools.jsonl"
+    return [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+
+
+def agent_v3_stats(runs: list[tuple[str, str, str]] | None = None) -> None:
+    """What each v3 run did, per image (mean over its images), from ``records.jsonl`` and the tool
+    logs of ``cache/rf100vl/agent_c/<tag>/``: completeness, boxes, tool calls, turns, time, tokens."""
+    lines = [
+        "| run | setting | images (audit ok / submitted / empty) | failed model calls "
+        "| boxes submitted / GT boxes | tool calls (detect, zoom, show_boxes) | tool errors "
+        "| turns | reminders / forced submit | wall s (mean, max) | input tokens | output tokens |",
+        "|---|---|---|---:|---|---|---:|---:|---|---|---:|---:|",
+    ]
+    for label, tag, setting in runs or V3_RUNS:
+        recs = list(_records(tag).values())
+        n = max(len(recs), 1)
+        subs = [(r.get("submission") or {}).get("boxes", []) for r in recs]
+        ngt = [len(gt(r["dataset"], r["image_id"])[1]) for r in recs]
+        logs = [_tool_log(tag, r["dataset"], r["image_id"]) for r in recs]
+        cnt = {k: sum(c == k for r in recs for c in r.get("tool_calls", [])) for k in ("detect", "zoom", "show_boxes")}  # fmt: skip
+        wall = [r.get("wall_s", np.nan) for r in recs]
+        lines.append(
+            f"| {label} | `{setting}` | {len(recs)} ({sum(bool(r.get('audit_ok')) for r in recs)} / "
+            f"{sum(bool(r.get('submitted')) for r in recs)} / {sum(not s for s in subs)}) "
+            f"| {sum(len(r.get('errors') or []) for r in recs)} "
+            f"| {sum(map(len, subs)) / n:.1f} / {sum(ngt) / n:.1f} "
+            f"| {sum(cnt.values()) / n:.1f} ({', '.join(f'{v / n:.1f}' for v in cnt.values())}) "
+            f"| {sum(bool(t.get('error')) for lg in logs for t in lg)} "
+            f"| {np.mean([r.get('turns', np.nan) for r in recs]):.1f} "
+            f"| {sum(r.get('nudges', 0) for r in recs)} / {sum(bool(r.get('forced_submit')) for r in recs)} "
+            f"| {np.mean(wall):.0f}, {np.max(wall):.0f} "
+            f"| {np.mean([r['usage']['input_tokens'] for r in recs]):,.0f} "
+            f"| {np.mean([r['usage']['output_tokens'] for r in recs]):,.0f} |"
+        )  # fmt: skip
+    md(
+        "\n".join(lines)
+        + "\n\nPer image, mean over the run's images unless stated. *Failed model calls*: errors of "
+        "the chat API (an image with one is not recorded and is re-run; none here). *Tool errors*: "
+        "a tool call the tool refused (e.g. a zoom region outside the image), counted from the "
+        'tool logs. *Reminders*: turns without a tool call, answered with "Use the tools; finish '
+        'with submit.". Tokens: as reported by vLLM, summed over the turns of an image (each turn '
+        "re-sends the whole conversation). Source: `cache/rf100vl/agent_c/<tag>/records.jsonl` and "
+        "`transcripts/*.tools.jsonl`."
+    )
+
+
+def agent_pair(tag_a: str, tag_b: str, la: str, lb: str) -> None:
+    """Per image, what two runs on the same images submitted: boxes, true positives at IoU 0.5,
+    right box with the wrong class, and the classes used (``viz.match`` on all submitted boxes)."""
+    ra, rb = _records(tag_a), _records(tag_b)
+    lines = [
+        f"| image | GT boxes (classes) | {la}: boxes / TP / wrong cls | {lb}: boxes / TP / wrong cls "
+        f"| classes submitted ({la} → {lb}) |",
+        "|---|---|---|---|---|",
+    ]
+    for key in ra:
+        ds, iid = key.split("/", 1)
+        nm = names(ds, iid.split("/")[0])
+        gtb, gtl = gt(ds, iid)
+        cells, used = [], []
+        for r in (ra.get(key), rb.get(key)):
+            sub = (r or {}).get("submission") or {"boxes": [], "scores": [], "labels": []}
+            b, _s, lab = top(sub, 500)
+            st = match(b, lab, gtb, gtl, 0.5)
+            cells.append(f"{len(b)} / {st.count('tp')} / {st.count('cls')}")
+            used.append(", ".join(sorted({nm[x] for x in lab})) or "–")
+        gtc = ", ".join(sorted({nm[x] for x in gtl}))
+        ch = used[0] if used[0] == used[1] else f"{used[0]} → {used[1]}"
+        lines.append(
+            f"| `{ds[:28]}` `{iid}` | {len(gtl)} ({gtc}) | {cells[0]} | {cells[1]} | {ch} |"
+        )
+    md(
+        "\n".join(lines)
+        + "\n\nTP = submitted box of the right class at IoU ≥ 0.5 with a ground-truth box not yet "
+        "taken; *wrong cls* = IoU ≥ 0.5 with a ground-truth box of another class only. Computed "
+        "here from the cached submissions (`viz.match`), as in the image figures; the mAP is in the "
+        "tables above."
+    )
+
+
+def agent_example(ds: str, split: str, iid: str) -> None:
+    """The 1-shot example exactly as the v3 harness builds it for ``ds`` (``agent.run.make_session``
+    with ``shots=1``: one image of the 10-shot ``train`` split, labels drawn, and its text)."""
+    import shutil
+
+    from ovannot.rf100vl.agent.run import make_session, pick_example
+    from ovannot.rf100vl.agent.tools import Session
+
+    im, _anns = pick_example(ds)
+    sdir = make_session(ds, split, iid, "-", 12, shots=1)
+    try:
+        sess = Session(sdir)
+        b64, text = sess.example_b64(), sess.example_text()
+    finally:
+        shutil.rmtree(sdir, ignore_errors=True)
+    md(f"**1-shot example of `{ds}`**: `train/{im['id']}` (`{im['file_name']}`). Text given with "
+       f"it:\n\n```text\n{text}\n```")  # fmt: skip
+    _show_b64(b64, width=520)
+
+
+def agent_open_trace(tag: str, ds: str, iid: str, chars: int = 420) -> None:
+    """One open-loop (vLLM / Mistral API) agent run, turn by turn, from its transcript: the
+    model's text (first ``chars`` characters), its tool calls and the first line of each answer.
+    Images are not stored in the transcript (``<image>``)."""
+    f = CACHE / "agent_c" / tag / "transcripts" / f"{ds}__{iid.replace('/', '_')}.jsonl"
+    msgs = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    rec = _records(tag).get(f"{ds}/{iid}", {})
+    u = rec.get("usage", {})
+    lines = [
+        f"**`{tag}`** on `{ds}` `{iid}`: {rec.get('turns')} turns, {len(rec.get('tool_calls', []))} "
+        f"tool calls, {rec.get('wall_s')} s, {u.get('input_tokens', 0):,} input / "
+        f"{u.get('output_tokens', 0):,} output tokens.",
+        "",
+    ]
+    turn = 0
+    for m in msgs[2:]:  # after the system prompt and the first user message
+        if m["role"] == "assistant":
+            turn += 1
+            t = " ".join((m.get("content") or "").split())
+            t = (t[:chars] + "…") if len(t) > chars else t
+            calls = "; ".join(
+                f"`{c['function']['name']}` `{c['function'].get('arguments', '')[:200]}`"
+                for c in m.get("tool_calls") or []
+            )
+            lines.append(f"{turn}. *{t or '(no text)'}*  \n   → {calls or '(no tool call)'}")
+        elif m["role"] == "tool":
+            first = (m.get("content") or "").splitlines()
+            lines.append(f"   ← {first[0][:200] if first else ''}")
+        elif m["role"] == "user" and isinstance(m.get("content"), str):
+            lines.append(f'   (harness: "{m["content"]}")')
+    md("\n".join(lines))
+
+
+def agent_examples(lists: list[str]) -> None:
+    """The 1-shot example of each dataset of image lists (``configs/rf100vl/lists/<name>.json``),
+    as ``agent.run.pick_example`` chooses it: train image, boxes, classes shown / classes."""
+    from ovannot.rf100vl.agent.run import pick_example
+
+    lines = [
+        "| list | dataset | example (10-shot `train` split) | labelled boxes | classes shown / classes "
+        "| classes shown |",
+        "|---|---|---|---:|---|---|",
+    ]
+    for name in lists:
+        for ds in json.loads((common.LISTS / f"{name}.json").read_text()):
+            im, anns = pick_example(ds)
+            nm = names(ds, "train")
+            cid = coco(ds, "train")["_cat_index"]
+            shown = sorted({nm[cid[a["category_id"]]] for a in anns})
+            lines.append(
+                f"| {name} | `{ds}` | `train/{im['id']}` ({im['width']}×{im['height']}) "
+                f"| {len(anns)} | {len(shown)} / {len(nm)} | {', '.join(shown)} |"
+            )
+    md("\n".join(lines))

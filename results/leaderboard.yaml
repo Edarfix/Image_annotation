@@ -258,3 +258,32 @@ sections:
   - pipeline: p10_fusion:five
     method: '`five` (reference, 187 images)'
     result: M_mt2sonnet_five_mt2sonnet_all_test.json
+- title: 'Mini-test agent_test10 (1 test image of each of 10 non-dev datasets, 10 images), zero-shot: agent
+    v3 (short prompt)'
+  about: Ten images; one image moves the mean by up to 10 mAP, so only large gaps mean anything. The agent
+    and the fusions are scored on the same images. The 1-shot agent (few_shot) is in the next section. Dev
+    numbers (agent_dev10) are in REPORT_FULL §5.2.
+  rows:
+  - pipeline: p30_agent
+    method: Qwen3.5-122B agent v3, 0-shot (vLLM, SAM 3 / zoom / show_boxes tools)
+    result: p30_v3_q122_s0_agent_test10_all_test.json
+  - pipeline: p10_fusion:top_tight
+    method: '`top_tight` (zero-shot best on the full test; reference)'
+    result: p30_ref_top_tight_agent_test10_all_test.json
+  - pipeline: p10_fusion:all9
+    method: '`all9` (reference)'
+    result: p30_ref_all9_agent_test10_all_test.json
+  - pipeline: p10_fusion:five
+    method: '`five` (reference)'
+    result: p30_ref_five_agent_test10_all_test.json
+  - pipeline: p10_fusion:sam3
+    method: SAM 3 alone (reference)
+    result: p30_ref_sam3_agent_test10_all_test.json
+- title: 'Mini-test agent_test10 (same 10 images), few_shot (+ one labelled image of the 10-shot train split):
+    agent v3'
+  about: 'Not comparable with the zero-shot section above: the agent also sees one labelled train image of
+    the dataset. Same 10 images; one image moves the mean by up to 10 mAP.'
+  rows:
+  - pipeline: p30_agent
+    method: Qwen3.5-122B agent v3, 1-shot (vLLM, SAM 3 / zoom / show_boxes tools)
+    result: p30_v3_q122_s1_agent_test10_all_test.json

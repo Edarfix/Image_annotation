@@ -113,6 +113,26 @@ Differences under 3 mAP are inconclusive on mt2. The Sonnet rows cover 187 image
 | 8 | **Ours:** `five` (reference) | [`p10_fusion:five`](../pipelines/p10_fusion/) | **31.30** | 47.25 | 100 |  | [`M_mt2_five_mt2_all_test.json`](metrics/M_mt2_five_mt2_all_test.json) |
 | 9 | **Ours:** `five` (reference, 187 images) | [`p10_fusion:five`](../pipelines/p10_fusion/) | **30.93** | 46.23 | 92 |  | [`M_mt2sonnet_five_mt2sonnet_all_test.json`](metrics/M_mt2sonnet_five_mt2sonnet_all_test.json) |
 
+### Mini-test agent_test10 (1 test image of each of 10 non-dev datasets, 10 images), zero-shot: agent v3 (short prompt)
+
+Ten images; one image moves the mean by up to 10 mAP, so only large gaps mean anything. The agent and the fusions are scored on the same images. The 1-shot agent (few_shot) is in the next section. Dev numbers (agent_dev10) are in REPORT_FULL §5.2.
+
+| Rank | Method | Pipeline | mAP | AP50 | Datasets | GPU-s/img | Source |
+|---:|---|---|---:|---:|---:|---:|---|
+| 1 | **Ours:** `top_tight` (zero-shot best on the full test; reference) | [`p10_fusion:top_tight`](../pipelines/p10_fusion/) | **52.64** | 80.43 | 10 |  | [`p30_ref_top_tight_agent_test10_all_test.json`](metrics/p30_ref_top_tight_agent_test10_all_test.json) |
+| 2 | **Ours:** `all9` (reference) | [`p10_fusion:all9`](../pipelines/p10_fusion/) | **48.02** | 75.37 | 10 |  | [`p30_ref_all9_agent_test10_all_test.json`](metrics/p30_ref_all9_agent_test10_all_test.json) |
+| 3 | **Ours:** `five` (reference) | [`p10_fusion:five`](../pipelines/p10_fusion/) | **44.26** | 71.40 | 10 |  | [`p30_ref_five_agent_test10_all_test.json`](metrics/p30_ref_five_agent_test10_all_test.json) |
+| 4 | **Ours:** SAM 3 alone (reference) | [`p10_fusion:sam3`](../pipelines/p10_fusion/) | **32.88** | 52.16 | 10 |  | [`p30_ref_sam3_agent_test10_all_test.json`](metrics/p30_ref_sam3_agent_test10_all_test.json) |
+| 5 | **Ours:** Qwen3.5-122B agent v3, 0-shot (vLLM, SAM 3 / zoom / show_boxes tools) | [`p30_agent`](../pipelines/p30_agent/) | **31.77** | 60.00 | 10 |  | [`p30_v3_q122_s0_agent_test10_all_test.json`](metrics/p30_v3_q122_s0_agent_test10_all_test.json) |
+
+### Mini-test agent_test10 (same 10 images), few_shot (+ one labelled image of the 10-shot train split): agent v3
+
+Not comparable with the zero-shot section above: the agent also sees one labelled train image of the dataset. Same 10 images; one image moves the mean by up to 10 mAP.
+
+| Rank | Method | Pipeline | mAP | AP50 | Datasets | GPU-s/img | Source |
+|---:|---|---|---:|---:|---:|---:|---|
+| 1 | **Ours:** Qwen3.5-122B agent v3, 1-shot (vLLM, SAM 3 / zoom / show_boxes tools) | [`p30_agent`](../pipelines/p30_agent/) | **30.16** | 59.02 | 10 |  | [`p30_v3_q122_s1_agent_test10_all_test.json`](metrics/p30_v3_q122_s1_agent_test10_all_test.json) |
+
 _Fully supervised (full training sets, not a comparable setting): RF-DETR 57.7 (N) to 63.2 (2XL), SAM 3 full fine-tuning 61.6 ([RF-DETR](https://arxiv.org/abs/2511.09554)). There is no official RF100-VL leaderboard: [rf100-vl.org](https://rf100-vl.org) links to an [EvalAI challenge](https://eval.ai/web/challenges/challenge-page/2459/leaderboard) on the 20-dataset subset RF20-VL, not comparable. Pipelines measured on dev only, and test runs in progress, are in [REPORT_FULL.ipynb](REPORT_FULL.ipynb)._
 
 ## Task 1: classification with a "none" answer (ELEVATER open-set subset, dev)

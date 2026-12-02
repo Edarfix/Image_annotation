@@ -1,0 +1,79 @@
+{
+ "summary": {
+  "n_datasets": 10,
+  "mAP": 30.163366336633665,
+  "AP50": 59.01815181518151,
+  "mAP_heldout": 30.163366336633665,
+  "per_domain": {
+   "Aerial": 20.0,
+   "Document": 80.0,
+   "Flora/Fauna": 52.103960396039604,
+   "Industrial": 12.264851485148515,
+   "Lab Imaging": 29.999999999999993,
+   "Misc": 0.0,
+   "Sport": 32.49999999999999
+  }
+ },
+ "per_dataset": {
+  "sssod": {
+   "mAP": 0.19999999999999998,
+   "AP50": 0.9999999999999999,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "signatures": {
+   "mAP": 0.7999999999999999,
+   "AP50": 0.9999999999999999,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "bees": {
+   "mAP": 0.5210396039603961,
+   "AP50": 1.0,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "defect-detection": {
+   "mAP": 0.2452970297029703,
+   "AP50": 0.40181518151815176,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "screwdetectclassification": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "inbreast": {
+   "mAP": 0.5999999999999999,
+   "AP50": 0.9999999999999999,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "train": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "halo-infinite-angel-videogame": {
+   "mAP": 0.0,
+   "AP50": 0.0,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "bibdetection": {
+   "mAP": 0.29999999999999993,
+   "AP50": 0.9999999999999999,
+   "n_images": 1,
+   "missing_images": 0
+  },
+  "lacrosse-object-detection": {
+   "mAP": 0.3499999999999999,
+   "AP50": 0.49999999999999994,
+   "n_images": 1,
+   "missing_images": 0
+  }
+ }
+}

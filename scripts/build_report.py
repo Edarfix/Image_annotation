@@ -76,7 +76,147 @@ MT5_ROWS = """[
 NB: dict[str, list] = {}
 
 # ============================================================================ REPORT_FULL
-AGENT_V3_CELLS: list = [M("### 5.2 Simplified agent, 0-shot and 1-shot (2026-11-30)\n\n(pending)")]
+V3_DEV = """[
+    ("Qwen3.5-122B agent v3, 0-shot (`zero_shot`)", "p30_v3_q122_s0_agent_dev10_dev_valid"),
+    ("Qwen3.5-122B agent v3, 1-shot (`few_shot`: + 1 labelled train image)", "p30_v3_q122_s1_agent_dev10_dev_valid"),
+    ("SAM 3 alone (`zero_shot`)", "p30_ref_sam3_agent_dev10_dev_valid"),
+    ("`five` (`zero_shot`)", "p30_ref_five_agent_dev10_dev_valid"),
+    ("`all9` (`zero_shot`)", "p30_ref_all9_agent_dev10_dev_valid"),
+    ("`top_tight` (`zero_shot`)", "p30_ref_top_tight_agent_dev10_dev_valid"),
+]"""
+V3_TEST = V3_DEV.replace("agent_dev10_dev_valid", "agent_test10_all_test")
+
+AGENT_V3_CELLS: list = [
+    M("""
+### 5.2 Simplified agent, 0-shot and 1-shot (2026-11-30)
+
+**What it is.** Version 3 of the agent of §5.1, decided by the owner on 2026-11-30
+(`question.txt`): the same harness, the same four tools and the same SAM 3 server, a short system
+prompt (the owner's wording plus the scoring rules) and no candidates: like C1, the agent starts
+from the image and the class names, and its submission is scored as it is (no merge with a fusion;
+`question.txt` Q7). Two settings, which are **not comparable with each other**:
+- **0-shot** (`zero_shot`): the image and the class names.
+- **1-shot** (`few_shot`): also one labelled image of the dataset's official 10-shot `train` split,
+  sent first, with its boxes drawn and listed with their class (user prompt `user_v3_1shot.txt`).
+  The example is the train image that shows the most classes (ties: fewest boxes, then the lowest
+  id; `ovannot.rf100vl.agent.run.pick_example`), so that one image shows as many classes as
+  possible. It uses train labels only, never the image being annotated. The 10-shot split is
+  sparsely labelled (§10), so most examples show one or two boxes (table below).
+
+**Set-up.** Qwen3.5-122B-A10B served by vLLM (2 B200, tensor parallel 2) with OpenAI-style tool
+calling, driven by the open loop `ovannot.rf100vl.agent.openloop` (images returned by a tool go
+back in a user message; only the last two such messages are kept): temperature 0, thinking off,
+at most 8192 output tokens per turn, 12 tool calls before `submit`, 16 turns, 1200 s per image.
+Images: **agent dev10** = 2 `valid` images of each of the 5 dev datasets
+(`configs/rf100vl/lists/agent_dev10_valid.json`), **agent test10** = 1 mt2 test image of each of
+10 non-dev datasets, one per domain first, seeded (`agent_test10_test.json`). The prompts were
+written before any run and nothing was tuned on dev; the four runs went through one GPU job
+(job 190194, 2026-12-01 17:58–18:09, 2 GPUs, 11 min 48 s per `sacct`, plus the SAM 3 tool server
+on one GPU).
+"""),
+    C("""viz.agent_runs([("Qwen3.5-122B v3 0-shot, dev10", "v3_q122_s0_dev"),
+                ("Qwen3.5-122B v3 1-shot, dev10", "v3_q122_s1_dev"),
+                ("Qwen3.5-122B v3 0-shot, test10", "v3_q122_s0_test"),
+                ("Qwen3.5-122B v3 1-shot, test10", "v3_q122_s1_test")])"""),
+    M("""
+**Prompts, verbatim** (`configs/rf100vl/agent/prompts/`). The user text is filled with the image
+size, the number of classes, the class names as a JSON list and, for 1-shot, the example's size and
+boxes (`Session.example_text`).
+"""),
+    C("""for f in ["system_v3.md", "user_v3.txt", "user_v3_1shot.txt"]:
+    viz.prompt_file(f"configs/rf100vl/agent/prompts/{f}")"""),
+    M("""
+**The 1-shot example of each dataset** (read from the train annotations with the harness's own
+`pick_example`):
+"""),
+    C('viz.agent_examples(["agent_dev10_valid", "agent_test10_test"])'),
+    M("""
+**Results on dev first** (agent dev10: 10 images, 5 datasets), against four zero-shot pipelines on
+the same images. Results files written by `python -m ovannot.rf100vl.recipe p30_agent --split valid
+--group dev --store`. With 2 images per dataset and 5 datasets, one image moves the mean by up to
+10 mAP: AGENTS.md calls differences under 2 (mt5, 500 images) and 3 (mt2, 200 images) mAP noise,
+and these sets are 20 to 50 times smaller. The dev labels are also sparse (§10): SAM 3 alone
+scores above `five` here.
+"""),
+    C(f"""viz.table({V3_DEV}, domains=False, dist=False)
+viz.ds_table(list(viz.per_ds("p30_v3_q122_s0_agent_dev10_dev_valid")), {V3_DEV})"""),
+    M("""
+**Then the test** (agent test10: 10 images, 10 datasets, one image each, so the per-dataset column
+is the image's mAP). Both settings were run on dev before, with the same frozen prompts, so both
+are reported; 1-shot stays a `few_shot` row and is not ranked with the zero-shot ones.
+"""),
+    C(f"""viz.table({V3_TEST}, domains=False, dist=False)
+viz.ds_table(list(viz.per_ds("p30_v3_q122_s0_agent_test10_all_test")), {V3_TEST})"""),
+    M("""
+**What the runs did** (from the records and tool logs; zero model calls to compute):
+"""),
+    C("viz.agent_v3_stats()"),
+    M("""
+**What 1-shot changes, image by image** (all submitted boxes, matched at IoU 0.5):
+"""),
+    C("""viz.agent_pair("v3_q122_s0_dev", "v3_q122_s1_dev", "0-shot", "1-shot")
+viz.agent_pair("v3_q122_s0_test", "v3_q122_s1_test", "0-shot", "1-shot")"""),
+    M("""
+**What to conclude.**
+- **The agent is below every fusion on the same images**, in both settings: on test 31.77 (0-shot)
+  and 30.16 (1-shot) against 44.26 for `five` and 52.64 for `top_tight`; on dev 24.00 and 30.51
+  against 36.25 to 43.24. On test it is at the level of SAM 3 alone (32.88), the detector it calls
+  (inside the noise); on dev well below it.
+- **Every run is complete and none failed**: 10 / 10 images per run, audit ok, a submission for
+  each image, no failed model call, no empty submission. It submits more boxes than there are
+  ground-truth boxes; the losses are wrong classes and boxes on objects nobody labelled, not
+  missing submissions. Examples: on `halo-infinite-angel-videogame` the box is right but labelled
+  `friendly` against SAM 3's own `enemy` at 0.90 (below); on `screwdetectclassification` the two
+  `Philips Screw` are submitted as `Torx Screw` (0-shot) or `Pozidriv Screw` (1-shot); on
+  `ufba-425` (tooth numbers) it submits 23 and 32 numbered teeth on the two images, none with
+  the right number.
+- **1-shot vs 0-shot: no evidence of an effect.** Dev 24.00 → 30.51, test 31.77 → 30.16. The dev
+  gain is one image: on `into-the-vale` `valid/2` the deer becomes `Buck` instead of `Antlerless`
+  (the dataset goes from 25 to 100, worth +15 on the dev mean), while `apoce` drops from 30.0 to
+  7.6. And that one change does not come from the example, which shows a raccoon: the 1-shot run
+  happened to query SAM 3 with "buck" (0.98) and to zoom on the whole animal (traces below). At
+  temperature 0, any change in the first message changes the whole trajectory. On test, 8 of the
+  10 images get the same classes and the same true positives in both settings.
+- **Tool use.** The agent stops early on simple images (`detect`, `show_boxes`, `submit`) and uses
+  most of the budget on dense or coded ones (ufba-425, apoce, screws). The only tool errors are 6
+  zooms outside the image on one dev image (the same region asked 5 times). 1-shot uses fewer
+  calls (test 4.5 vs 5.3 per image) and fewer tokens; about 30k input tokens per test image, 11 to
+  14 s.
+"""),
+    M("""
+#### Example: right box, wrong class (`halo-infinite-angel-videogame`, `test/51`)
+
+Ground truth: one `enemy` and its `enemy-head`. The zero-shot pipelines put `enemy` first; the
+agent, in both settings, submits the same two boxes as `friendly` and `friendly-head`, so the image
+scores 0. The 0-shot trace shows why: it reads the yellow marker above the character as a sign of a
+friendly unit, then queries SAM 3 with "enemy", gets the same box at 0.90, notes the conflict and
+keeps its own reading. The 1-shot example (one `enemy` and one `friendly` drawn, below) did not
+change the answer.
+"""),
+    C("""viz.compare([("halo-infinite-angel-videogame", "test/51")],
+            ["SAM 3", "five", "best (28.21)", "Qwen v3 0-shot", "Qwen v3 1-shot"], show_labels=True,
+            label_len=14, col_w=3.2)
+viz.agent_open_trace("v3_q122_s0_test", "halo-infinite-angel-videogame", "test/51", chars=600)
+viz.agent_example("halo-infinite-angel-videogame", "test", "test/51")"""),
+    M("""
+#### Example: the one image that moves the dev mean (`into-the-vale`, `valid/2`)
+
+Ground truth: one `Buck`. Same box in both settings; 0-shot labels it `Antlerless`, 1-shot `Buck`.
+The example given to the 1-shot run shows a raccoon only:
+"""),
+    C("""viz.compare([("into-the-vale", "valid/2")], ["SAM 3", "five", "Qwen v3 0-shot dev", "Qwen v3 1-shot dev"],
+            show_labels=True, label_len=14, col_w=3.4)
+viz.agent_example("into-the-vale", "valid", "valid/2")
+viz.agent_open_trace("v3_q122_s0_dev", "into-the-vale", "valid/2", chars=500)
+viz.agent_open_trace("v3_q122_s1_dev", "into-the-vale", "valid/2", chars=500)"""),
+    M("""
+**Not run.** The owner's plan also listed Claude Opus 5.5 (Claude Code CLI), gpt-6.2-astra
+(Codex CLI, reasoning effort medium and high on dev, the better one on test), Mistral Large 4 and
+GLM 5.3 flash (Mistral API, caps $0.6 and $0.3 per run set) on the same 10 + 10 images, 0-shot and
+1-shot. None of these runs was made: no output, no number. Their commands are in
+[`recipe.yaml`](../pipelines/p30_agent/recipe.yaml) (`model_steps`).
+"""),
+]
 
 FULL_ROWS = """[
     ("SAM 3 (raw names)", "zs_sam3_all_test"), ("MM-GDINO-L (raw names)", "zs_mmgdino_l_all_test"),
@@ -121,6 +261,7 @@ the precision counts as 0 beyond it.
 **mAP@[.50:.95]** (the number of this report) = the mean of AP over the 10 thresholds t = 0.50,
 0.55, …, 0.95 and over the classes. AP50 uses t = 0.50 only. A box at IoU 0.8 with its object is a
 true positive for 7 of the 10 thresholds: the metric rewards tight boxes as much as found objects.
+How the AP of each pipeline changes with the threshold, from t = 0.05 to 0.95, is plotted in §2.5.
 
 **One image vs. the dataset.** The tables below score each example image alone, with the same
 frozen code (`ovannot.eval.detection.coco_map`). Two differences with the reported numbers:
@@ -429,7 +570,8 @@ scored, §1.2 how the boxes of several sources are fused (WBF), §1.3 walks thro
 5. **Agents add little over a one-call fusion.** A GPT-5.6 agent with SAM 3 tools reviewing
    `five`'s candidates scores 39.6 on the 200-image mini-test, against 37.3 for the fusion: inside
    the noise, for about 100k tokens per image. A simplified agent (short prompt, 0-shot and
-   1-shot, five models, 10 dev + 10 test images) is in §5.2.
+   1-shot, 10 dev + 10 test images; so far run with Qwen3.5-122B only) stays at the level of SAM 3
+   alone and below every fusion on the same images (§5.2).
 """),
     C("""viz.table([("best published zero-shot: MM-GDINO-L, our reproduction", "zs_mmgdino_l_all_test"),
            ("efficient: sam3_mx", "zs_sam3_mx_all_test"), ("five", "zs_five_all_test"),
@@ -886,6 +1028,46 @@ value is in judging candidates, not in tool use. Cost: about $0.02 per image for
     C("""im = ("deepfruits", "test/10")
 viz.agent_trace("GPT C2", *im)
 viz.compare([im, ("aquarium-combined", "test/61")], ["five", "GPT C1", "GPT C2", "Sonnet C1"])"""),
+    M("""
+#### One agent run in full: GPT-5.6 C2 on example 4 (`aircraft-turnaround-dataset`, `test/6`)
+
+Everything the model received and did, in order, with nothing summarised: the first message (the
+user text with the 40 candidates of `five`, and the two attached images), then each tool call with
+its arguments and its full answer. For `zoom`, the left panel shows where the region lies on the
+image and the right panel the crop exactly as the model received it (decoded from the transcript);
+`detect` answers are text only (the list of boxes, collapsed below each call). Ground truth of this
+image: 4 `Aircraft` and 3 `Connected Pushback Tug` (§1.3, example 4).
+"""),
+    C("""viz.agent_full_trace("c2_gpt_mt2", "aircraft-turnaround-dataset", "test/6",
+                     "configs/rf100vl/agent/prompts/user_c2_v1.txt")"""),
+    M("""
+**The result**: the agent's submission merged with `five`'s other boxes (§5.1, `GPT C2`), against
+`five` alone; top-N boxes, colours as everywhere in this report.
+"""),
+    C("""viz.compare([("aircraft-turnaround-dataset", "test/6")], ["five", "GPT C2"], show_labels=True,
+            label_len=22, ncols=3, col_w=5.0, max_side=1000)"""),
+    M("""
+**What to look at.**
+- The first `detect` uses the agent's own phrases ("airport pushback tug", "airport cargo
+  loading vehicle", …), not the class names. "airport pushback tug" finds nothing above 0.22,
+  while "airport cargo loading vehicle" and "airport catering truck" put boxes at 0.91 and 0.88
+  on the tug under the left aircraft: the detector cannot tell these ground vehicles apart either.
+- The five zooms cover the three aircraft groups, then the vehicles under them. Where the
+  candidates give one object several labels, the agent picks one: the tug under the left aircraft
+  is listed three times (`p4` `Cargo Loading Equipment` 0.40, `p6` `Connected Catering Truck` 0.35,
+  `p9` `Connected Pushback Tug` 0.26); it submits `p9` at 0.96 (a true positive, IoU 0.90) and
+  leaves the other two out (the merge keeps them × 0.3). It also raises `p35`, the right-hand tug,
+  from 0.08 to 0.62 (IoU 0.73).
+- The middle tug (between the two right aircraft) is missed: the zoom of step 5 covers it and the
+  regional `detect` of step 6 runs on it, but the agent submits the box `3.8` there as
+  `Cargo Loading Equipment` at 0.2 (IoU 0.31 with the tug).
+- Two confident false positives come from the agent's own scores: `p11`, a vehicle under the
+  right-hand aircraft where nothing is annotated, raised from 0.23 to 0.78 as
+  `Cargo Loading Equipment`; and `p33`, a fragment of the far-left aircraft (IoU 0.27), raised from
+  0.08 to 0.76 as `Aircraft`.
+- Cost of this image: 8 tool calls, 64 s, 74,526 input tokens (65,152 of them cached: each step of
+  the model re-reads the whole conversation, images included) and 3,046 output tokens.
+"""),
     *AGENT_V3_CELLS,
     M("""
 ## 6. Training on labels: distilled student and 10-shot — [`p20_finetune`](../pipelines/p20_finetune/)
@@ -932,7 +1114,7 @@ protocol (`ovannot.rf100vl.analysis`, CPU):
 2. **Box extent / annotation conventions.** AP50 35.1 vs mAP 21.6. In 19 datasets the top boxes
    are more than twice the ground-truth size (whole car instead of the logo, bee instead of the
    mite); those datasets average 9.3 mAP vs 24.4. Zero-shot, a model cannot know the convention;
-   this is what 10-shot fixes most.
+   this is what 10-shot fixes most. AP against the IoU threshold, per pipeline: §2.5.
 3. **Naming.** Class AP of `five` by name type, zero-shot → 10-shot: numeric / code names (`L1-L2`,
    tooth numbers) **0.2** → 26.3; sibling names (`Ally Knight` / `Enemy Knight`) 9.7 → 40.6; other
    word names 19.9 → 38.4.
