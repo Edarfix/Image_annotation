@@ -20,7 +20,14 @@ from pathlib import Path
 from ovannot.core.coco_io import load_coco
 from ovannot.eval.detection import coco_map, restrict_coco
 from ovannot.paths import data_root
-from ovannot.rf100vl.common import METRICS, cache_dir, domains, group, read_predictions
+from ovannot.rf100vl.common import (
+    METRICS,
+    cache_dir,
+    dataset_list,
+    domains,
+    group,
+    read_predictions,
+)
 
 
 def score_dataset(
@@ -93,7 +100,7 @@ def summarise(per_dataset: dict[str, dict]) -> dict:
     dev = set(group("dev"))
     by_dom = defaultdict(list)
     for d, m in per_dataset.items():
-        by_dom[dom[d]].append(m["mAP"])
+        by_dom[dom.get(d, "Custom")].append(m["mAP"])  # a dataset outside RF100-VL: "Custom"
 
     def mean(xs: list[float]) -> float:
         return 100 * sum(xs) / len(xs) if xs else float("nan")
@@ -149,7 +156,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--pred", required=True, type=cache_dir)
     p.add_argument("--split", default="test")
-    p.add_argument("--group", default="all")
+    p.add_argument("--group", default="all", help="all, dev, or a,b,c (dataset names)")
     p.add_argument("--name", default=None)
     p.add_argument("--parity", default="all", choices=["all", "odd", "even"])
     p.add_argument("--out", type=Path, default=METRICS)
@@ -166,7 +173,7 @@ def main() -> None:
     args = p.parse_args()
     subset = json.loads(args.images.read_text()) if args.images else None
     per_dataset = evaluate_dir(
-        args.pred, args.split, group(args.group), subset, args.parity, args.only_predicted
+        args.pred, args.split, dataset_list(args.group), subset, args.parity, args.only_predicted
     )
     summary = summarise(per_dataset)
     name = args.name or args.pred.name

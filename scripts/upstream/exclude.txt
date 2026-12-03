@@ -1,0 +1,19 @@
+# Paths (git pathspecs, one per line) left out of the GitLab export (scripts/upstream/export.sh).
+# Default = the internal working files; everything else (code, configs, pipelines, results,
+# report, papers list, tests) is exported. Edit, then re-run the export.
+#
+# Proprietary data never reaches git in the first place (*_private/ is git-ignored; checked
+# 2026-12-03: no _private path and no key or token anywhere in the history).
+
+# Internal working files: lab notebook, open questions, agent rules tied to this cluster account
+improvement.txt
+question.txt
+AGENTS.md
+
+# Cost and token logs of the API / subscription calls
+results/usage/
+
+# Optional, uncomment to export a lighter repository (about 30 MB of the 42 MB):
+# results/REPORT_FULL.ipynb
+# results/notebooks/
+# results/analysis/
