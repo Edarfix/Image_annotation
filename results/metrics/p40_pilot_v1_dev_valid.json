@@ -1,0 +1,33 @@
+{
+ "summary": {
+  "n_datasets": 3,
+  "mAP": 39.91394099556293,
+  "AP50": 52.88823468384698,
+  "mAP_heldout": NaN,
+  "per_domain": {
+   "Document": 11.496821635938135,
+   "Flora/Fauna": 62.285204616669375,
+   "Industrial": 45.9597967340813
+  }
+ },
+ "per_dataset": {
+  "2024-frc": {
+   "mAP": 0.45959796734081304,
+   "AP50": 0.5735869461671126,
+   "n_images": 89,
+   "missing_images": 0
+  },
+  "into-the-vale": {
+   "mAP": 0.6228520461666938,
+   "AP50": 0.7979699778136975,
+   "n_images": 51,
+   "missing_images": 0
+  },
+  "paper-parts": {
+   "mAP": 0.11496821635938136,
+   "AP50": 0.21509011653459922,
+   "n_images": 175,
+   "missing_images": 0
+  }
+ }
+}

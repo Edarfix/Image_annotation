@@ -1,289 +1,439 @@
 _doc: 'Spec of results/leaderboard.md, rendered by scripts/make_leaderboard.py (never edit the .md). ''published'':
-  numbers read in the papers (sources given). Our rows name a results JSON in results/metrics/ (written
-  by ovannot.rf100vl.evaluate); mAP, AP50 and held-out mAP are read from it, the cost from results/metrics/efficiency.json.
-  A section never mixes evaluation sets.'
-context: 'Fully supervised (full training sets, not a comparable setting): RF-DETR 57.7 (N) to 63.2 (2XL),
-  SAM 3 full fine-tuning 61.6 ([RF-DETR](https://arxiv.org/abs/2511.09554)). There is no official RF100-VL
-  leaderboard: [rf100-vl.org](https://rf100-vl.org) links to an [EvalAI challenge](https://eval.ai/web/challenges/challenge-page/2459/leaderboard)
-  on the 20-dataset subset RF20-VL, not comparable. Pipelines measured on dev only, and test runs in progress,
-  are in [REPORT_FULL.ipynb](REPORT_FULL.ipynb).'
+  numbers read in the papers (sources given). Our rows name a results JSON in results/metrics/ (written by ovannot.rf100vl.evaluate);
+  mAP, AP50 and held-out mAP are read from it, the cost from results/metrics/efficiency.json. A section never mixes
+  evaluation sets. Inside a section, one table per setting (`settings` below); a row whose pipeline names a p10_fusion
+  variant must carry that variant''s setting (checked by make_leaderboard.py).'
+settings:
+  zero_shot: image + the dataset's verbatim class names only (the setting of the published zero-shot numbers).
+  zero_shot_llm_names: 'zero-shot, but an LLM first rewrites the class names from the names alone (owner decision
+    2026-12-02: a separate setting, not comparable with strict zero-shot).'
+  few_shot: 'also the labelled 10-shot `train` split of each dataset (the agents'' 1-shot: one labelled train image).'
+  few_shot_llm_names: '10-shot, fused with a pipeline that uses LLM-rewritten names (`five`): a separate setting.'
+  distilled_llm_names: the unlabelled `train` images (pseudo-labels from `five`, which uses LLM-rewritten names),
+    never their labels.
+context: 'Fully supervised (full training sets, not a comparable setting): RF-DETR 57.7 (N) to 63.2 (2XL), SAM 3
+  full fine-tuning 61.6 ([RF-DETR](https://arxiv.org/abs/2511.09554)). There is no official RF100-VL leaderboard:
+  [rf100-vl.org](https://rf100-vl.org) links to an [EvalAI challenge](https://eval.ai/web/challenges/challenge-page/2459/leaderboard)
+  on the 20-dataset subset RF20-VL, not comparable. Pipelines measured on dev only, and test runs in progress, are
+  in [REPORT_FULL.ipynb](REPORT_FULL.ipynb).'
 sections:
-- title: RF100-VL full test, zero-shot (class names only)
-  about: 100 datasets, 14,446 test images, official protocol (COCO mAP, maxDets 500), mean over datasets.
-    Ranked with the published numbers.
+- title: RF100-VL full test (100 datasets, 14,446 images)
+  about: Official protocol (COCO mAP@[.50:.95], maxDets 500), mean over datasets. Published numbers are ranked in
+    the table of their setting.
   published:
   - method: MM-Grounding-DINO-L
     mAP: 15.7
-    source: '[RF100-VL paper](https://arxiv.org/abs/2505.20612); [FT-FSOD](https://arxiv.org/abs/2603.28182)
-      Tab. 3'
+    source: '[RF100-VL paper](https://arxiv.org/abs/2505.20612); [FT-FSOD](https://arxiv.org/abs/2603.28182) Tab.
+      3'
+    setting: zero_shot
+    note: 'the sources name this 15.7 baseline differently (MM-Grounding-DINO-L, GroundingDINO, gDino-T); identity
+      not settled. Our MM-GDINO-L run: 15.86'
   - method: SAM 3
     mAP: 15.2
     note: 14.3 in FT-FSOD's run
     source: SAM 3 paper; FT-FSOD Tab. 3
+    setting: zero_shot
   - method: Gemini 2.5 Pro
     mAP: 13.3
     note: 11.6 in the RF100-VL paper
     source: Roboflow blog; RF100-VL paper
+    setting: zero_shot
   - method: Detic (Swin-L)
     mAP: 9.5
     source: FT-FSOD Tab. 3
+    setting: zero_shot
   - method: Qwen2.5-VL-72B
     mAP: 5.6
     source: RF100-VL paper
-  rows:
-  - pipeline: p10_fusion:top_tight
-    method: 'Zero-shot best: `five` re-scored by the Qwen3.5-122B crop verifier + Qwen3.5-122B, Mistral
-      L4 and GLM 5.3 boxes tightened by SAM 3 (images sent to the Mistral API)'
-    result: zs_five_q122_4way_tight_all_test.json
-  - pipeline: p10_fusion:five_4way_tight
-    method: '`five` + Qwen3.5-122B, Mistral L4 and GLM 5.3 boxes tightened by SAM 3, WBF 5:1:1:1 (API)'
-    result: zs_five_4way_tight_all_test.json
-  - pipeline: p10_fusion:all9
-    method: 'All nine full-test sources (5 detector sources + 4 MLLMs), equal weights = dev-tuned (API)'
-    result: zs_all9_all_test.json
-  - pipeline: p10_fusion:mmgdino_l_mx
-    method: MM-GDINO-L with LLM-rewritten class names, alone
-    result: zs_mmgdino_l_mx_all_test.json
-  - pipeline: p10_fusion:mllm_ml4_tight
-    method: Mistral Large 4 v2 alone, boxes tightened by SAM 3 (API)
-    result: zs_mllm_ml4v2_tight_all_test.json
-  - pipeline: p10_fusion:top
-    method: '`five` re-scored by the Qwen3.5-122B crop verifier + Qwen3.5-122B, Mistral L4 and GLM 5.3
-      boxes (images sent to the Mistral API)'
-    result: zs_top_q122_4way_all_test.json
-  - pipeline: p10_fusion:five_4way
-    method: '`five` + Qwen3.5-122B + Mistral L4 + GLM 5.3 boxes, WBF 5:1:1:1 (API)'
-    result: zs_five_q122_ml4v2_glmv2_all_test.json
-  - pipeline: p10_fusion:five_q122_ml4
-    method: '`five` + Qwen3.5-122B + Mistral L4 boxes, WBF 5:1:1 (API)'
-    result: zs_five_q122_ml4v2_all_test.json
-  - pipeline: p10_fusion:five_ml4
-    method: '`five` + Mistral L4 boxes, WBF 5:1 (API)'
-    result: zs_five_mllmml4v2_all_test.json
-  - pipeline: p10_fusion:top_q122
-    method: '`five` re-scored by the Qwen3.5-122B verifier + Qwen3.5-122B boxes (open models only)'
-    result: zs_top_q122_mllm_q122_all_test.json
-  - pipeline: p10_fusion:five_q122
-    method: '`five` + Qwen3.5-122B boxes, WBF 5:1 (open models only)'
-    result: zs_five_mllmq122_all_test.json
-  - pipeline: p10_fusion:five_judged
-    method: '`five` re-scored by the Qwen3.5-122B crop verifier'
-    result: zs_top_q122_all_test.json
-  - pipeline: p10_fusion:eff3_q9
-    method: '`eff3` + Qwen3.5-9B boxes, WBF 5:1 (efficient)'
-    result: zs_eff3_mllmq9_all_test.json
-  - pipeline: p10_fusion:five
-    method: '`five`: WBF of 5 detector sources'
-    result: zs_five_all_test.json
-  - pipeline: p10_fusion:eff3
-    method: '`eff3`: WBF of 3 detector sources (efficient)'
-    result: zs_eff3_all_test.json
-  - pipeline: p10_fusion:sam3_mx
-    method: '`sam3_mx`: SAM 3 with LLM-expanded names (efficient, one detector)'
-    result: zs_sam3_mx_all_test.json
-  - pipeline: p10_fusion:mllm_q122_tight
-    method: Qwen3.5-122B alone + SAM 3 box tightening
-    result: A/A_tight_mllm_q122_all_test.json
-  - pipeline: p10_fusion:mllm_ml4
-    method: Mistral Large 4 alone, prompt v2 (API, one call per image)
-    result: zs_mllm_ml4v2_all_test.json
-  - pipeline: p10_fusion:mmgdino_l
-    method: MM-GDINO-L, raw names (reproduction)
-    result: zs_mmgdino_l_all_test.json
-  - pipeline: p10_fusion:sam3
-    method: SAM 3, raw names (reproduction)
-    result: zs_sam3_all_test.json
-  - pipeline: p10_fusion:mllm_q122
-    method: Qwen3.5-122B alone (one call per image)
-    result: zs_mllm_q122_all_test.json
-  - pipeline: p10_fusion:mmgdino_b
-    method: MM-GDINO-B, raw names
-    result: zs_mmgdino_b_all_test.json
-  - pipeline: p10_fusion:mllm_glm
-    method: GLM 5.3 flash alone, prompt v2 (API)
-    result: zs_mllm_glmv2_all_test.json
-  - pipeline: p10_fusion:mllm_q9
-    method: Qwen3.5-9B alone (one call per image)
-    result: zs_mllm_q9_all_test.json
-- title: RF100-VL full test, 10-shot (class names + 10 labelled images per class)
-  about: Same test images and protocol. Ranked with the published numbers.
-  published:
+    setting: zero_shot
   - method: FT-FSOD (MM-GDINO-L, progressive fine-tuning + hybrid ensemble decoder)
     mAP: 41.9
     source: '[FT-FSOD](https://arxiv.org/abs/2603.28182) Tab. 3'
+    setting: few_shot
   - method: SAM 3 fine-tuned
     mAP: 36.5
     note: 35.7 in FT-FSOD's run
     source: SAM 3 paper; FT-FSOD Tab. 3
+    setting: few_shot
   - method: MM-Grounding-DINO-L fine-tuned
     mAP: 33.6
     source: FT-FSOD Tab. 3
+    setting: few_shot
   - method: Detic (Swin-L) fine-tuned
     mAP: 22.8
     source: FT-FSOD Tab. 3
+    setting: few_shot
   rows:
-  - pipeline: p10_fusion:fs_top
-    method: 'Few-shot top: WBF ft-MM-GDINO-B + ft-MM-GDINO-L + zero-shot `five`, 2:2:1'
-    result: fs_bl_five_all_test.json
+  - pipeline: p10_fusion:zs_best
+    setting: zero_shot
+    method: 'Zero-shot best (verbatim names): SAM 3 + MM-GDINO-L fusion (weight 5) + Qwen3.5-122B, Mistral L4 and
+      GLM 5.3 boxes tightened by SAM 3 (images sent to the Mistral API)'
+    result: zs_best_all_test.json
+  - pipeline: p10_fusion:zs_det3
+    setting: zero_shot
+    method: 'Strict zero-shot detector fusion: SAM 3 + MM-GDINO-L + MM-GDINO-B, verbatim names, WBF'
+    result: zs_det3_all_test.json
+  - pipeline: p10_fusion:zs_eff
+    setting: zero_shot
+    method: 'Zero-shot efficient (0.25 GPU-s/img): SAM 3 + YOLOE-11-L fusion + Qwen3.5-9B boxes'
+    result: zs_eff_all_test.json
+  - pipeline: p10_fusion:mllm_ml4_tight
+    setting: zero_shot
+    method: Mistral Large 4 v2 alone, boxes tightened by SAM 3 (API)
+    result: zs_mllm_ml4v2_tight_all_test.json
+  - pipeline: p10_fusion:mllm_q122_tight
+    setting: zero_shot
+    method: Qwen3.5-122B alone + SAM 3 box tightening
+    result: A/A_tight_mllm_q122_all_test.json
+  - pipeline: p10_fusion:mllm_ml4
+    setting: zero_shot
+    method: Mistral Large 4 alone, prompt v2 (API, one call per image)
+    result: zs_mllm_ml4v2_all_test.json
+  - pipeline: p10_fusion:mmgdino_l
+    setting: zero_shot
+    method: MM-GDINO-L, raw names (reproduction)
+    result: zs_mmgdino_l_all_test.json
+  - pipeline: p10_fusion:sam3
+    setting: zero_shot
+    method: SAM 3, raw names (reproduction)
+    result: zs_sam3_all_test.json
+  - pipeline: p10_fusion:mllm_q122
+    setting: zero_shot
+    method: Qwen3.5-122B alone (one call per image)
+    result: zs_mllm_q122_all_test.json
+  - pipeline: p10_fusion:mmgdino_b
+    setting: zero_shot
+    method: MM-GDINO-B, raw names
+    result: zs_mmgdino_b_all_test.json
+  - pipeline: p10_fusion:mllm_glm
+    setting: zero_shot
+    method: GLM 5.3 flash alone, prompt v2 (API)
+    result: zs_mllm_glmv2_all_test.json
+  - pipeline: p10_fusion:mllm_q9
+    setting: zero_shot
+    method: Qwen3.5-9B alone (one call per image)
+    result: zs_mllm_q9_all_test.json
+  - pipeline: p10_fusion:yoloe
+    setting: zero_shot
+    method: YOLOE-11-L alone (verbatim names, conf 0.001, 640 px)
+    result: yoloe/yoloe_11l_all_test.json
+  - pipeline: p10_fusion:top_tight
+    setting: zero_shot_llm_names
+    method: 'Best with LLM-rewritten names (`top_tight`): `five` re-scored by the Qwen3.5-122B crop verifier + Qwen3.5-122B,
+      Mistral L4 and GLM 5.3 boxes tightened by SAM 3 (images sent to the Mistral API)'
+    result: zs_five_q122_4way_tight_all_test.json
+  - pipeline: p10_fusion:five_4way_tight
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B, Mistral L4 and GLM 5.3 boxes tightened by SAM 3, WBF 5:1:1:1 (API)'
+    result: zs_five_4way_tight_all_test.json
+  - pipeline: p10_fusion:all9
+    setting: zero_shot_llm_names
+    method: All nine full-test sources (5 detector sources + 4 MLLMs), equal weights = dev-tuned (API)
+    result: zs_all9_all_test.json
+  - pipeline: p10_fusion:top
+    setting: zero_shot_llm_names
+    method: '`five` re-scored by the Qwen3.5-122B crop verifier + Qwen3.5-122B, Mistral L4 and GLM 5.3 boxes (images
+      sent to the Mistral API)'
+    result: zs_top_q122_4way_all_test.json
+  - pipeline: p10_fusion:five_4way
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B + Mistral L4 + GLM 5.3 boxes, WBF 5:1:1:1 (API)'
+    result: zs_five_q122_ml4v2_glmv2_all_test.json
+  - pipeline: p10_fusion:five_q122_ml4
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B + Mistral L4 boxes, WBF 5:1:1 (API)'
+    result: zs_five_q122_ml4v2_all_test.json
+  - pipeline: p10_fusion:five_ml4
+    setting: zero_shot_llm_names
+    method: '`five` + Mistral L4 boxes, WBF 5:1 (API)'
+    result: zs_five_mllmml4v2_all_test.json
+  - pipeline: p10_fusion:top_q122
+    setting: zero_shot_llm_names
+    method: '`five` re-scored by the Qwen3.5-122B verifier + Qwen3.5-122B boxes (open models only)'
+    result: zs_top_q122_mllm_q122_all_test.json
+  - pipeline: p10_fusion:five_q122
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B boxes, WBF 5:1 (open models only)'
+    result: zs_five_mllmq122_all_test.json
+  - pipeline: p10_fusion:five_judged
+    setting: zero_shot_llm_names
+    method: '`five` re-scored by the Qwen3.5-122B crop verifier'
+    result: zs_top_q122_all_test.json
+  - pipeline: p10_fusion:eff3_q9
+    setting: zero_shot_llm_names
+    method: '`eff3` + Qwen3.5-9B boxes, WBF 5:1 (efficient)'
+    result: zs_eff3_mllmq9_all_test.json
+  - pipeline: p10_fusion:five
+    setting: zero_shot_llm_names
+    method: '`five`: WBF of 5 detector sources'
+    result: zs_five_all_test.json
+  - pipeline: p10_fusion:eff3
+    setting: zero_shot_llm_names
+    method: '`eff3`: WBF of 3 detector sources (efficient)'
+    result: zs_eff3_all_test.json
+  - pipeline: p10_fusion:zsl_eff
+    setting: zero_shot_llm_names
+    method: 'Efficient with LLM names (0.27 GPU-s/img): SAM 3 queried with LLM-rewritten names + Qwen3.5-9B boxes'
+    result: zsl_eff_all_test.json
+  - pipeline: p10_fusion:sam3_mx
+    setting: zero_shot_llm_names
+    method: '`sam3_mx`: SAM 3 with LLM-expanded names (efficient, one detector)'
+    result: zs_sam3_mx_all_test.json
+  - pipeline: p10_fusion:mmgdino_l_mx
+    setting: zero_shot_llm_names
+    method: MM-GDINO-L with LLM-rewritten class names, alone
+    result: zs_mmgdino_l_mx_all_test.json
   - pipeline: p10_fusion:fs_bl
+    setting: few_shot
     method: WBF ft-MM-GDINO-B + ft-MM-GDINO-L
     result: fs_bl_0.7_all_test.json
-  - pipeline: p10_fusion:fs_eff
-    method: 'Few-shot efficient: WBF ft-MM-GDINO-B + zero-shot `eff3`, 4:1'
-    result: fs_b_eff3_4_all_test.json
   - pipeline: p10_fusion:ft_l
+    setting: few_shot
     method: ft-MM-GDINO-L (per-dataset fine-tuning)
     result: fs_ft_l_v2_all_test.json
   - pipeline: p10_fusion:ft_b
+    setting: few_shot
     method: ft-MM-GDINO-B
     result: fs_ft_b_v2_all_test.json
-- title: RF100-VL full test, zero-shot + unlabelled train images (separate setting)
-  about: The `train` images are used, never their labels. Not comparable with the two tables above.
-  rows:
+  - pipeline: p10_fusion:fs_top
+    setting: few_shot_llm_names
+    method: 'Few-shot top: WBF ft-MM-GDINO-B + ft-MM-GDINO-L + zero-shot `five`, 2:2:1'
+    result: fs_bl_five_all_test.json
+  - pipeline: p10_fusion:fs_eff
+    setting: few_shot_llm_names
+    method: 'Few-shot efficient: WBF ft-MM-GDINO-B + zero-shot `eff3`, 4:1'
+    result: fs_b_eff3_4_all_test.json
   - pipeline: p10_fusion:distilled
+    setting: distilled_llm_names
     method: MM-GDINO-B distilled from `five` + Qwen3.5-122B pseudo-labels (τ 0.3)
     result: zs_distill5q_t0.3_all_test.json
-- title: 'Mini-test mt5 (5 test images per dataset, 500 images), zero-shot: frontier MLLMs'
-  about: 'Used for pipelines too costly for the full test (subscription models). Mini-test mAP is inflated
-    (+4.7 to +7.5 on mt5) and never comparable with full-test or published numbers; it ranks pipelines
-    like the full test (Spearman 0.98). Differences under 2 mAP are inconclusive. Opus rows cover 463
-    images (95 datasets): compare them with the `five` row of the same images.'
+- title: Mini-test mt5 (5 test images per dataset, 500 images, 100 datasets)
+  about: 'Used for pipelines too costly for the full test (subscription models). Mini-test mAP is inflated (+4.7
+    to +7.5 on mt5: classes absent from the few images drop out) and is never compared with full-test or published
+    numbers; it ranks pipelines like the full test (Spearman 0.98). Differences under 2 mAP are inconclusive.'
   rows:
-  - pipeline: p10_fusion:all12
-    method: All twelve sources (the nine + Claude Sonnet 5.5 v2, GPT-5.6, Qwen3-VL-30B), equal weights
-    result: zs_all12_mt5_all_test.json
-  - pipeline: p10_fusion:all9
-    method: All nine full-test sources, equal weights (API)
-    result: zs_all9_mt5_all_test.json
-  - pipeline: p10_fusion:five_sonnet_ml4
-    method: '`five` + Claude Sonnet 5.5 v2 + Mistral L4 boxes, WBF 5:5:1'
-    result: B/B2_five_sonnetv2_ml4_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + Claude Opus 5.5 boxes, W 5 (463 images)'
-    result: B/five+B_opus_w5_B_opus_done_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + Claude Sonnet 5.5 boxes, W 5'
-    result: B/five+B_sonnet_w5_mt5_all_test.json
-  - pipeline: p10_fusion:top
-    method: Zero-shot top (full-test best), same images
-    result: zs_top_q122_4way_mt5_all_test.json
-  - pipeline: p10_fusion:five_4way
-    method: '`five` + Qwen3.5-122B + Mistral L4 + GLM 5.3 boxes'
-    result: zs_five_q122_ml4v2_glmv2_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + Mistral Large 4 boxes, W 1'
-    result: B/five+B_ml4_w1_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: Claude Opus 5.5 alone (463 images)
-    result: B/B_opus_B_opus_done_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + Qwen3.5-122B boxes, W 1'
-    result: B/five+q122_w1_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + GPT-5.6 boxes, W 1'
-    result: B/five+B_gpt_w1_mt5_all_test.json
   - pipeline: p10_fusion:mllm_sonnet
+    setting: zero_shot
     method: Claude Sonnet 5.5 alone, prompt v2
     result: B/B2_sonnet_v2_mt5_all_test.json
   - pipeline: p10_fusion
-    method: '`five` + GLM 5.3 flash boxes, W 1'
-    result: B/five+B_glmf_w1_mt5_all_test.json
-  - pipeline: p10_fusion
+    setting: zero_shot
     method: Claude Sonnet 5.5 alone
     result: B/B_sonnet_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + Qwen3-VL-30B boxes, W 1'
-    result: B/five+B_q3vl30_w1_mt5_all_test.json
-  - pipeline: p10_fusion
-    method: '`five` + Qwen3.5-9B boxes, W 1'
-    result: B/five+q9_w1_mt5_all_test.json
-  - pipeline: p10_fusion:five
-    method: '`five` (reference, 500 images)'
-    result: B/B_ref_five_mt5_all_test.json
-  - pipeline: p10_fusion:five
-    method: '`five` (reference, the 463 Opus images)'
-    result: B/B_ref_five_B_opus_done_mt5_all_test.json
   - pipeline: p10_fusion:mllm_ml4
+    setting: zero_shot
     method: Mistral Large 4 alone, prompt v2
     result: zs_mllm_ml4v2_mt5_all_test.json
   - pipeline: p10_fusion
+    setting: zero_shot
     method: Mistral Large 4 alone, prompt v1
     result: B/B_ml4_mt5_all_test.json
   - pipeline: p10_fusion:mllm_q122
+    setting: zero_shot
     method: Qwen3.5-122B alone
     result: B/q122_mt5_all_test.json
   - pipeline: p10_fusion:mllm_gpt
+    setting: zero_shot
     method: GPT-5.6 alone
     result: B/B_gpt_mt5_all_test.json
   - pipeline: p10_fusion:sam3
+    setting: zero_shot
     method: SAM 3 (reference)
     result: B/B_ref_sam3_mt5_all_test.json
   - pipeline: p10_fusion:mllm_q3vl30
+    setting: zero_shot
     method: Qwen3-VL-30B alone
     result: B/B_q3vl30_mt5_all_test.json
   - pipeline: p10_fusion:mllm_q9
+    setting: zero_shot
     method: Qwen3.5-9B alone
     result: B/q9_mt5_all_test.json
   - pipeline: p10_fusion
+    setting: zero_shot
     method: GLM 5.3 flash alone, prompt v1
     result: B/B_glmf_mt5_all_test.json
-- title: 'Mini-test mt2 (2 test images per dataset, 200 images), zero-shot: agents'
-  about: Differences under 3 mAP are inconclusive on mt2. The Sonnet rows cover 187 images (92 datasets)
-    and are compared with the rows marked (187 images).
+  - pipeline: p30_agent
+    setting: zero_shot
+    method: Qwen3.6-35B agent from scratch, thinking on (C1t, SAM 3 tools)
+    result: agentC_q36_c1t_mt5_all_test.json
+  - pipeline: p10_fusion:top_tight
+    setting: zero_shot_llm_names
+    method: '`top_tight` (best with LLM names on the full test), same images'
+    result: zs_five_q122_4way_tight_mt5_all_test.json
+  - pipeline: p10_fusion:all12
+    setting: zero_shot_llm_names
+    method: All twelve sources (the nine + Claude Sonnet 5.5 v2, GPT-5.6, Qwen3-VL-30B), equal weights
+    result: zs_all12_mt5_all_test.json
+  - pipeline: p10_fusion:five_sonnet_ml4
+    setting: zero_shot_llm_names
+    method: '`five` + Claude Sonnet 5.5 v2 + Mistral L4 boxes, WBF 5:5:1'
+    result: B/B2_five_sonnetv2_ml4_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + Claude Sonnet 5.5 boxes, W 5'
+    result: B/five+B_sonnet_w5_mt5_all_test.json
+  - pipeline: p10_fusion:top
+    setting: zero_shot_llm_names
+    method: Zero-shot top (full-test best), same images
+    result: zs_top_q122_4way_mt5_all_test.json
+  - pipeline: p10_fusion:five_4way
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B + Mistral L4 + GLM 5.3 boxes'
+    result: zs_five_q122_ml4v2_glmv2_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + Mistral Large 4 boxes, W 1'
+    result: B/five+B_ml4_w1_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B boxes, W 1'
+    result: B/five+q122_w1_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + GPT-5.6 boxes, W 1'
+    result: B/five+B_gpt_w1_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + GLM 5.3 flash boxes, W 1'
+    result: B/five+B_glmf_w1_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3-VL-30B boxes, W 1'
+    result: B/five+B_q3vl30_w1_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-9B boxes, W 1'
+    result: B/five+q9_w1_mt5_all_test.json
+  - pipeline: p10_fusion:five
+    setting: zero_shot_llm_names
+    method: '`five` (reference, 500 images)'
+    result: B/B_ref_five_mt5_all_test.json
+  - pipeline: p10_fusion:all9
+    setting: zero_shot_llm_names
+    method: All nine full-test sources, equal weights (API)
+    result: zs_all9_mt5_all_test.json
+- title: Mini-test mt5, the 463 images Claude Opus 5.5 covered (95 datasets)
+  about: 'The Opus run was stopped by the owner at 463 of the 500 images: compared only with `five` on the same
+    images.'
+  rows:
+  - pipeline: p10_fusion
+    setting: zero_shot
+    method: Claude Opus 5.5 alone
+    result: B/B_opus_B_opus_done_mt5_all_test.json
+  - pipeline: p10_fusion
+    setting: zero_shot_llm_names
+    method: '`five` + Claude Opus 5.5 boxes, W 5'
+    result: B/five+B_opus_w5_B_opus_done_mt5_all_test.json
+  - pipeline: p10_fusion:five
+    setting: zero_shot_llm_names
+    method: '`five` (reference, the same 463 images)'
+    result: B/B_ref_five_B_opus_done_mt5_all_test.json
+- title: 'Mini-test mt2 (2 test images per dataset, 200 images, 100 datasets): agents v1'
+  about: 'Mini-test mAP is inflated (+4.7 to +7.5 on mt5: classes absent from the few images drop out) and is never
+    compared with full-test or published numbers; it ranks pipelines like the full test (Spearman 0.98). Differences
+    under 3 mAP are inconclusive. C1 = the agent searches from scratch with SAM 3 tools; C2 = it reviews `five`''s
+    top 40 candidates (so it inherits the LLM-rewritten names), merged with `five`''s other boxes.'
   rows:
   - pipeline: p30_agent
-    method: GPT-5.6 agent reviewing `five` (C2, merged)
-    result: M_mt2_c2_gpt_mt2_m0.3_0.1_mt2_all_test.json
-  - pipeline: p10_fusion:five_4way
-    method: '`five` + Qwen3.5-122B + Mistral L4 + GLM 5.3 boxes (no agent)'
-    result: zs_five_q122_ml4v2_glmv2_mt2_all_test.json
-  - pipeline: p30_agent
-    method: GPT-5.6 agent, C2 raw (no merge)
-    result: M_mt2_c2_gpt_mt2_mt2_all_test.json
-  - pipeline: p30_agent
+    setting: zero_shot
     method: GPT-5.6 agent from scratch (C1)
     result: M_mt2_c1_gpt_mt2_mt2_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot_llm_names
+    method: GPT-5.6 agent reviewing `five` (C2, merged)
+    result: M_mt2_c2_gpt_mt2_m0.3_0.1_mt2_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot_llm_names
+    method: GPT-5.6 agent, C2 raw (no merge)
+    result: M_mt2_c2_gpt_mt2_mt2_all_test.json
+  - pipeline: p10_fusion:five_4way
+    setting: zero_shot_llm_names
+    method: '`five` + Qwen3.5-122B + Mistral L4 + GLM 5.3 boxes (no agent)'
+    result: zs_five_q122_ml4v2_glmv2_mt2_all_test.json
+  - pipeline: p10_fusion:top_tight
+    setting: zero_shot_llm_names
+    method: '`top_tight` (best with LLM names on the full test; reference)'
+    result: p30_ref_top_tight_mt2_all_test.json
   - pipeline: p10_fusion:five
+    setting: zero_shot_llm_names
     method: '`five` (reference)'
     result: M_mt2_five_mt2_all_test.json
-  - pipeline: p30_agent
-    method: GPT-5.6 agent reviewing `five` (C2, merged; 187 images)
-    result: M_mt2sonnet_c2_gpt_mt2_m0.3_0.1_mt2sonnet_all_test.json
-  - pipeline: p30_agent
-    method: Claude Sonnet 5.5 agent reviewing `five` (C2, merged; 187 images)
-    result: agentC_c2_sonnet_mt2_m0.3_0.1_mt2sonnet_all_test.json
-  - pipeline: p30_agent
-    method: Claude Sonnet 5.5 agent from scratch (C1; 187 images)
-    result: agentC_c1_sonnet_mt2_mt2sonnet_all_test.json
-  - pipeline: p10_fusion:five
-    method: '`five` (reference, 187 images)'
-    result: M_mt2sonnet_five_mt2sonnet_all_test.json
-- title: 'Mini-test agent_test10 (1 test image of each of 10 non-dev datasets, 10 images), zero-shot: agent
-    v3 (short prompt)'
-  about: Ten images; one image moves the mean by up to 10 mAP, so only large gaps mean anything. The agent
-    and the fusions are scored on the same images. The 1-shot agent (few_shot) is in the next section. Dev
-    numbers (agent_dev10) are in REPORT_FULL §5.2.
+- title: Mini-test mt2, the 183 images both Sonnet agent runs covered (92 datasets)
+  about: The Sonnet runs stopped on a usage limit; every row is scored on the same 183 images.
   rows:
   - pipeline: p30_agent
-    method: Qwen3.5-122B agent v3, 0-shot (vLLM, SAM 3 / zoom / show_boxes tools)
+    setting: zero_shot
+    method: Claude Sonnet 5.5 agent from scratch (C1)
+    result: agentC_c1_sonnet_mt2_mt2sonnet_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot_llm_names
+    method: Claude Sonnet 5.5 agent reviewing `five` (C2, merged)
+    result: agentC_c2_sonnet_mt2_m0.3_0.1_mt2sonnet_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot_llm_names
+    method: GPT-5.6 agent reviewing `five` (C2, merged)
+    result: M_mt2sonnet_c2_gpt_mt2_m0.3_0.1_mt2sonnet_all_test.json
+  - pipeline: p10_fusion:five
+    setting: zero_shot_llm_names
+    method: '`five` (reference, the same 183 images)'
+    result: M_mt2sonnet_five_mt2sonnet_all_test.json
+- title: 'Agent test10 (1 test image of each of 10 non-dev datasets, 10 images): agents v3 / v4'
+  about: 'Ten images: one image moves the mean by up to 10 mAP, differences under about 10 mAP are noise. Same images
+    for every row. Dev numbers (agent dev10) are in REPORT_FULL §4.'
+  rows:
+  - pipeline: p30_agent
+    setting: zero_shot
+    method: GPT-6.2-astra agent, prompt v4 (0-shot)
+    result: p30_v4a_astra_s0_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot
+    method: Claude Opus 5.5 agent, prompt v4 (0-shot)
+    result: p30_v4a_opus_s0_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot
+    method: GLM 5.3 flash agent, prompt v4 (0-shot)
+    result: p30_v4a_glm_s0_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot
+    method: Mistral Large 4 agent, prompt v4 (0-shot)
+    result: p30_v4a_ml4_s0_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: zero_shot
+    method: Qwen3.5-122B agent, prompt v3 (0-shot)
     result: p30_v3_q122_s0_agent_test10_all_test.json
+  - pipeline: p10_fusion:mmgdino_l
+    setting: zero_shot
+    method: MM-GDINO-L alone (reference)
+    result: p30_ref_mmgdino_l_agent_test10_all_test.json
+  - pipeline: p10_fusion:sam3
+    setting: zero_shot
+    method: SAM 3 alone (reference)
+    result: p30_ref_sam3_agent_test10_all_test.json
   - pipeline: p10_fusion:top_tight
-    method: '`top_tight` (zero-shot best on the full test; reference)'
+    setting: zero_shot_llm_names
+    method: '`top_tight` (best with LLM names on the full test; reference)'
     result: p30_ref_top_tight_agent_test10_all_test.json
   - pipeline: p10_fusion:all9
+    setting: zero_shot_llm_names
     method: '`all9` (reference)'
     result: p30_ref_all9_agent_test10_all_test.json
   - pipeline: p10_fusion:five
+    setting: zero_shot_llm_names
     method: '`five` (reference)'
     result: p30_ref_five_agent_test10_all_test.json
-  - pipeline: p10_fusion:sam3
-    method: SAM 3 alone (reference)
-    result: p30_ref_sam3_agent_test10_all_test.json
-- title: 'Mini-test agent_test10 (same 10 images), few_shot (+ one labelled image of the 10-shot train split):
-    agent v3'
-  about: 'Not comparable with the zero-shot section above: the agent also sees one labelled train image of
-    the dataset. Same 10 images; one image moves the mean by up to 10 mAP.'
-  rows:
   - pipeline: p30_agent
-    method: Qwen3.5-122B agent v3, 1-shot (vLLM, SAM 3 / zoom / show_boxes tools)
+    setting: few_shot
+    method: Claude Opus 5.5 agent, prompt v4 (1-shot, example drawn + listed + crops)
+    result: p30_v4a_opus_s1c_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: few_shot
+    method: Mistral Large 4 agent, prompt v4 (1-shot, example drawn + listed + crops)
+    result: p30_v4a_ml4_s1c_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: few_shot
+    method: GLM 5.3 flash agent, prompt v4 (1-shot, example drawn + listed + crops)
+    result: p30_v4a_glm_s1c_agent_test10_all_test.json
+  - pipeline: p30_agent
+    setting: few_shot
+    method: Qwen3.5-122B agent, prompt v3 (1-shot)
     result: p30_v3_q122_s1_agent_test10_all_test.json

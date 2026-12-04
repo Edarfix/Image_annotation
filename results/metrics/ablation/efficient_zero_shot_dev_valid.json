@@ -1,0 +1,164 @@
+{
+ "study": "efficient_zero_shot",
+ "split": "valid",
+ "group": "dev",
+ "max_gpu_s": 0.3,
+ "grid": [
+  {
+   "components": [
+    "mllm_q9",
+    "sam3",
+    "yoloe"
+   ],
+   "gpu_s_per_image": 0.299,
+   "mAP": 20.98192991321072,
+   "AP50": 28.36452899086826
+  },
+  {
+   "components": [
+    "mllm_q9",
+    "sam3"
+   ],
+   "gpu_s_per_image": 0.222,
+   "mAP": 20.25129832875064,
+   "AP50": 27.109645278647083
+  },
+  {
+   "components": [
+    "mllm_q9",
+    "mmgdino_b"
+   ],
+   "gpu_s_per_image": 0.247,
+   "mAP": 17.938851173968096,
+   "AP50": 23.8944960272091
+  },
+  {
+   "components": [
+    "mmgdino_b",
+    "sam3"
+   ],
+   "gpu_s_per_image": 0.227,
+   "mAP": 17.613726236815257,
+   "AP50": 22.807740837790867
+  },
+  {
+   "components": [
+    "mllm_q9",
+    "yoloe"
+   ],
+   "gpu_s_per_image": 0.198,
+   "mAP": 16.79652041618722,
+   "AP50": 24.147717095484502
+  },
+  {
+   "components": [
+    "sam3",
+    "yoloe"
+   ],
+   "gpu_s_per_image": 0.178,
+   "mAP": 16.75350400548787,
+   "AP50": 21.99067612887897
+  },
+  {
+   "components": [
+    "sam3"
+   ],
+   "gpu_s_per_image": 0.101,
+   "mAP": 16.22434063691399,
+   "AP50": 21.26976397433328
+  },
+  {
+   "components": [
+    "mmgdino_b",
+    "yoloe"
+   ],
+   "gpu_s_per_image": 0.203,
+   "mAP": 15.527117744241622,
+   "AP50": 20.031555486187713
+  },
+  {
+   "components": [
+    "mmgdino_b"
+   ],
+   "gpu_s_per_image": 0.126,
+   "mAP": 14.19036262744265,
+   "AP50": 18.52877645831518
+  },
+  {
+   "components": [
+    "yoloe"
+   ],
+   "gpu_s_per_image": 0.077,
+   "mAP": 7.510173956073497,
+   "AP50": 9.554491364552243
+  }
+ ],
+ "selected": {
+  "components": [
+   "mllm_q9",
+   "sam3",
+   "yoloe"
+  ],
+  "variants": {
+   "abl_mllm_q9+sam3+yoloe_det": {
+    "src": {
+     "sam3": 1,
+     "yoloe": 1
+    },
+    "out": "abl/abl_mllm_q9+sam3+yoloe_det"
+   },
+   "abl_mllm_q9+sam3+yoloe": {
+    "src": {
+     "abl_mllm_q9+sam3+yoloe_det": 5,
+     "mllm_q9": 1
+    },
+    "out": "abl/abl_mllm_q9+sam3+yoloe"
+   }
+  },
+  "summary": {
+   "n_datasets": 5,
+   "mAP": 20.98192991321072,
+   "AP50": 28.36452899086826,
+   "mAP_heldout": NaN,
+   "per_domain": {
+    "Aerial": 30.840800317630347,
+    "Document": 4.828139904759749,
+    "Flora/Fauna": 64.04171603789439,
+    "Industrial": 5.185322500947317,
+    "Lab Imaging": 0.01367080482179492
+   }
+  },
+  "per_dataset": {
+   "ufba-425": {
+    "mAP": 0.0001367080482179492,
+    "AP50": 0.0012750949322731502,
+    "n_images": 105,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.30840800317630346,
+    "AP50": 0.42547338836531573,
+    "n_images": 52,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.05185322500947317,
+    "AP50": 0.11444695933823634,
+    "n_images": 89,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.6404171603789439,
+    "AP50": 0.7766435652360653,
+    "n_images": 51,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.04828139904759749,
+    "AP50": 0.1003874416715225,
+    "n_images": 175,
+    "missing_images": 0
+   }
+  }
+ }
+}

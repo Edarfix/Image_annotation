@@ -1,0 +1,938 @@
+{
+ "study": "zero_shot",
+ "split": "valid",
+ "group": "dev",
+ "rule": "question.txt Q8 d)",
+ "full": {
+  "components": [
+   "mllm_glm",
+   "mllm_ml4",
+   "mllm_q122",
+   "mllm_q9",
+   "mmgdino_b",
+   "mmgdino_l",
+   "sam3",
+   "tight",
+   "yoloe"
+  ],
+  "variants": {
+   "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": {
+    "src": {
+     "sam3": 1,
+     "mmgdino_l": 1,
+     "mmgdino_b": 1,
+     "yoloe": 1
+    },
+    "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det"
+   },
+   "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe": {
+    "src": {
+     "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": 5,
+     "mllm_q122@tight": 1,
+     "mllm_ml4@tight": 1,
+     "mllm_glm@tight": 1,
+     "mllm_q9": 1
+    },
+    "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe"
+   }
+  },
+  "summary": {
+   "n_datasets": 5,
+   "mAP": 25.515802118709257,
+   "AP50": 33.958529137435235,
+   "mAP_heldout": NaN,
+   "per_domain": {
+    "Aerial": 39.147983842351415,
+    "Document": 10.248643409722005,
+    "Flora/Fauna": 67.47198025785708,
+    "Industrial": 9.601157087840402,
+    "Lab Imaging": 1.1092459957753633
+   }
+  },
+  "per_dataset": {
+   "ufba-425": {
+    "mAP": 0.011092459957753632,
+    "AP50": 0.0187967923342561,
+    "n_images": 105,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.39147983842351414,
+    "AP50": 0.48925496092286586,
+    "n_images": 52,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.09601157087840402,
+    "AP50": 0.18326993006033362,
+    "n_images": 89,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.6747198025785709,
+    "AP50": 0.8168801792144352,
+    "n_images": 51,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.10248643409722005,
+    "AP50": 0.18972459433987096,
+    "n_images": 175,
+    "missing_images": 0
+   }
+  }
+ },
+ "loo_full": {
+  "mllm_glm": 0.9027229654209457,
+  "mllm_ml4": 1.3201490958854443,
+  "mllm_q122": 0.2046704239440551,
+  "mllm_q9": -0.3804759945641045,
+  "mmgdino_b": -0.037848976349796004,
+  "mmgdino_l": 0.7121763738732589,
+  "sam3": 0.33059509981472956,
+  "tight": 0.1735734093086343,
+  "yoloe": 0.35733242256483777
+ },
+ "loo_rows": {
+  "mllm_glm": {
+   "components": [
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det"
+    },
+    "abl_mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe": {
+     "src": {
+      "abl_mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_ml4@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 24.61307915328831,
+    "AP50": 32.60554071865748,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 37.69016485215506,
+     "Document": 8.61853152155503,
+     "Flora/Fauna": 67.32060410600981,
+     "Industrial": 8.244351630653671,
+     "Lab Imaging": 1.1917436560679906
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.011917436560679907,
+     "AP50": 0.01831035783553758,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.37690164852155056,
+     "AP50": 0.47599843030775824,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.08244351630653672,
+     "AP50": 0.16237078465182647,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.6732060410600981,
+     "AP50": 0.8011741542539895,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.0861853152155503,
+     "AP50": 0.17242330888376192,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "mllm_ml4": {
+   "components": [
+    "mllm_glm",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_glm@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 24.195653022823812,
+    "AP50": 32.16375330747963,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 38.53331581098868,
+     "Document": 7.469824203431717,
+     "Flora/Fauna": 65.89037209496081,
+     "Industrial": 9.030062807699263,
+     "Lab Imaging": 0.05469019703858931
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.0005469019703858931,
+     "AP50": 0.0025556683391776062,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.38533315810988683,
+     "AP50": 0.4830696852214515,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.09030062807699263,
+     "AP50": 0.16936524237379844,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.658903720949608,
+     "AP50": 0.8069863191808896,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.07469824203431717,
+     "AP50": 0.14621075025866434,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "mllm_q122": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": 5,
+      "mllm_ml4@tight": 1,
+      "mllm_glm@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 25.3111316947652,
+    "AP50": 33.568931539001696,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 37.48713820279199,
+     "Document": 9.816671418662848,
+     "Flora/Fauna": 68.8349391777943,
+     "Industrial": 9.227739682684017,
+     "Lab Imaging": 1.1891699918928365
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.011891699918928364,
+     "AP50": 0.0205327718824541,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.3748713820279199,
+     "AP50": 0.4812660096549751,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.09227739682684018,
+     "AP50": 0.17944354450878197,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.688349391777943,
+     "AP50": 0.8226619366534016,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.09816671418662848,
+     "AP50": 0.17454231425047223,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "mllm_q9": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_b+mmgdino_l+sam3+tight+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_b+mmgdino_l+sam3+tight+yoloe_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_ml4@tight": 1,
+      "mllm_glm@tight": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_b+mmgdino_l+sam3+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 25.89627811327336,
+    "AP50": 34.44907374481248,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 37.384247453227154,
+     "Document": 10.859352470374418,
+     "Flora/Fauna": 68.2494739259114,
+     "Industrial": 10.21805651104317,
+     "Lab Imaging": 2.770260205810659
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.027702602058106592,
+     "AP50": 0.04350160806016513,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.37384247453227154,
+     "AP50": 0.4659326980141893,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.10218056511043169,
+     "AP50": 0.18973124631117108,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.682494739259114,
+     "AP50": 0.8208084373625114,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.10859352470374418,
+     "AP50": 0.2024796974925873,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "mmgdino_b": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_l+sam3+tight+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_l+sam3+tight+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_l+sam3+tight+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_l+sam3+tight+yoloe_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_ml4@tight": 1,
+      "mllm_glm@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_l+sam3+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 25.553651095059053,
+    "AP50": 33.843024565838306,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 38.29525757442532,
+     "Document": 10.223492273538193,
+     "Flora/Fauna": 69.71553641694517,
+     "Industrial": 8.537082779612758,
+     "Lab Imaging": 0.9968864307738243
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.009968864307738244,
+     "AP50": 0.017621233803483117,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.38295257574425323,
+     "AP50": 0.4853622514752415,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.08537082779612758,
+     "AP50": 0.16919815275829914,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.6971553641694517,
+     "AP50": 0.8298410386950693,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.10223492273538193,
+     "AP50": 0.1901285515598224,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "mmgdino_l": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+sam3+tight+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+sam3+tight+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+sam3+tight+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+sam3+tight+yoloe_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_ml4@tight": 1,
+      "mllm_glm@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+sam3+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 24.803625744835998,
+    "AP50": 33.16565781252838,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 36.94199440429984,
+     "Document": 10.145582884610098,
+     "Flora/Fauna": 66.78702824191586,
+     "Industrial": 9.036105201090164,
+     "Lab Imaging": 1.1074179922640215
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.011074179922640214,
+     "AP50": 0.01877265069542117,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.36941994404299844,
+     "AP50": 0.4667269534738558,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.09036105201090164,
+     "AP50": 0.17452719433228273,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.6678702824191587,
+     "AP50": 0.8111463296038961,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.10145582884610098,
+     "AP50": 0.18710976252096315,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "sam3": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "tight",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+tight+yoloe_det": {
+     "src": {
+      "mmgdino_l": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+tight+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+tight+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+tight+yoloe_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_ml4@tight": 1,
+      "mllm_glm@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+tight+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 25.185207018894527,
+    "AP50": 33.72132814071291,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 39.31580865126866,
+     "Document": 10.27038840448857,
+     "Flora/Fauna": 66.35175610386833,
+     "Industrial": 8.884983449043133,
+     "Lab Imaging": 1.1030984858039632
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.011030984858039631,
+     "AP50": 0.01866007960536254,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.39315808651268663,
+     "AP50": 0.48910751557336674,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.08884983449043134,
+     "AP50": 0.17629873799833679,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.6635175610386832,
+     "AP50": 0.8097993248184711,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.10270388404488569,
+     "AP50": 0.19220074904010825,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "tight": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "yoloe"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+yoloe_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "mmgdino_b": 1,
+      "yoloe": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+yoloe_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+yoloe": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+yoloe_det": 5,
+      "mllm_q122": 1,
+      "mllm_ml4": 1,
+      "mllm_glm": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+yoloe"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 25.342228709400622,
+    "AP50": 34.353797628273284,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 38.86953191645914,
+     "Document": 10.03119245432851,
+     "Flora/Fauna": 66.75950541757152,
+     "Industrial": 9.12348711130503,
+     "Lab Imaging": 1.9274266473389
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.019274266473389,
+     "AP50": 0.0305556222618166,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.3886953191645914,
+     "AP50": 0.48226365147343564,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.0912348711130503,
+     "AP50": 0.1809064656294522,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.6675950541757152,
+     "AP50": 0.8273039132770175,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.1003119245432851,
+     "AP50": 0.1966602287719424,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  },
+  "yoloe": {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight"
+   ],
+   "variants": {
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight_det": {
+     "src": {
+      "sam3": 1,
+      "mmgdino_l": 1,
+      "mmgdino_b": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight_det"
+    },
+    "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight": {
+     "src": {
+      "abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight_det": 5,
+      "mllm_q122@tight": 1,
+      "mllm_ml4@tight": 1,
+      "mllm_glm@tight": 1,
+      "mllm_q9": 1
+     },
+     "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mllm_q9+mmgdino_b+mmgdino_l+sam3+tight"
+    }
+   },
+   "summary": {
+    "n_datasets": 5,
+    "mAP": 25.15846969614442,
+    "AP50": 33.609434950282896,
+    "mAP_heldout": NaN,
+    "per_domain": {
+     "Aerial": 38.97637436523687,
+     "Document": 10.39978114620919,
+     "Flora/Fauna": 65.86067654557657,
+     "Industrial": 9.452417937895506,
+     "Lab Imaging": 1.1030984858039632
+    }
+   },
+   "per_dataset": {
+    "ufba-425": {
+     "mAP": 0.011030984858039631,
+     "AP50": 0.01866007960536254,
+     "n_images": 105,
+     "missing_images": 0
+    },
+    "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+     "mAP": 0.3897637436523687,
+     "AP50": 0.4880722944278701,
+     "n_images": 52,
+     "missing_images": 0
+    },
+    "2024-frc": {
+     "mAP": 0.09452417937895506,
+     "AP50": 0.178607749385278,
+     "n_images": 89,
+     "missing_images": 0
+    },
+    "into-the-vale": {
+     "mAP": 0.6586067654557657,
+     "AP50": 0.8027005696858271,
+     "n_images": 51,
+     "missing_images": 0
+    },
+    "paper-parts": {
+     "mAP": 0.10399781146209189,
+     "AP50": 0.19243105440980682,
+     "n_images": 175,
+     "missing_images": 0
+    }
+   }
+  }
+ },
+ "elimination": [
+  {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mllm_q9",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "mAP": 25.515802118709257,
+   "delta": {
+    "mllm_glm": 0.9027229654209457,
+    "mllm_ml4": 1.3201490958854443,
+    "mllm_q122": 0.2046704239440551,
+    "mllm_q9": -0.3804759945641045,
+    "mmgdino_b": -0.037848976349796004,
+    "mmgdino_l": 0.7121763738732589,
+    "sam3": 0.33059509981472956,
+    "tight": 0.1735734093086343,
+    "yoloe": 0.35733242256483777
+   }
+  },
+  {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mmgdino_b",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "mAP": 25.89627811327336,
+   "delta": {
+    "mllm_glm": 0.7581256945831285,
+    "mllm_ml4": 1.6068783957965316,
+    "mllm_q122": 0.3109741772157264,
+    "mmgdino_b": -0.045589969472658254,
+    "mmgdino_l": 0.8263761993863596,
+    "sam3": 0.24871858217855447,
+    "tight": 0.6106741318333953,
+    "yoloe": 0.5164095827933011
+   }
+  },
+  {
+   "components": [
+    "mllm_glm",
+    "mllm_ml4",
+    "mllm_q122",
+    "mmgdino_l",
+    "sam3",
+    "tight",
+    "yoloe"
+   ],
+   "mAP": 25.94186808274602,
+   "delta": {
+    "mllm_glm": 1.0339810297093095,
+    "mllm_ml4": 1.5044213592680187,
+    "mllm_q122": 0.6120726934967493,
+    "mmgdino_l": 1.287494625802168,
+    "sam3": 0.33471813466145406,
+    "tight": 0.792886513903241,
+    "yoloe": 0.1368016573481654
+   }
+  }
+ ],
+ "selected": {
+  "components": [
+   "mllm_glm",
+   "mllm_ml4",
+   "mllm_q122",
+   "mmgdino_l",
+   "sam3",
+   "tight",
+   "yoloe"
+  ],
+  "variants": {
+   "abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_l+sam3+tight+yoloe_det": {
+    "src": {
+     "sam3": 1,
+     "mmgdino_l": 1,
+     "yoloe": 1
+    },
+    "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_l+sam3+tight+yoloe_det"
+   },
+   "abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_l+sam3+tight+yoloe": {
+    "src": {
+     "abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_l+sam3+tight+yoloe_det": 5,
+     "mllm_q122@tight": 1,
+     "mllm_ml4@tight": 1,
+     "mllm_glm@tight": 1
+    },
+    "out": "abl/abl_mllm_glm+mllm_ml4+mllm_q122+mmgdino_l+sam3+tight+yoloe"
+   }
+  },
+  "summary": {
+   "n_datasets": 5,
+   "mAP": 25.94186808274602,
+   "AP50": 34.46043423468136,
+   "mAP_heldout": NaN,
+   "per_domain": {
+    "Aerial": 36.85448126598036,
+    "Document": 10.534356716284417,
+    "Flora/Fauna": 69.65995788623745,
+    "Industrial": 9.856243991165666,
+    "Lab Imaging": 2.8043005540622112
+   }
+  },
+  "per_dataset": {
+   "ufba-425": {
+    "mAP": 0.028043005540622112,
+    "AP50": 0.04399985633701487,
+    "n_images": 105,
+    "missing_images": 0
+   },
+   "apoce-aerial-photographs-for-object-detection-of-construction-equipment": {
+    "mAP": 0.3685448126598036,
+    "AP50": 0.4658698509999504,
+    "n_images": 52,
+    "missing_images": 0
+   },
+   "2024-frc": {
+    "mAP": 0.09856243991165667,
+    "AP50": 0.18220800984997165,
+    "n_images": 89,
+    "missing_images": 0
+   },
+   "into-the-vale": {
+    "mAP": 0.6965995788623744,
+    "AP50": 0.8303404168504599,
+    "n_images": 51,
+    "missing_images": 0
+   },
+   "paper-parts": {
+    "mAP": 0.10534356716284418,
+    "AP50": 0.20060357769667098,
+    "n_images": 175,
+    "missing_images": 0
+   }
+  }
+ }
+}

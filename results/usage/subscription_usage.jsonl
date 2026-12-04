@@ -2397,3 +2397,18 @@
 {"date": "2026-11-21", "who": "C", "task": "C2 GPT agent mt2 (resume 2026-11-21) (49 images, tag c2_gpt_mt2)", "model": "gpt-5.6-sol", "input_tokens": 4277356, "output_tokens": 113674, "usd_equiv": null}
 {"date": "2026-11-21", "who": "C", "task": "C1 GPT agent mt2 (resume 2026-11-21 noon) (28 images, tag c1_gpt_mt2)", "model": "gpt-5.6-sol", "input_tokens": 3616294, "output_tokens": 70202, "usd_equiv": null}
 {"date": "2026-11-21", "who": "C", "task": "C2 GPT agent mt2 (resume 2026-11-21 noon) (47 images, tag c2_gpt_mt2)", "model": "gpt-5.6-sol", "input_tokens": 4131628, "output_tokens": 92385, "usd_equiv": null}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (1 images, tag v4smoke_opus_s1c_dev)", "model": "claude-opus-5-5", "input_tokens": 51558, "output_tokens": 2683, "usd_equiv": 0.1433}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_opus_s0_dev)", "model": "claude-opus-5-5", "input_tokens": 247294, "output_tokens": 12190, "usd_equiv": 0.7208}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_opus_s1_dev)", "model": "claude-opus-5-5", "input_tokens": 265819, "output_tokens": 11435, "usd_equiv": 0.756}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_opus_s1c_dev)", "model": "claude-opus-5-5", "input_tokens": 300012, "output_tokens": 12837, "usd_equiv": 0.8484}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (1 images, tag v4smoke_astra_s0_dev)", "model": "gpt-6.2-astra", "input_tokens": 227368, "output_tokens": 1380, "usd_equiv": null}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_astra_s0_dev)", "model": "gpt-6.2-astra", "input_tokens": 985938, "output_tokens": 5338, "usd_equiv": null}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_opus_s0_test)", "model": "claude-opus-5-5", "input_tokens": 174512, "output_tokens": 7812, "usd_equiv": 0.4126}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_opus_s1c_test)", "model": "claude-opus-5-5", "input_tokens": 228480, "output_tokens": 8258, "usd_equiv": 0.5834}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_astra_s1c_dev)", "model": "gpt-6.2-astra", "input_tokens": 1173674, "output_tokens": 5895, "usd_equiv": null}
+{"date": "2026-12-03", "who": "a3", "task": "agent_v4_a3 (10 images, tag v4a_astra_s0_test)", "model": "gpt-6.2-astra", "input_tokens": 914876, "output_tokens": 4239, "usd_equiv": null}
+{"date": "2026-12-03", "who": "A2", "task": "p40_builder session pilot_v1 (ufba-425)", "model": "claude-opus-5-5", "input_tokens": 0, "output_tokens": 0, "usd_equiv": 0}
+{"date": "2026-12-03", "who": "A2", "task": "p40_builder session pilot_v1 (apoce-aerial-photographs-for-object-detection-of-construction-equipment)", "model": "claude-opus-5-5", "input_tokens": 0, "output_tokens": 0, "usd_equiv": 0}
+{"date": "2026-12-03", "who": "A2", "task": "p40_builder session pilot_v1 (into-the-vale)", "model": "claude-opus-5-5", "input_tokens": 1354508, "output_tokens": 34807, "usd_equiv": 1.5244114}
+{"date": "2026-12-03", "who": "A2", "task": "p40_builder session pilot_v1 (2024-frc)", "model": "claude-opus-5-5", "input_tokens": 1433934, "output_tokens": 38230, "usd_equiv": 1.630959}
+{"date": "2026-12-03", "who": "A2", "task": "p40_builder session pilot_v1 (paper-parts)", "model": "claude-opus-5-5", "input_tokens": 1366986, "output_tokens": 33465, "usd_equiv": 1.4352839}

@@ -1012,3 +1012,13 @@
 {"date": "2026-11-21", "who": "B", "task": "mllm_detect B2_glm_v2", "model": "zai-glm-5-3-flash", "dataset": "football-player-detection", "prompt_tokens": 164052, "completion_tokens": 183677, "usd": 0.23289}
 {"date": "2026-11-21", "who": "B", "task": "mllm_detect B2_glm_v2", "model": "zai-glm-5-3-flash", "dataset": "actions", "prompt_tokens": 425911, "completion_tokens": 102744, "usd": 0.23052}
 {"date": "2026-11-30", "who": "agent", "task": "agent tool-calling probe (64 px synthetic image, 4 calls)", "model": "mistral-large-4+zai-glm-5-3-flash", "prompt_tokens": 3478, "completion_tokens": 178, "usd": 0.0031}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_glm_s0_dev (10 images)", "model": "zai-glm-5-3-flash", "prompt_tokens": 93963, "completion_tokens": 7047, "usd": 0.03524}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_ml4_s0_dev (10 images)", "model": "mistral-large-4", "prompt_tokens": 99535, "completion_tokens": 9478, "usd": 0.17499}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_glm_s1_dev (10 images)", "model": "zai-glm-5-3-flash", "prompt_tokens": 206028, "completion_tokens": 26603, "usd": 0.08842}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_ml4_s1_dev (10 images)", "model": "mistral-large-4", "prompt_tokens": 128256, "completion_tokens": 10515, "usd": 0.21839}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_ml4_s1c_dev (10 images)", "model": "mistral-large-4", "prompt_tokens": 144115, "completion_tokens": 11194, "usd": 0.24278}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_glm_s1c_dev (6 images)", "model": "zai-glm-5-3-flash", "prompt_tokens": 77997, "completion_tokens": 2978, "usd": 0.02638}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_ml4_s0_test (10 images)", "model": "mistral-large-4", "prompt_tokens": 78801, "completion_tokens": 5165, "usd": 0.12876}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_glm_s0_test (10 images)", "model": "zai-glm-5-3-flash", "prompt_tokens": 92284, "completion_tokens": 3559, "usd": 0.03124}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_glm_s1c_test (10 images)", "model": "zai-glm-5-3-flash", "prompt_tokens": 112881, "completion_tokens": 3345, "usd": 0.03721}
+{"date": "2026-12-03", "who": "a3", "task": "agent v4a_ml4_s1c_test (10 images)", "model": "mistral-large-4", "prompt_tokens": 112978, "completion_tokens": 5235, "usd": 0.17554}
