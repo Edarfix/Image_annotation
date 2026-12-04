@@ -1,32 +1,43 @@
 # ovannot: automatic image annotation on out-of-distribution data
 
 `ovannot` compares pipelines that annotate images automatically with open-vocabulary models, on
-datasets unlike internet pre-training data (medical, industrial, aerial, documents...). Two tasks:
+datasets unlike internet pre-training data (medical, industrial, aerial, documents...). The task
+is **detection**: given the class names (and, in the 10-shot setting, 10 labelled images per
+class), find every instance: a box, a label and a score. Benchmark: **RF100-VL** (100 public
+datasets, official test protocol).
 
-- **Task 2, detection** (the main track): given the class names (and, in the 10-shot setting, 10
-  labelled images per class), find every instance: a box, a label and a score. Benchmark:
-  **RF100-VL** (100 public datasets, official test protocol).
-- **Task 1, classification**: give each image one of the classes of interest, or "none".
-  Benchmark: an open-set split of ELEVATER (dev only so far).
+An earlier classification track (ELEVATER open-set subset, 2026-10) was removed on 2026-12-04;
+its code and results are in the git tag `pre-task1-removal-2026-12-04`.
 
 ## Results
 
 **Start with [`results/REPORT_FULL.ipynb`](results/REPORT_FULL.ipynb)** (the full report, with
-images) and [`results/leaderboard.md`](results/leaderboard.md) (every number, ranked).
+images) and [`results/leaderboard.md`](results/leaderboard.md) (every number, ranked, one table per
+evaluation set and setting).
 
-| RF100-VL full test, mean mAP over 100 datasets | Ours | Best published |
-|---|---:|---:|
-| Zero-shot, best ([`p10_fusion:top_tight`](pipelines/p10_fusion/)) | **28.21** | 15.7 |
-| Zero-shot, all nine sources, equal weights ([`p10_fusion:all9`](pipelines/p10_fusion/)) | 27.01 | |
-| Zero-shot, open models only ([`p10_fusion:top_q122`](pipelines/p10_fusion/), no API) | 25.08 | |
-| Zero-shot, efficient: one detector, 0.15 GPU-s per image ([`p10_fusion:sam3_mx`](pipelines/p10_fusion/)) | 18.70 | |
-| 10-shot, top ([`p10_fusion:fs_top`](pipelines/p10_fusion/)) | 40.97 | 41.9 |
-| 10-shot, efficient ([`p10_fusion:fs_eff`](pipelines/p10_fusion/)) | 37.49 | |
+Settings are never mixed: `zero_shot` = image + verbatim class names (the setting of the published
+zero-shot numbers); `zero_shot_llm_names` = an LLM first rewrites the class names (a separate
+setting since 2026-12-02); `few_shot` = + the 10 labelled images per class; `few_shot_llm_names` =
+10-shot fused with a pipeline that uses rewritten names.
 
-Three pipelines: [`p10_fusion`](pipelines/p10_fusion/) (box sources → weighted box fusion →
+| RF100-VL full test, mean mAP over 100 datasets | Setting | Ours | Best published |
+|---|---|---:|---:|
+| Best ([`p10_fusion:zs_best`](configs/pipelines/p10_fusion/): SAM 3 + MM-GDINO-L + 3 MLLMs' boxes tightened by SAM 3; images sent to the Mistral API) | `zero_shot` | **26.94** | 15.7¹ |
+| Detectors only, fused ([`p10_fusion:zs_det3`](configs/pipelines/p10_fusion/): SAM 3 + MM-GDINO-L + MM-GDINO-B) | `zero_shot` | 19.18 | |
+| Efficient, about 0.25 GPU-s per image ([`p10_fusion:zs_eff`](configs/pipelines/p10_fusion/): SAM 3 + YOLOE + Qwen3.5-9B boxes) | `zero_shot` | 18.97 | |
+| Best ([`p10_fusion:top_tight`](configs/pipelines/p10_fusion/)) | `zero_shot_llm_names` | **28.21** | |
+| Open models only, no API ([`p10_fusion:top_q122`](configs/pipelines/p10_fusion/)) | `zero_shot_llm_names` | 25.08 | |
+| Efficient, about 0.27 GPU-s per image ([`p10_fusion:zsl_eff`](configs/pipelines/p10_fusion/)) | `zero_shot_llm_names` | 20.68 | |
+| Fine-tuned MM-GDINO-B + -L fused ([`p10_fusion:fs_bl`](configs/pipelines/p10_fusion/)) | `few_shot` | 39.38 | 41.9 |
+| `fs_bl` + the zero-shot `five` ([`p10_fusion:fs_top`](configs/pipelines/p10_fusion/)) | `few_shot_llm_names` | **40.97** | |
+
+¹ Published as MM-Grounding-DINO-L, GroundingDINO or gDino-T depending on the source (identity not
+settled); our MM-GDINO-L run scores 15.86.
+
+Three pipelines: [`p10_fusion`](configs/pipelines/p10_fusion/) (box sources → weighted box fusion →
 optional MLLM judge; every result above is one of its variants),
-[`p20_finetune`](pipelines/p20_finetune/) (MM-GDINO fine-tuned per dataset, a source of
-`p10_fusion`) and [`p30_agent`](pipelines/p30_agent/) (an MLLM calling SAM 3, zoom and drawing
+[`p20_finetune`](configs/pipelines/p20_finetune/) (MM-GDINO fine-tuned per dataset, a source of
+`p10_fusion`) and [`p30_agent`](configs/pipelines/p30_agent/) (an MLLM calling SAM 3, zoom and drawing
 tools).
 
 ## Repository map
@@ -34,13 +45,11 @@ tools).
 | Path | What it holds |
 |---|---|
 | [`results/`](results/) | `REPORT_FULL.ipynb`, `leaderboard.md`, detailed notebooks with images (`notebooks/`), every results JSON (`metrics/`), analyses, API usage |
-| [`pipelines/`](pipelines/) | One folder per pipeline: README (what, diagram, results, how to reproduce) + `sources.yaml` / `variants.yaml` (fusion), `recipe.yaml` (fine-tuning, agent) or `pipeline.py` (task 1) |
-| [`src/ovannot/`](src/ovannot/) | The library: `rf100vl/` (detection pipelines: detectors, MLLMs, fusion, verifier, tightening, fine-tuning, agents, evaluation, analysis), `core/`, `eval/` (frozen evaluation), `models/`, `runner/` (task 1) |
-| [`configs/`](configs/) | Models (revision, licence), datasets, task-1 experiments, `rf100vl/` (evaluation lists, LLM-expanded names, prompts) |
-| [`datasets/`](datasets/) | Dataset loaders and download scripts |
+| [`src/ovannot/`](src/ovannot/) | The library: `rf100vl/` (detection pipelines: detectors, MLLMs, fusion, verifier, tightening, fine-tuning, agents, evaluation, analysis), `core/` (types, COCO I/O), `eval/` (frozen evaluation), `utils/` |
+| [`configs/`](configs/) | [`pipelines/`](configs/pipelines/): one folder per pipeline, README (what, diagram, results, how to reproduce) + `sources.yaml` / `variants.yaml` (fusion) or `recipe.yaml` (fine-tuning, agent, builder); models (revision, licence); `datasets/` (RF100-VL source, licence, download, dev subset); `rf100vl/` (evaluation lists, LLM-expanded names, prompts) |
 | [`scripts/`](scripts/) | Leaderboard and report builders, `slurm/` GPU jobs, `serving/` model servers |
-| [`papers/`](papers/) | The papers the project builds on, and the RF100-VL literature with sources |
-| [`tests/`](tests/) | Unit tests, evaluation sanity tests, pipeline contract tests |
+| [`papers/`](papers/) | The papers the project builds on: PDFs (git-ignored) and a short summary of each, with its RF100-VL claims |
+| [`tests/`](tests/) | Unit tests, evaluation sanity tests, recipe consistency tests |
 
 Git-ignored: `data/` (datasets), `cache/` (model outputs, e.g. `cache/rf100vl/` predictions),
 `logs/`.
