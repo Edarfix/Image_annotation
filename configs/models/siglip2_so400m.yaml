@@ -1,4 +1,5 @@
-# SigLIP 2 So400m/14 at 384 px, served by scripts/serving/siglip_server.py (scripts/serving/launch_siglip.sh).
+# SigLIP 2 So400m/14 at 384 px. Licence record for the weights offered to the p40 builder agent; its
+# HTTP server (task 1, removed 2026-12-04) is in git tag pre-task1-removal-2026-12-04.
 kind: siglip_http
 checkpoint: google/siglip2-so400m-patch14-384
 revision: e8e487298228002f3d8a82e0cd5c8ea9c567f57f
