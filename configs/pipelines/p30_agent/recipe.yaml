@@ -1,0 +1,89 @@
+id: p30_agent
+title: Sandboxed agent (an MLLM with SAM 3, zoom and box-drawing tools) on one image at a time
+setting: zero_shot (C1, C2, v3 / v4 0-shot), few_shot (v3 / v4 1-shot)
+flavour: mini-tests only (subscription and API costs)
+model_steps:
+  - sbatch --time=12:00:00 scripts/slurm/agent_sam3_server.sbatch   # SAM 3 tool server, one GPU, all runs below
+  # version 1 (2026-11-19..21): C1 from scratch, C2 reviewer of five's top 40 candidates
+  - python -m ovannot.rf100vl.agent.run --agent codex --model gpt-5.6-sol --effort medium --tag c2_gpt_mt2 --images configs/rf100vl/lists/mt2_test.json --split test --prior cache/rf100vl/fused/five --system configs/rf100vl/agent/prompts/system_c2_v1.md --user configs/rf100vl/agent/prompts/user_c2_v1.txt  # C1: --tag c1_gpt_mt2 --system .../system_v2.md --user .../user_v1.txt, no --prior
+  - python -m ovannot.rf100vl.agent.merge --run cache/rf100vl/agent_c/c2_gpt_mt2 --prior cache/rf100vl/fused/five --split test --f-drop 0.3 --f-rest 0.1
+  # v3 (2026-11-30): short prompt, 0-shot / 1-shot, 10 dev + 10 test images. Made: Qwen3.5-122B only
+  # (job 190194, 2026-12-01, queue below); Opus, astra, Mistral L4 and GLM: not run.
+  - python -m ovannot.rf100vl.agent.run --agent claude --model claude-opus-5-5 --max-turns 16 --tag v3_opus_s0_dev --images configs/rf100vl/lists/agent_dev10_valid.json --split valid --shots 0 --system configs/rf100vl/agent/prompts/system_v3.md --user configs/rf100vl/agent/prompts/user_v3.txt --max-calls 12 --workers 4  # 1-shot: --shots 1 --user configs/rf100vl/agent/prompts/user_v3_1shot.txt, tag _s1_; test: --images configs/rf100vl/lists/agent_test10_test.json --split test, tag _test
+  - python -m ovannot.rf100vl.agent.run --agent codex --model gpt-6.2-astra --effort medium --tag v3_astramedium_s0_dev ...  # same arguments; --effort high on dev too
+  - python -m ovannot.rf100vl.agent.run --agent openai --model mistral-large-4 --reasoning-effort low --max-turns 16 --usd-cap 0.6 --tag v3_ml4_s0_dev ...  # Mistral API
+  - python -m ovannot.rf100vl.agent.run --agent openai --model zai-glm-5-3-flash --reasoning-effort low --max-tokens 16384 --max-turns 16 --usd-cap 0.3 --tag v3_glm_s0_dev ...  # Mistral API
+  - sbatch --gres=gpu:2 --time=02:30:00 scripts/slurm/agent_qwen.sbatch qwen3_5_122b cache/rf100vl/agent/queue_qwen_v3.txt  # Qwen3.5-122B, vLLM tool calling
+  # v4 (2026-12-02..03, workstream A3): minimal prompt (system_v4.md), harness v4 (--ruler, per-model
+  # frame and image size), 0-shot and 1-shot (+ enlarged example crops); one dev version (v4a), frozen.
+  # SAM 3 tool server on a CPU-only node (logs/question.txt Q8 addendum); RFVL_WHO=a3 for the usage logs.
+  - sbatch -J rfvl_a3_sam3cpu --gres=gpu:0 -c 72 --time=12:00:00 --export=ALL,DEVICE=cpu scripts/slurm/agent_sam3_server.sbatch cache/rf100vl/agent/server_A3cpu.txt
+  # Claude Opus 5.5 (Claude Code CLI 2.1.333 / 2.1.334, subscription), dev 0-shot:
+  - python -m ovannot.rf100vl.agent.run --agent claude --model claude-opus-5-5 --claude-effort medium --max-side 2576 --max-mp 3.75 --coords pixel --workers 3 --tag v4a_opus_s0_dev --images configs/rf100vl/lists/agent_dev10_valid.json --split valid --shots 0 --user configs/rf100vl/agent/prompts/user_v4.txt --system configs/rf100vl/agent/prompts/system_v4.md --max-calls 12 --max-turns 16 --ruler --server-file cache/rf100vl/agent/server_A3cpu.txt --usage-log agent_v4_a3
+  #   1-shot (a): --shots 1 --user .../user_v4_1shot.txt, tag v4a_<m>_s1_dev; 1-shot (b, frozen): --shots 1 --example-crops --user .../user_v4_1shot_crops.txt, tag v4a_<m>_s1c_dev
+  #   test: --images configs/rf100vl/lists/agent_test10_test.json --split test, tags v4a_<m>_s0_test / v4a_<m>_s1c_test
+  # GPT-6.2-astra (Codex CLI, subscription), same arguments except:
+  - python -m ovannot.rf100vl.agent.run --agent codex --model gpt-6.2-astra --effort medium --coords pixel --workers 3 --tag v4a_astra_s0_dev ...  # dev: s0 and s1c only (230k input tokens per image)
+  # Mistral API (public data only), same arguments except:
+  - python -m ovannot.rf100vl.agent.run --agent openai --model mistral-large-4 --reasoning-effort low --coords rel1000 --usd-cap 1.0 --workers 2 --tag v4a_ml4_s0_dev ...
+  - python -m ovannot.rf100vl.agent.run --agent openai --model zai-glm-5-3-flash --reasoning-effort low --max-tokens 16384 --coords pixel --usd-cap 0.5 --workers 2 --tag v4a_glm_s0_dev ...
+  # Qwen3.5-122B (vLLM, thinking off, frame rel1000), queue files list the exact arguments:
+  - sbatch -J rfvl_a3_qwen --gres=gpu:2 --time=01:30:00 --export=ALL,SERVER_FILE=cache/rf100vl/agent/server_A3cpu.txt scripts/slurm/agent_qwen.sbatch qwen3_5_122b configs/pipelines/p30_agent/queue_qwen_v4a_all.txt  # dev then test (queue_qwen_v4a_dev.txt + _test.txt), config fixed before the run
+steps:
+  - evaluate: {pred: agent_c/c1_gpt_mt2, images: mt2, split: test, expect: M_mt2_c1_gpt_mt2_mt2_all_test.json}
+  - evaluate: {pred: agent_c/c2_gpt_mt2_m0.3_0.1, images: mt2, split: test, expect: M_mt2_c2_gpt_mt2_m0.3_0.1_mt2_all_test.json}
+  - evaluate: {pred: fused/five, images: mt2, split: test, expect: M_mt2_five_mt2_all_test.json}
+  # v3 runs and reference pipelines on the same images (run once with --split valid --group dev, once with --split test)
+  - evaluate: {pred: proposals/sam3, images: agent_dev10, split: valid, expect: p30_ref_sam3_agent_dev10_dev_valid.json}
+  - evaluate: {pred: fused/five, images: agent_dev10, split: valid, expect: p30_ref_five_agent_dev10_dev_valid.json}
+  - evaluate: {pred: fused/all9, images: agent_dev10, split: valid, expect: p30_ref_all9_agent_dev10_dev_valid.json}
+  - evaluate: {pred: fused/top_tight, images: agent_dev10, split: valid, expect: p30_ref_top_tight_agent_dev10_dev_valid.json}
+  - evaluate: {pred: proposals/sam3, images: agent_test10, split: test, expect: p30_ref_sam3_agent_test10_all_test.json}
+  - evaluate: {pred: fused/five, images: agent_test10, split: test, expect: p30_ref_five_agent_test10_all_test.json}
+  - evaluate: {pred: fused/all9, images: agent_test10, split: test, expect: p30_ref_all9_agent_test10_all_test.json}
+  - evaluate: {pred: A/five_q122_4way_tight, images: agent_test10, split: test, expect: p30_ref_top_tight_agent_test10_all_test.json}
+  # v3, Qwen3.5-122B (no candidates given: the raw submission is scored, no merge; logs/question.txt Q7)
+  - evaluate: {pred: agent_c/v3_q122_s0_dev, images: agent_dev10, split: valid, expect: p30_v3_q122_s0_agent_dev10_dev_valid.json}
+  - evaluate: {pred: agent_c/v3_q122_s1_dev, images: agent_dev10, split: valid, expect: p30_v3_q122_s1_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v3_q122_s0_test, images: agent_test10, split: test, expect: p30_v3_q122_s0_agent_test10_all_test.json}
+  - evaluate: {pred: agent_c/v3_q122_s1_test, images: agent_test10, split: test, expect: p30_v3_q122_s1_agent_test10_all_test.json}  # few_shot
+  # v4a (frozen after one dev version; raw submission scored, no merge). Dev: all arms; test: s0 and s1c.
+  - evaluate: {pred: agent_c/v4a_opus_s0_dev, images: agent_dev10, split: valid, expect: p30_v4a_opus_s0_agent_dev10_dev_valid.json}
+  - evaluate: {pred: agent_c/v4a_opus_s1_dev, images: agent_dev10, split: valid, expect: p30_v4a_opus_s1_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_opus_s1c_dev, images: agent_dev10, split: valid, expect: p30_v4a_opus_s1c_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_astra_s0_dev, images: agent_dev10, split: valid, expect: p30_v4a_astra_s0_agent_dev10_dev_valid.json}
+  - evaluate: {pred: agent_c/v4a_astra_s1c_dev, images: agent_dev10, split: valid, expect: p30_v4a_astra_s1c_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_ml4_s0_dev, images: agent_dev10, split: valid, expect: p30_v4a_ml4_s0_agent_dev10_dev_valid.json}
+  - evaluate: {pred: agent_c/v4a_ml4_s1_dev, images: agent_dev10, split: valid, expect: p30_v4a_ml4_s1_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_ml4_s1c_dev, images: agent_dev10, split: valid, expect: p30_v4a_ml4_s1c_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_glm_s0_dev, images: agent_dev10, split: valid, expect: p30_v4a_glm_s0_agent_dev10_dev_valid.json}
+  - evaluate: {pred: agent_c/v4a_glm_s1_dev, images: agent_dev10, split: valid, expect: p30_v4a_glm_s1_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_glm_s1c_dev, images: agent_dev10, split: valid, expect: p30_v4a_glm_s1c_agent_dev10_dev_valid.json}  # few_shot
+  # PENDING (Qwen job): - evaluate: {pred: agent_c/v4a_q122_s0_dev, images: agent_dev10, split: valid, expect: p30_v4a_q122_s0_agent_dev10_dev_valid.json}
+  # PENDING (Qwen job): - evaluate: {pred: agent_c/v4a_q122_s1_dev, images: agent_dev10, split: valid, expect: p30_v4a_q122_s1_agent_dev10_dev_valid.json}  # few_shot
+  # PENDING (Qwen job): - evaluate: {pred: agent_c/v4a_q122_s1c_dev, images: agent_dev10, split: valid, expect: p30_v4a_q122_s1c_agent_dev10_dev_valid.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_opus_s0_test, images: agent_test10, split: test, expect: p30_v4a_opus_s0_agent_test10_all_test.json}
+  - evaluate: {pred: agent_c/v4a_opus_s1c_test, images: agent_test10, split: test, expect: p30_v4a_opus_s1c_agent_test10_all_test.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_astra_s0_test, images: agent_test10, split: test, expect: p30_v4a_astra_s0_agent_test10_all_test.json}
+  # PENDING (running): - evaluate: {pred: agent_c/v4a_astra_s1c_test, images: agent_test10, split: test, expect: p30_v4a_astra_s1c_agent_test10_all_test.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_ml4_s0_test, images: agent_test10, split: test, expect: p30_v4a_ml4_s0_agent_test10_all_test.json}
+  - evaluate: {pred: agent_c/v4a_ml4_s1c_test, images: agent_test10, split: test, expect: p30_v4a_ml4_s1c_agent_test10_all_test.json}  # few_shot
+  - evaluate: {pred: agent_c/v4a_glm_s0_test, images: agent_test10, split: test, expect: p30_v4a_glm_s0_agent_test10_all_test.json}
+  - evaluate: {pred: agent_c/v4a_glm_s1c_test, images: agent_test10, split: test, expect: p30_v4a_glm_s1c_agent_test10_all_test.json}  # few_shot
+  # PENDING (Qwen job): - evaluate: {pred: agent_c/v4a_q122_s0_test, images: agent_test10, split: test, expect: p30_v4a_q122_s0_agent_test10_all_test.json}
+  # PENDING (Qwen job): - evaluate: {pred: agent_c/v4a_q122_s1c_test, images: agent_test10, split: test, expect: p30_v4a_q122_s1c_agent_test10_all_test.json}  # few_shot
+  # verbatim-name zero-shot reference on the same images (MM-GDINO-L, raw class names)
+  - evaluate: {pred: proposals/mmgdino_l, images: agent_dev10, split: valid, expect: p30_ref_mmgdino_l_agent_dev10_dev_valid.json}
+  - evaluate: {pred: proposals/mmgdino_l, images: agent_test10, split: test, expect: p30_ref_mmgdino_l_agent_test10_all_test.json}
+  # 10-shot reference (official 10-shot split: more labels than the 1-shot agent); dev only (no test predictions)
+  # NOT AVAILABLE (fused/fs_top has valid predictions only): - evaluate: {pred: fused/fs_top, images: agent_test10, split: test, expect: p30_ref_fs_top_agent_test10_all_test.json}
+  - evaluate: {pred: fused/fs_top, images: agent_dev10, split: valid, expect: p30_ref_fs_top_agent_dev10_dev_valid.json}
+  # v4a on the mt2 mini-test (200 images), Claude Opus 5.5 only (chosen on dev: astra's dev mAP was within noise of
+  # Opus at about 5x the tokens, so astra on mt2 did not fit the subscription budget); same command, --images
+  # configs/rf100vl/lists/mt2_test.json --split test, tags v4a_opus_s0_mt2 / v4a_opus_s1c_mt2
+  # PENDING (owner: no Anthropic runs until decided): - evaluate: {pred: agent_c/v4a_opus_s0_mt2, images: mt2, split: test, expect: p30_v4a_opus_s0_mt2_all_test.json}
+  # PENDING (owner: no Anthropic runs until decided): - evaluate: {pred: agent_c/v4a_opus_s1c_mt2, images: mt2, split: test, expect: p30_v4a_opus_s1c_mt2_all_test.json}  # few_shot
+  - evaluate: {pred: proposals/sam3, images: mt2, split: test, expect: zs_sam3_mt2_all_test.json}
+  - evaluate: {pred: proposals/mmgdino_l, images: mt2, split: test, expect: zs_mmgdino_l_mt2_all_test.json}
+  - evaluate: {pred: A/five_q122_4way_tight, images: mt2, split: test, expect: p30_ref_top_tight_mt2_all_test.json}
+  # NOT AVAILABLE (fused/fs_top has valid predictions only): - evaluate: {pred: fused/fs_top, images: mt2, split: test, expect: p30_ref_fs_top_mt2_all_test.json}

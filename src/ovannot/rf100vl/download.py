@@ -4,7 +4,7 @@ Usage (download on the login node, which has internet; convert anywhere)::
 
     hf download probicheaux/rf100-vl-fsod --repo-type dataset \\
         --revision 4bcf86c4cc58f3afecfb6fe7b3a541b33bfbb301
-    uv run python datasets/rf100vl/download.py --snapshot <path printed by hf download>
+    uv run python -m ovannot.rf100vl.download --snapshot <path printed by hf download>
 
 Output, under ``$OVANNOT_DATA/rf100vl/`` (default ``data/rf100vl/``)::
 
@@ -12,7 +12,7 @@ Output, under ``$OVANNOT_DATA/rf100vl/`` (default ``data/rf100vl/``)::
     <dataset>/<split>/images/<file_name>
     manifest.json                               # source revision, counts, checks
 
-The mirror (decision D10, Q3 in question.txt) stores one row per image with its boxes in COCO
+The mirror (decision D10, Q3 in logs/question.txt) stores one row per image with its boxes in COCO
 ``[x, y, w, h]`` pixels, and the category lists per dataset and split in
 ``dataset_metadata.json``. Its category ids are already cleaned like the official ``rf100vl``
 package (Roboflow's placeholder category 0 removed, ids shifted to start at 0). Idempotent: a

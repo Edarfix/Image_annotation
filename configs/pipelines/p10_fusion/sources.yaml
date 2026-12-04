@@ -1,9 +1,10 @@
-# Box sources of the fusion pipeline (pipelines/p10_fusion): every model whose boxes can be fused.
+# Box sources of the fusion pipeline (configs/pipelines/p10_fusion): every model whose boxes can be fused.
 # A source is the cached output of ONE model step (GPU or API), one JSON line per image in
 # cache/rf100vl/<cache>/<dataset>/<split>.jsonl. Fields:
 #   family    detector | mllm (one call per image, boxes in the answer) | finetuned (detector trained
 #             on labels: few_shot, or on pseudo-labels: distilled)
-#   setting   zero_shot | few_shot | distilled (zero-shot + unlabelled train images)
+#   setting   zero_shot | zero_shot_llm_names (names rewritten by an LLM) | few_shot | distilled
+#             (zero-shot + unlabelled train images)
 #   names     what the model is prompted with: raw class names, or names rewritten by an LLM from
 #             the names alone (configs/rf100vl/names/<llm>.json)
 #   cache     directory per split: test (full test, or the mini-test images when `coverage` says
@@ -33,7 +34,7 @@ sources:
   sam3_mx:
     model: SAM 3 + Mistral Large 4 name expansion
     family: detector
-    setting: zero_shot
+    setting: zero_shot_llm_names
     names: llm (mistral-large-4, one API call per dataset, class names only)
     how: >-
       SAM 3 as `sam3`, prompted with the raw name AND up to 3 phrases per class written by Mistral
@@ -48,7 +49,7 @@ sources:
     results: {test: zs_sam3_mx_all_test.json}
 
   mmgdino_l:
-    model: MM-Grounding-DINO-L (openmmlab-community/mm_grounding_dino_large_all; revision TODO(verify))
+    model: MM-Grounding-DINO-L (openmmlab-community/mm_grounding_dino_large_all, configs/models/mmgdino_l.yaml)
     family: detector
     setting: zero_shot
     names: raw
@@ -64,7 +65,7 @@ sources:
   mmgdino_l_mx:
     model: MM-Grounding-DINO-L + Mistral Large 4 name expansion
     family: detector
-    setting: zero_shot
+    setting: zero_shot_llm_names
     names: llm (mistral-large-4)
     how: As `mmgdino_l`, captions built from the raw names and the LLM phrases; phrases merged by self-WBF.
     cache: {test: proposals/mmgdino_l_mx, valid: proposals/mmgdino_l_mx}
@@ -73,7 +74,7 @@ sources:
     call: SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_l @configs/rf100vl/lists/all.txt --splits test,valid --names-file configs/rf100vl/names/mistral-large-4.json --tag mx
 
   mmgdino_b:
-    model: MM-Grounding-DINO-B (local transformers conversion /lustre/work/pdl16831/shared/models/hf_local/mmgdino_base; original checkpoint and licence TODO(verify))
+    model: MM-Grounding-DINO-B (openmmlab-community/mm_grounding_dino_base_all, local copy, configs/models/mmgdino_b.yaml)
     family: detector
     setting: zero_shot
     names: raw
@@ -82,6 +83,20 @@ sources:
     cost: {gpu_s_per_image: 0.126}
     call: SOTA_PY=$PWD/../.envs/Image_annotation__arm-container-tf457/bin/python sbatch --gres=gpu:4 --time=04:00:00 scripts/slurm/propose.sbatch mmgdino_b @configs/rf100vl/lists/all.txt --splits test,valid
     results: {test: zs_mmgdino_b_all_test.json}
+
+  yoloe:
+    model: YOLOE-11-L (yoloe-11l-seg.pt, Ultralytics; configs/models/yoloe_11l.yaml, AGPL-3.0)
+    family: detector
+    setting: zero_shot
+    names: raw
+    how: >-
+      Text prompts: one MobileCLIP text embedding per verbatim class name (set_classes); the image at
+      640 px, end-to-end head, every box with conf >= 0.001, at most 500 per image (propose.py).
+      Checkpoint chosen on dev among yoloe-26x / 26l / 11l / v8l at 640 px and 26x at 1280 px
+      (results/metrics/yoloe/*_dev_valid.json: 6.03 / 7.18 / 7.51 / 7.37 / 4.67).
+    cache: {test: proposals/yoloe_11l, valid: proposals/yoloe_11l}
+    cost: {gpu_s_per_image: 0.031}  # full test, 1 B200, model call incl. set_classes (logs/rf100vl/rfvl_a1_yoloe_gputime_192365.log, 14446 images); the efficient selection of 2026-12-03 used the dev measurement 0.077 (rfvl_a1_yoloe_dev_191377.log), logs/question.txt Q8 addendum
+    call: sbatch -J rfvl_a1_yoloe_test --gres=gpu:2 --time=01:30:00 scripts/slurm/yoloe.sbatch yoloe_11l @configs/rf100vl/lists/all.txt --splits test  # dev: --splits valid (venv: scripts/setup/yoloe_env.sh)
 
   mllm_q122:
     model: Qwen3.5-122B-A10B (configs/models/qwen3_5_122b.yaml), vLLM, tensor parallel 2
@@ -145,7 +160,7 @@ sources:
     coverage: mt5
     how: One call per image, prompt v2, boxes in pixels (chosen on dev10).
     cache: {test: proposals/mllm_B2_sonnet_v2}
-    cost: {subscription: "Claude, about 30k tokens per image (results/usage/subscription_usage.jsonl)"}
+    cost: {subscription: "Claude, about 2.0k input (incl. cache) + 0.3k output tokens per image (500 calls of B2_sonnet_v2 in results/usage/subscription_usage.jsonl; corrected 2026-12-03, was 30k)"}
     call: python -m ovannot.rf100vl.mllm --backend claude_cli --model sonnet --coords pixel --prompt-file configs/rf100vl/prompts/mllm_detect_v2.json --images configs/rf100vl/lists/mt5_test.json --tag B2_sonnet_v2  # exact flags TODO(verify)
 
   mllm_gpt:
@@ -171,7 +186,7 @@ sources:
 
   # ---- trained detectors ----------------------------------------------------------------------
   ft_mmgdino_b:
-    model: MM-Grounding-DINO-B fine-tuned per dataset on the official 10 shots (v2; pipelines/p20_finetune)
+    model: MM-Grounding-DINO-B fine-tuned per dataset on the official 10 shots (v2; configs/pipelines/p20_finetune)
     family: finetuned
     setting: few_shot
     names: raw

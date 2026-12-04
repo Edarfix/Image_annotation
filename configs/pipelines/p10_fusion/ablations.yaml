@@ -1,0 +1,52 @@
+# Ablation studies of the standard pipeline (A1, 2026-12-02; protocol and decision rule in
+# logs/question.txt Q8). Run on the login node, CPU only, from the cached predictions:
+#   python -m ovannot.rf100vl.tune_fusion ablate <study> --stage dev    # leave-one-out + backward elimination
+#   python -m ovannot.rf100vl.tune_fusion ablate <study> --stage test   # one-shot confirmation (held-out 95)
+# Results: results/metrics/ablation/<study>_dev_valid.json and <study>_all_test.json.
+# Structure of every configuration: the detectors fused at equal weights (IoU 0.7; or the judged
+# variant when `judge` is a component), at weight w_det, + each MLLM's boxes (SAM 3-tightened when
+# `tight` is a component and the source has a tightening cache) at weight 1, WBF IoU 0.7. Weights
+# are the frozen ones of `five` / `five_4way`, never re-tuned here.
+min_gain: 0.3  # a component stays only if removing it costs >= 0.3 held-out test mAP
+
+studies:
+  _check_top_tight:  # reproduces top_tight (check of the in-memory scorer only)
+    setting: zero_shot_llm_names
+    detectors: [sam3, mmgdino_l, mmgdino_b, sam3_mx, mmgdino_l_mx]
+    mllms: [mllm_q122, mllm_ml4, mllm_glm]
+    tight: true
+    judge: {variant: five_judged, detectors: [sam3, mmgdino_l, mmgdino_b, sam3_mx, mmgdino_l_mx]}
+    w_det: 5
+
+  zero_shot:  # verbatim class names only (logs/question.txt Q8 a); no judge exists for verbatim boxes
+    setting: zero_shot
+    detectors: [sam3, mmgdino_l, mmgdino_b, yoloe]
+    mllms: [mllm_q122, mllm_ml4, mllm_glm, mllm_q9]
+    tight: true
+    w_det: 5
+
+  zero_shot_llm_names:  # + sources prompted with LLM-rewritten names and the cached judge
+    setting: zero_shot_llm_names
+    detectors: [sam3, mmgdino_l, mmgdino_b, sam3_mx, mmgdino_l_mx, yoloe]
+    mllms: [mllm_q122, mllm_ml4, mllm_glm, mllm_q9]
+    tight: true
+    judge: {variant: five_judged, detectors: [sam3, mmgdino_l, mmgdino_b, sam3_mx, mmgdino_l_mx]}
+    w_det: 5
+
+  # Efficient pipelines (logs/question.txt Q8 f): every subset of the cheap sources with at most
+  # max_gpu_s B200 GPU-s per image (no per-image API call), same structure, best dev mAP.
+  efficient_zero_shot:
+    kind: efficient
+    setting: zero_shot
+    detectors: [sam3, mmgdino_b, yoloe]
+    mllms: [mllm_q9]
+    max_gpu_s: 0.3
+    w_det: 5
+
+  efficient_zero_shot_llm_names:
+    kind: efficient
+    setting: zero_shot_llm_names
+    detectors: [sam3, sam3_mx, mmgdino_b, yoloe]
+    mllms: [mllm_q9]
+    max_gpu_s: 0.3
+    w_det: 5

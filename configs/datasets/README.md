@@ -1,10 +1,13 @@
-# RF100-VL
+# Datasets: RF100-VL
+
+The benchmark data, its dataset groups (`rf100vl_dev.yaml`, `rf100vl_all.yaml`) and how to
+rebuild it. The files themselves live in `data/rf100vl/` (`$OVANNOT_DATA`, git-ignored).
 
 Roboflow100-VL (Robicheaux et al., NeurIPS 2025 D&B, arXiv 2505.20612; reading note in
 [papers/README.md](../../papers/README.md#rf100vl)). 100 detection datasets from Roboflow
 Universe in 7 domains, licensed Apache 2.0.
 
-**State: loader, conversion and dev subset done (2026-10-28, D12).** Annotator instructions are
+**State: conversion and dev subset done (2026-10-28, D12).** Annotator instructions are
 still missing (see "Open points").
 
 ## Use
@@ -14,12 +17,11 @@ still missing (see "Open points").
 hf download probicheaux/rf100-vl-fsod --repo-type dataset \
     --revision 4bcf86c4cc58f3afecfb6fe7b3a541b33bfbb301
 # anywhere: one COCO folder per dataset and split under $OVANNOT_DATA/rf100vl/
-uv run python datasets/rf100vl/download.py --snapshot <snapshot folder>
+uv run python -m ovannot.rf100vl.download --snapshot <snapshot folder>
 ```
 
-`loader.py` registers `rf100vl`; its config is `{name: <dataset>}`. Image ids are
-`<split>/<coco id>`. Few-shot exemplars are the boxes of the `train` split (the official
-10-shot examples). The domains in `domains.json` are copied from the official package.
+Image ids are `<split>/<coco id>`. Few-shot exemplars are the boxes of the `train` split (the official
+10-shot examples). The domains in `configs/rf100vl/domains.json` are copied from the official package.
 
 ## Dev subset (D3, D12)
 

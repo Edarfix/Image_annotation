@@ -1,5 +1,5 @@
-# Generated from the RF100-VL-FSOD mirror counts (2026-10-28); see datasets/rf100vl/README.md.
-# Dev subset (D3, question.txt Q1): per domain, the dataset with the largest `valid` split.
+# Generated from the RF100-VL-FSOD mirror counts (2026-10-28); see configs/datasets/README.md.
+# Dev subset (D3, logs/question.txt Q1): per domain, the dataset with the largest `valid` split.
 loader: rf100vl
 splits: {dev: valid, test: test}
 datasets:

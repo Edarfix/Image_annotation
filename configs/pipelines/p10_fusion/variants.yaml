@@ -1,0 +1,104 @@
+# Named configurations of the fusion pipeline: sources -> WBF -> optional judge -> evaluate.
+# Run on the login node (CPU, cached boxes only):
+#   python -m ovannot.rf100vl.recipe p10_fusion:<variant> [--split valid --group dev] [--check]
+# Fields:
+#   src      {name: weight}; a name is a source of sources.yaml, `<source>@tight` (its SAM 3-tightened
+#            boxes) or another variant (fused first, then used as one source). One source and no
+#            judge = the source alone.
+#   iou      WBF IoU threshold (default 0.7, every fusion of the project).
+#   judge    MLLM crop verifier: re-scores the fused boxes with P(yes) (rescore.py); its scores are
+#            cached only for the boxes it saw (`five` on test and dev).
+#   out      cache directory of the result per split (default fused/<variant>); existing names are
+#            kept so that stored outputs are reused.
+#   eval     evaluation sets: test (full test), mt5 (500 test images), valid (dev); `expect` names the
+#            stored results JSON that the run must reproduce (results/metrics/).
+#   setting  zero_shot (image + verbatim class names) | zero_shot_llm_names (class names rewritten
+#            by an LLM) | few_shot | few_shot_llm_names | distilled_llm_names (AGENTS.md rule 5).
+# Weights and IoU of every variant were frozen on dev before its test run. Older variants:
+# variants_archive.yaml (read too); component choice: ablations.yaml (python -m
+# ovannot.rf100vl.tune_fusion ablate <study> --stage dev|test).
+
+variants:
+  # ---- each source alone ----------------------------------------------------------------------
+  sam3: {src: {sam3: 1}, setting: zero_shot, eval: {valid: zs_sam3_dev_valid.json, test: zs_sam3_all_test.json, mt5: B/B_ref_sam3_mt5_all_test.json}}
+  sam3_mx: {src: {sam3_mx: 1}, setting: zero_shot_llm_names, eval: {valid: zs_sam3_mx_dev_valid.json, test: zs_sam3_mx_all_test.json}}
+  mmgdino_l: {src: {mmgdino_l: 1}, setting: zero_shot, eval: {valid: zs_mmgdino_l_dev_valid.json, test: zs_mmgdino_l_all_test.json}}
+  mmgdino_l_mx: {src: {mmgdino_l_mx: 1}, setting: zero_shot_llm_names, eval: {valid: zs_mmgdino_l_mx_dev_valid.json, test: zs_mmgdino_l_mx_all_test.json}}
+  mmgdino_b: {src: {mmgdino_b: 1}, setting: zero_shot, eval: {valid: zs_mmgdino_b_dev_valid.json, test: zs_mmgdino_b_all_test.json}}
+  yoloe: {src: {yoloe: 1}, setting: zero_shot, eval: {valid: yoloe/yoloe_11l_dev_valid.json, test: yoloe/yoloe_11l_all_test.json}}
+  mllm_q122: {src: {mllm_q122: 1}, setting: zero_shot, eval: {valid: B_mllm_q122_dev_valid.json, test: zs_mllm_q122_all_test.json}}
+  mllm_q122_tight: {src: {mllm_q122@tight: 1}, setting: zero_shot, eval: {valid: A/A_dev_mllm_q122_tight_dev_valid.json, test: A/A_tight_mllm_q122_all_test.json}}
+  mllm_q9: {src: {mllm_q9: 1}, setting: zero_shot, eval: {valid: B_mllm_q9_dev_valid.json, test: zs_mllm_q9_all_test.json}}
+  mllm_ml4: {src: {mllm_ml4: 1}, setting: zero_shot, eval: {valid: A/A_dev_mllm_B2_ml4_v2low_dev_dev_valid.json, test: zs_mllm_ml4v2_all_test.json, mt5: zs_mllm_ml4v2_mt5_all_test.json}}
+  mllm_glm: {src: {mllm_glm: 1}, setting: zero_shot, eval: {valid: A/A_dev_mllm_B2_glm_v2_dev_dev_valid.json, test: zs_mllm_glmv2_all_test.json}}
+  mllm_ml4_tight: {src: {mllm_ml4@tight: 1}, setting: zero_shot, eval: {valid: A/A_dev_mllm_B2_ml4_v2low_dev_tb_dev_valid.json, test: zs_mllm_ml4v2_tight_all_test.json}}
+  mllm_glm_tight: {src: {mllm_glm@tight: 1}, setting: zero_shot, eval: {valid: A/A_dev_mllm_B2_glm_v2_dev_tb_dev_valid.json, test: zs_mllm_glmv2_tight_all_test.json}}
+  mllm_sonnet: {src: {mllm_sonnet: 1}, setting: zero_shot, eval: {mt5: B/B2_sonnet_v2_mt5_all_test.json}}
+  mllm_gpt: {src: {mllm_gpt: 1}, setting: zero_shot, eval: {mt5: B/B_gpt_mt5_all_test.json}}
+  mllm_q3vl30: {src: {mllm_q3vl30: 1}, setting: zero_shot, eval: {mt5: B/B_q3vl30_mt5_all_test.json}}
+  # ---- zero_shot (verbatim names): pipelines chosen by the ablation (ablations.yaml, Q8 d/f) ---
+  zs_det3:
+    title: "Strict zero-shot detector fusion: SAM 3 + MM-GDINO-L + MM-GDINO-B (verbatim names)"
+    src: {sam3: 1, mmgdino_l: 1, mmgdino_b: 1}
+    setting: zero_shot
+    eval: {valid: zs_det3_dev_valid.json, test: zs_det3_all_test.json}
+  zs_det:
+    title: "Detector fusion kept by the ablation: SAM 3 + MM-GDINO-L (verbatim names)"
+    src: {sam3: 1, mmgdino_l: 1}
+    setting: zero_shot
+    eval: {valid: zs_det_dev_valid.json, test: zs_det_all_test.json}
+  zs_best:
+    title: "Best zero_shot: `zs_det` + the three MLLMs' boxes tightened by SAM 3"
+    src: {zs_det: 5, mllm_q122@tight: 1, mllm_ml4@tight: 1, mllm_glm@tight: 1}
+    setting: zero_shot
+    eval: {valid: zs_best_dev_valid.json, test: zs_best_all_test.json}
+  zs_eff_det: {src: {sam3: 1, yoloe: 1}, setting: zero_shot}
+  zs_eff:
+    title: "Efficient zero_shot (<= 0.3 GPU-s/img): SAM 3 + YOLOE + Qwen3.5-9B boxes"
+    src: {zs_eff_det: 5, mllm_q9: 1}
+    setting: zero_shot
+    eval: {valid: zs_eff_dev_valid.json, test: zs_eff_all_test.json}
+
+  # ---- zero_shot_llm_names: chosen pipelines ---------------------------------------------------
+  top_tight:
+    title: "Best zero_shot_llm_names (ablation-confirmed, = zsl_best): judged `five` + the three MLLMs' boxes tightened by SAM 3"
+    src: {five_judged: 5, mllm_q122@tight: 1, mllm_ml4@tight: 1, mllm_glm@tight: 1}
+    out: {test: A/five_q122_4way_tight}
+    setting: zero_shot_llm_names
+    eval: {test: zs_five_q122_4way_tight_all_test.json, valid: A/A_dev_4way_tb_five_q122_dev_valid.json}
+  zsl_eff:
+    title: "Efficient zero_shot_llm_names (<= 0.3 GPU-s/img): SAM 3 with LLM names + Qwen3.5-9B boxes"
+    src: {sam3_mx: 5, mllm_q9: 1}
+    setting: zero_shot_llm_names
+    eval: {valid: zsl_eff_dev_valid.json, test: zsl_eff_all_test.json}
+
+  # ---- detector fusion with LLM-rewritten names, and its judged version (zero_shot_llm_names) --
+  five:
+    title: "`five`: the five detector sources"
+    src: {sam3: 1, mmgdino_l: 1, mmgdino_b: 1, sam3_mx: 1, mmgdino_l_mx: 1}
+    setting: zero_shot_llm_names
+    eval: {test: zs_five_all_test.json, mt5: B/B_ref_five_mt5_all_test.json}
+
+  five_judged:
+    title: "`five` re-scored by the Qwen3.5-122B crop verifier"
+    src: {five: 1}
+    judge: {verify: verify/q122_five_desc, alpha: 0.25, p_rest: 0.05}  # frozen on dev
+    out: fused/five_q122
+    setting: zero_shot_llm_names
+    eval: {test: zs_top_q122_all_test.json}
+
+  # ---- few-shot (10 shots) and distilled ------------------------------------------------------
+  ft_b: {src: {ft_mmgdino_b: 1}, setting: few_shot, eval: {test: fs_ft_b_v2_all_test.json}}
+  ft_l: {src: {ft_mmgdino_l: 1}, setting: few_shot, eval: {test: fs_ft_l_v2_all_test.json}}
+  fs_bl:
+    src: {ft_mmgdino_b: 1, ft_mmgdino_l: 1}
+    out: fused/fs_bl_0.7
+    setting: few_shot
+    eval: {test: fs_bl_0.7_all_test.json}
+  fs_top:
+    title: "Few-shot top: fine-tuned MM-GDINO-B + -L + zero-shot `five`"
+    src: {ft_mmgdino_b: 2, ft_mmgdino_l: 2, five: 1}
+    out: fused/fs_bl_five
+    setting: few_shot_llm_names
+    eval: {test: fs_bl_five_all_test.json}
+  distilled: {src: {distilled_b: 1}, setting: distilled_llm_names, eval: {test: zs_distill5q_t0.3_all_test.json}}

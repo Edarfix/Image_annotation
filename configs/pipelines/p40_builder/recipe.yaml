@@ -1,0 +1,14 @@
+id: p40_builder
+title: Claude Code (Opus 5.5) builds a detection pipeline per dataset from its 10 shots; the harness runs it on held-out images
+setting: few_shot
+flavour: one agent session per dataset (subscription tokens + 1 GPU); design logs/question.txt Q-A2-1
+model_steps:
+  # login node, detached; submits one 1-GPU holder job rfvl_a2_<sid> per session (at most 2 at a time)
+  - setsid nohup python -m ovannot.rf100vl.builder.run --datasets dev --split valid --tag pilot_v1 --parallel 2 >> logs/rf100vl/builder/pilot_v1.log 2>&1 &
+  # references on the same data (cached predictions, CPU): fs_top and p20 ft-MM-GDINO-L, all valid images and the odd half
+  - python -m ovannot.rf100vl.evaluate --pred fused/fs_bl_five --split valid --group dev --name p40ref_fs_top [--parity odd]
+  - python -m ovannot.rf100vl.evaluate --pred proposals/ft_mmgdino_l_v2 --split valid --group dev --name p40ref_ft_l_v2 [--parity odd]
+  - python -m ovannot.rf100vl.evaluate --pred fused/five --split valid --group dev --name p40ref_five [--parity odd]
+  - python -m ovannot.rf100vl.evaluate --pred builder/pilot_v1 --split valid --group dev --name p40_pilot_v1 [--parity odd]  # 3 datasets; ufba-425, apoce-... FAILED (usage limit), not scored
+steps:
+  - evaluate: {pred: builder/pilot_v1, split: valid, expect: p40_pilot_v1_dev_valid.json}  # --split valid --group dev (3 of 5 datasets: a pilot)

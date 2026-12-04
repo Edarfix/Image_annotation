@@ -1,14 +1,14 @@
 # Configurations
 
-YAML files, loaded with `ovannot.core.config.load_config`: `extends:` composes files and
-dotted overrides (`key.sub=value`) adjust them from the command line. The pydantic models that
-validate each kind are added with the code that uses them.
+YAML files read by the RF100-VL code (`src/ovannot/rf100vl/`) and the leaderboard and report
+builders.
 
 | Folder | One file per | Holds | From |
 |---|---|---|---|
 | `models/` | model | `kind` (wrapper), exact checkpoint and revision, licence and where it was checked, endpoint or device, precision, coordinate format and its source | M2 |
-| `datasets/` | dataset or subset | loader name, data paths, splits, dev subset | M1 |
-| `experiments/` | experiment | pipeline, dataset, setting, overrides of the pipeline's `config.yaml` | M3 |
+| `datasets/` | dataset group | the RF100-VL datasets of a group (`rf100vl_dev`, `rf100vl_all`) | M1 |
+| `pipelines/` | pipeline | sources, fusion variants (frozen weights), recipes (model commands + the results each step must reproduce), README | |
+| `rf100vl/` | input of the RF100-VL pipelines | evaluation lists, LLM-expanded names, prompts, agent and builder settings | |
 
 No secret goes in these files: tokens and keys come from the environment (`HF_TOKEN`,
 `ROBOFLOW_API_KEY`).

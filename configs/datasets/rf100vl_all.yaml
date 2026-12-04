@@ -1,4 +1,4 @@
-# Generated from the RF100-VL-FSOD mirror counts (2026-10-28); see datasets/rf100vl/README.md.
+# Generated from the RF100-VL-FSOD mirror counts (2026-10-28); see configs/datasets/README.md.
 # All 100 datasets; final reports also average over the 95 not in the dev subset (D3).
 loader: rf100vl
 splits: {dev: valid, test: test}

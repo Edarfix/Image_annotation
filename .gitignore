@@ -8,8 +8,6 @@ __pycache__/
 build/
 dist/
 
-# Local tools (Node.js, mermaid-cli, headless Chrome) installed by scripts/setup_mermaid.sh
-.tools/
 node_modules/
 
 # Secrets (HF_TOKEN, ROBOFLOW_API_KEY, ...) are read from the environment, never committed
@@ -25,17 +23,11 @@ node_modules/
 *.pth
 *.safetensors
 
-# Paper PDFs are fetched by papers/download_papers.py
-papers/pdf/
+# Paper PDFs (arXiv links in papers/README.md)
+papers/*.pdf
 
 # Server and job logs
 logs/
-
-# Runs: only metrics.json and config.resolved.yaml are versioned
-results/runs/**
-!results/runs/*/
-!results/runs/*/metrics.json
-!results/runs/*/config.resolved.yaml
 
 # Anything confidential (proprietary datasets, their runs, concept cards, reports)
 # lives in a directory whose name ends with _private

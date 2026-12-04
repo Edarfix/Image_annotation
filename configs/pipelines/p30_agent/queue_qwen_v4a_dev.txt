@@ -1,0 +1,4 @@
+# agent v4a on dev (agent_qwen.sbatch queue: TAG|IMAGES|SPLIT|run.py args); Qwen3.5-122B, thinking off, frame rel1000
+v4a_q122_s0_dev|configs/rf100vl/lists/agent_dev10_valid.json|valid|--shots 0 --user configs/rf100vl/agent/prompts/user_v4.txt --system configs/rf100vl/agent/prompts/system_v4.md --max-calls 12 --max-turns 16 --workers 4 --coords rel1000 --ruler
+v4a_q122_s1_dev|configs/rf100vl/lists/agent_dev10_valid.json|valid|--shots 1 --user configs/rf100vl/agent/prompts/user_v4_1shot.txt --system configs/rf100vl/agent/prompts/system_v4.md --max-calls 12 --max-turns 16 --workers 4 --coords rel1000 --ruler
+v4a_q122_s1c_dev|configs/rf100vl/lists/agent_dev10_valid.json|valid|--shots 1 --example-crops --user configs/rf100vl/agent/prompts/user_v4_1shot_crops.txt --system configs/rf100vl/agent/prompts/system_v4.md --max-calls 12 --max-turns 16 --workers 4 --coords rel1000 --ruler
