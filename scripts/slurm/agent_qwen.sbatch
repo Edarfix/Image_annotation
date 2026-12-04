@@ -15,8 +15,9 @@ NAME=$1; QUEUE=$2
 SIF=/lustre/work/pdl16831/shared/vllm-sifs/vllm_cuda13.sif
 PORT=$((20000 + SLURM_JOB_ID % 20000))  # one port per job: vLLM binds with SO_REUSEPORT
 SERVED=$(grep -E '^served_model_name:' configs/models/$NAME.yaml | sed -E 's/^served_model_name: *//')
-for _ in $(seq 1 180); do [[ -s cache/rf100vl/agent/server_C.txt ]] && break; sleep 10; done  # SAM 3 job up
-SERVER=$(cut -d' ' -f1 cache/rf100vl/agent/server_C.txt)
+SERVER_FILE=${SERVER_FILE:-cache/rf100vl/agent/server_C.txt}  # written by agent_sam3_server.sbatch
+for _ in $(seq 1 180); do [[ -s $SERVER_FILE ]] && break; sleep 10; done  # SAM 3 job up
+SERVER=$(cut -d' ' -f1 "$SERVER_FILE")
 stop_vllm() {  # every vLLM process of THIS job
   local pids
   pids=$(scontrol listpids "$SLURM_JOB_ID" 2>/dev/null | awk 'NR > 1 {print $1}' |

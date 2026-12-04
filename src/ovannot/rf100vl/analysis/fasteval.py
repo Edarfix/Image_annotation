@@ -56,7 +56,7 @@ def datasets() -> list[str]:
 
 
 def domains() -> dict[str, str]:
-    return json.loads((ROOT / "datasets/rf100vl/domains.json").read_text())["domains"]
+    return json.loads((ROOT / "configs/rf100vl/domains.json").read_text())["domains"]
 
 
 @dataclass

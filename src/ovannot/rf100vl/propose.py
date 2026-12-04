@@ -11,6 +11,10 @@ Models (the setting is zero-shot: class names only):
 - ``mmgdino``: ``MMGroundingDinoForObjectDetection``, all class names in one caption
   ("a. b. c."), split in chunks under the 256-token limit; class score = mean of the sigmoid
   logits over the class's tokens (mmdet's ``convert_grounding_to_cls_scores``).
+- ``yoloe_*``: YOLOE (Ultralytics ``YOLOE``, text prompts): one MobileCLIP text embedding per class
+  name (``set_classes``), end-to-end head, boxes down to ``--threshold`` (default 0.001 for YOLOE,
+  the Ultralytics evaluation threshold). Runs in the venv Image_annotation__arm-container-yoloe
+  (``scripts/setup/yoloe_env.sh``); checkpoints in ``configs/models/yoloe_*.yaml``.
 
 Usage: python propose.py --model sam3 --datasets a,b --splits valid,test --out DIR
        [--shard i/n] (datasets are split round-robin between shards, one per GPU).
@@ -49,6 +53,17 @@ MMGDINO = {
     "mmgdino_b": "/lustre/work/pdl16831/shared/models/hf_local/mmgdino_base",
     "gdino_t": _snap(SHARED_HUB, "IDEA-Research/grounding-dino-tiny"),
     "gdino_b": _snap(SHARED_HUB, "IDEA-Research/grounding-dino-base"),
+}
+
+
+# YOLOE checkpoints (Ultralytics release assets v8.4.0, sha256 in configs/models/yoloe_*.yaml),
+# downloaded on the login node to $WORKING_DIR/.cache/ultralytics.
+ULTRA = common.WORKING_DIR / ".cache/ultralytics"
+YOLOE = {
+    "yoloe_26x": "yoloe-26x-seg.pt",
+    "yoloe_26l": "yoloe-26l-seg.pt",
+    "yoloe_11l": "yoloe-11l-seg.pt",
+    "yoloe_v8l": "yoloe-v8l-seg.pt",
 }
 
 
@@ -174,14 +189,49 @@ class MMGDinoProposer:
         return boxes, scores, labels
 
 
+class YoloeProposer:
+    """YOLOE with text prompts: the class names of the dataset are the vocabulary."""
+
+    def __init__(self, weights: str, device: str, threshold: float, imgsz: int, max_det: int):
+        # Offline, no telemetry, no auto-install, settings and weights under $WORKING_DIR/.cache.
+        os.environ.setdefault("YOLO_CONFIG_DIR", str(ULTRA / "config"))
+        os.environ.update(YOLO_OFFLINE="1", YOLO_AUTOINSTALL="0", YOLO_VERBOSE="0")
+        from ultralytics import YOLOE as _YOLOE
+        from ultralytics.utils import SETTINGS
+
+        SETTINGS.update({"sync": False, "weights_dir": str(ULTRA)})
+        self.model = _YOLOE(str(ULTRA / weights))
+        self.device, self.threshold, self.imgsz, self.max_det = device, threshold, imgsz, max_det
+        self._names: list[str] | None = None
+
+    @torch.inference_mode()
+    def __call__(self, image: Image.Image, names: list[str]) -> tuple[list, list, list]:
+        if names != self._names:
+            self.model.set_classes(list(names))
+            self._names = list(names)
+        r = self.model.predict(
+            image,
+            conf=self.threshold,
+            imgsz=self.imgsz,
+            max_det=self.max_det,
+            device=self.device,
+            verbose=False,
+        )[0]
+        b = r.boxes
+        xyxy, conf, cls = b.xyxy.float().cpu(), b.conf.float().cpu(), b.cls.int().cpu()
+        return xyxy.tolist(), conf.tolist(), cls.tolist()
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
-    p.add_argument("--model", required=True, choices=["sam3", *MMGDINO])
+    p.add_argument("--model", required=True, choices=["sam3", *MMGDINO, *YOLOE])
     p.add_argument("--datasets", required=True, help="comma list, or @file with one per line")
     p.add_argument("--splits", default="valid,test")
     p.add_argument("--out", required=True)
     p.add_argument("--shard", default="0/1")
-    p.add_argument("--threshold", type=float, default=0.01)
+    p.add_argument("--threshold", type=float, default=None, help="0.01 (0.001 for YOLOE)")
+    p.add_argument("--imgsz", type=int, default=640, help="yoloe: inference image size")
+    p.add_argument("--device", default="cuda", help="cuda, or cpu (yoloe only)")
     p.add_argument("--batch", type=int, default=16, help="sam3: prompts per forward")
     p.add_argument("--topk", type=int, default=300, help="mmgdino: boxes per caption chunk")
     p.add_argument("--max-per-image", type=int, default=500)
@@ -199,9 +249,16 @@ def main() -> None:
     names_all = Path(ds[1:]).read_text().split() if ds.startswith("@") else ds.split(",")
     si, sn = map(int, args.shard.split("/"))
     mine = names_all[si::sn]
-    device = "cuda"
+    device = args.device
+    sync = torch.cuda.synchronize if device.startswith("cuda") else (lambda: None)
+    if args.threshold is None:
+        args.threshold = 0.001 if args.model in YOLOE else 0.01
     if args.model == "sam3":
         model = Sam3Proposer(device, args.threshold, args.batch)
+    elif args.model in YOLOE:
+        model = YoloeProposer(
+            YOLOE[args.model], device, args.threshold, args.imgsz, args.max_per_image
+        )
     else:
         model = MMGDinoProposer(MMGDINO[args.model], device, args.threshold, args.topk)
 
@@ -225,9 +282,14 @@ def main() -> None:
             recs = images(dataset, split)
             if args.limit:
                 recs = recs[: args.limit]
-            t0, lines = time.time(), []
+            t0, lines, t_model = time.time(), [], 0.0
             for image_id, path in recs:
-                b, s, lab = model(load_rgb(path), names)
+                img = load_rgb(path)
+                sync()
+                tm = time.perf_counter()
+                b, s, lab = model(img, names)
+                sync()
+                t_model += time.perf_counter() - tm
                 lab = [phrase_cls[x] for x in lab]
                 order = sorted(range(len(s)), key=lambda i: -s[i])[: args.max_per_image]
                 lines.append(
@@ -246,7 +308,8 @@ def main() -> None:
             dt = time.time() - t0
             print(
                 f"{args.model} {dataset} {split}: {len(recs)} images, {len(names)} classes, "
-                f"{dt:.0f}s ({dt / max(len(recs), 1):.2f}s/img)",
+                f"{dt:.0f}s ({dt / max(len(recs), 1):.2f}s/img; model call "
+                f"{t_model / max(len(recs), 1):.4f}s/img)",
                 flush=True,
             )
 

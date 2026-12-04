@@ -1,0 +1,12 @@
+# MM-Grounding-DINO-L (transformers MMGroundingDinoForObjectDetection): checkpoint record (rule 6) of
+# the RF100-VL sources mmgdino_l / mmgdino_l_mx (ovannot.rf100vl.propose --model mmgdino_l).
+kind: mmgdino
+checkpoint: openmmlab-community/mm_grounding_dino_large_all
+revision: 0445d0a0ae5f0fa6be689cf7243d4d0ef4ba7de0  # the HF snapshot in $WORKING_DIR/.cache/huggingface = current main (HF API, 2026-12-03)
+licence: apache-2.0
+licence_source: Hugging Face model metadata (cardData.license), checked 2026-12-03
+paper: "An Open and Comprehensive Pipeline for Unified Object Grounding and Detection (MM-Grounding-DINO), arXiv 2401.02361"
+runtime: transformers 4.57.6 ($WORKING_DIR/.envs/Image_annotation__arm-container-tf457); 5.13 shifts its boxes
+prompting: >-
+  All class names in one caption "a. b. c." (chunks under the 256-token limit); class score = mean
+  sigmoid logit over the class's tokens; top 300 boxes per chunk, score > 0.01; at most 500 per image.

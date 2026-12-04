@@ -63,7 +63,7 @@ def dataset_list(spec: str) -> list[str]:
 
 
 def domains() -> dict[str, str]:
-    return json.loads((ROOT / "datasets/rf100vl/domains.json").read_text())["domains"]
+    return json.loads((ROOT / "configs/rf100vl/domains.json").read_text())["domains"]
 
 
 def coco(dataset: str, split: str) -> dict:

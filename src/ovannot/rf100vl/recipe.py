@@ -1,4 +1,5 @@
-"""Run the CPU part of an RF100-VL pipeline from its recipe (``pipelines/<id>/recipe.yaml``).
+"""Run the CPU part of an RF100-VL pipeline from its recipe
+(``configs/pipelines/<id>/recipe.yaml``).
 
 A pipeline is a chain of steps over the prediction cache (``common.py``). The model steps
 (detectors, MLLMs, verifier, SAM 3 tightening, fine-tuning) run on GPUs or APIs and fill the
@@ -13,10 +14,11 @@ after them is CPU work, done here:
 
 ``include: [p12_zs_five]`` runs another recipe's steps first.
 
-The fusion pipeline (``pipelines/p10_fusion``) has no step list: its ``sources.yaml`` (box
+The fusion pipeline (``configs/pipelines/p10_fusion``) has no step list: its ``sources.yaml`` (box
 sources: cache per split, self-fusion, SAM 3 tightening) and ``variants.yaml`` (named fusions:
 sources and weights, IoU, optional judge, evaluation sets) are compiled into the same steps by
-``FusionPlan``. ``p10_fusion:top`` runs one variant (and what it is built from), ``p10_fusion``
+``FusionPlan`` (``variants_archive.yaml`` holds the older variants, still compiled and checked).
+``p10_fusion:top`` runs one variant (and what it is built from), ``p10_fusion``
 all of them. Directories are relative to
 ``cache/rf100vl``. Steps whose output already exists are skipped unless ``--force``.
 
@@ -45,18 +47,37 @@ from ovannot.rf100vl.rescore import rescore_dirs
 from ovannot.rf100vl.tighten_apply import load as load_tight
 from ovannot.rf100vl.tighten_apply import tighten_dirs
 
-PIPELINES = common.ROOT / "pipelines"
+PIPELINES = common.ROOT / "configs" / "pipelines"
 STEP_KINDS = ("fuse", "rescore", "tighten", "evaluate")
+
+
+VARIANT_FILES = ("variants.yaml", "variants_archive.yaml")
+
+
+def load_variants(folder: Path) -> dict:
+    """Named variants of a fusion pipeline: ``variants.yaml`` (the current ones) then
+    ``variants_archive.yaml`` (older variants kept so that every stored result is reproducible);
+    a name may appear in only one of them."""
+    out: dict = {}
+    for f in VARIANT_FILES:
+        if (folder / f).exists():
+            v = yaml.safe_load((folder / f).read_text()).get("variants") or {}
+            dup = set(v) & set(out)
+            if dup:
+                raise ValueError(f"{folder / f}: variants defined twice: {sorted(dup)}")
+            out.update(v)
+    return out
 
 
 class FusionPlan:
     """Compile variants of a fusion pipeline into recipe steps for one split (each source and
     each variant compiled once; outputs keep the names given in the YAML files)."""
 
-    def __init__(self, folder: Path, split: str) -> None:
+    def __init__(self, folder: Path, split: str, extra: dict | None = None) -> None:
         self.src = yaml.safe_load((folder / "sources.yaml").read_text())
         self.sources, self.iou = self.src["sources"], self.src["defaults"]["iou"]
-        self.variants = yaml.safe_load((folder / "variants.yaml").read_text())["variants"]
+        self.variants = load_variants(folder)
+        self.variants.update(extra or {})  # e.g. the configurations of an ablation study
         self.split = split
         self.steps: list[dict] = []
         self.dirs: dict[str, str] = {}
@@ -175,13 +196,13 @@ class FusionPlan:
 
 
 def fusion_steps(spec: str, split: str) -> list[dict] | None:
-    """Steps of ``<folder>:<variant>`` or ``<folder>`` when the folder is a fusion pipeline."""
+    """Steps of ``<folder>:<variant>[,<variant>...]`` or ``<folder>`` (a fusion pipeline)."""
     name, _, var = str(spec).partition(":")
     folder = Path(name) if Path(name).is_dir() else PIPELINES / name
     if not (folder / "variants.yaml").exists():
         return None
     plan = FusionPlan(folder, split)
-    names = [var] if var else list(plan.variants)
+    names = var.split(",") if var else list(plan.variants)
     if not var:  # every variant whose sources have a cache for this split
         ok = []
         for n in names:
@@ -329,7 +350,7 @@ class Runner:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    p.add_argument("pipeline", help="pipeline id (folder under pipelines/) or recipe path")
+    p.add_argument("pipeline", help="pipeline id (folder under configs/pipelines/) or recipe path")
     p.add_argument("--split", default="test")
     p.add_argument("--group", default="all", help="all, dev, a,b,c or @file")
     p.add_argument("--work", type=Path, default=None, help="write outputs here, not the cache")

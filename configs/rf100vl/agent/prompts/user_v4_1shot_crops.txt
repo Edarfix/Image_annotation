@@ -1,0 +1,4 @@
+Image 1 is a labelled example from the same annotation project (a training image), with its labelled boxes drawn and listed below; its labels may not include every instance. Image 2 shows each labelled box of image 1 cropped with a margin and enlarged, with its class. Image 3 is the image to annotate ({size_text}).
+{example}
+Coordinates: {coords_text}. The example's boxes are given in the same convention, relative to image 1.
+Classes ({n_classes}): {classes_json}

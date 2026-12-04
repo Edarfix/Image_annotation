@@ -28,19 +28,24 @@ import urllib.request
 from pathlib import Path
 
 from ovannot.rf100vl import common
-from ovannot.rf100vl.agent.tools import TOOLS, Session
+from ovannot.rf100vl.agent.tools import TOOLS, Session, tools_for
 
-OAI_TOOLS = [
-    {
-        "type": "function",
-        "function": {
-            "name": t["name"],
-            "description": t["description"],
-            "parameters": t["input_schema"],
-        },
-    }
-    for t in TOOLS
-]
+
+def oai_tools(coords: str = "pixel") -> list[dict]:
+    return [
+        {
+            "type": "function",
+            "function": {
+                "name": t["name"],
+                "description": t["description"],
+                "parameters": t["input_schema"],
+            },
+        }
+        for t in tools_for(coords)
+    ]
+
+
+OAI_TOOLS = oai_tools()
 MISTRAL_ENDPOINT = "https://api.mistral.ai/v1"
 # Upper-bound list prices, USD per M tokens (in, out); same table as mllm.API_PRICES.
 API_PRICES = {"mistral-large-4": (1.36, 4.18), "zai-glm-5-3-flash": (0.30, 1.00)}
@@ -136,7 +141,7 @@ def run_openai(sdir: Path, args, system: str, template: str, tlog: Path) -> dict
         body = {
             "model": args.model,
             "messages": _pruned(messages, args.keep_images),
-            "tools": OAI_TOOLS,
+            "tools": oai_tools(sess.coords),
             "tool_choice": (
                 {"type": "function", "function": {"name": "submit"}} if force else "auto"
             ),

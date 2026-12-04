@@ -50,8 +50,8 @@ class ImageRequest(BaseModel):
     phrases: list[str]
 
 
-def build_app(threshold: float, batch: int) -> FastAPI:
-    prop = Sam3Proposer("cuda", threshold, batch)
+def build_app(threshold: float, batch: int, device: str = "cuda") -> FastAPI:
+    prop = Sam3Proposer(device, threshold, batch)
     lock = threading.Lock()  # one GPU, one request at a time
     vis_cache: dict[str, tuple[object, int, int]] = {}  # image path -> (features, w, h)
     res_cache: dict[tuple[str, str], tuple[list, list]] = {}  # (image path, phrase) -> result
@@ -66,7 +66,7 @@ def build_app(threshold: float, batch: int) -> FastAPI:
             return
         if key not in vis_cache:
             image = load_rgb(path)
-            inputs = prop.proc(images=image, return_tensors="pt").to("cuda")
+            inputs = prop.proc(images=image, return_tensors="pt").to(device)
             vis = prop.model.get_vision_features(
                 pixel_values=inputs.pixel_values.to(torch.bfloat16)
             )
@@ -74,7 +74,7 @@ def build_app(threshold: float, batch: int) -> FastAPI:
         vis, w, h = vis_cache[key]
         for start in range(0, len(todo), prop.batch):
             chunk = todo[start : start + prop.batch]
-            text = prop.proc(text=chunk, return_tensors="pt", padding=True).to("cuda")
+            text = prop.proc(text=chunk, return_tensors="pt", padding=True).to(device)
             out = prop.model(vision_embeds=_expand(vis, len(chunk)), **text)
             sc = out.pred_logits.float().sigmoid()
             if out.presence_logits is not None:
@@ -119,7 +119,7 @@ def build_app(threshold: float, batch: int) -> FastAPI:
         else:
             with Image.open(io.BytesIO(data)) as im:
                 image = ImageOps.exif_transpose(im).convert("RGB")
-            inputs = prop.proc(images=image, return_tensors="pt").to("cuda")
+            inputs = prop.proc(images=image, return_tensors="pt").to(device)
             vis = prop.model.get_vision_features(
                 pixel_values=inputs.pixel_values.to(torch.bfloat16)
             )
@@ -131,7 +131,7 @@ def build_app(threshold: float, batch: int) -> FastAPI:
         todo = [ph for ph in phrases if (key, ph) not in res_cache]
         for start in range(0, len(todo), prop.batch):
             chunk = todo[start : start + prop.batch]
-            text = prop.proc(text=chunk, return_tensors="pt", padding=True).to("cuda")
+            text = prop.proc(text=chunk, return_tensors="pt", padding=True).to(device)
             out = prop.model(vision_embeds=_expand(vis, len(chunk)), **text)
             sc = out.pred_logits.float().sigmoid()
             if out.presence_logits is not None:
@@ -164,9 +164,10 @@ def main() -> None:
     p.add_argument("--port", type=int, required=True)
     p.add_argument("--threshold", type=float, default=0.01)
     p.add_argument("--batch", type=int, default=16)
+    p.add_argument("--device", default="cuda", help="cuda, or cpu (CPU-only job, same bf16 model)")
     p.add_argument("--address-file", default=str(ROOT / "cache/rf100vl/agent/server.txt"))
     args = p.parse_args()
-    app = build_app(args.threshold, args.batch)
+    app = build_app(args.threshold, args.batch, args.device)
     addr = Path(args.address_file)
     addr.parent.mkdir(parents=True, exist_ok=True)
     ip = socket.gethostbyname(socket.gethostname())

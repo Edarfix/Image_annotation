@@ -72,6 +72,15 @@ PIPELINES = {
         "test",
         "zs_five_q122_4way_tight_all_test",
     ),
+    # chosen pipelines of the 2026-12-04 ablations (configs/pipelines/p10_fusion/variants.yaml)
+    "zs_det3": (
+        "zs_det3: 3 detectors, verbatim names",
+        "fused/zs_det3",
+        "test",
+        "zs_det3_all_test",
+    ),
+    "zs_best": ("zero_shot best (zs_best)", "fused/zs_best", "test", "zs_best_all_test"),
+    "zsl_eff": ("zsl_eff (efficient, LLM names)", "fused/zsl_eff", "test", "zsl_eff_all_test"),
     "fs_top": ("10-shot top (40.97)", "fused/fs_bl_five", "test", "fs_bl_five_all_test"),
     # mini-test mt5 (500 images): subscription MLLMs
     "five_mt5": ("five", "fused/five", "mt5", "B/B_ref_five_mt5_all_test"),

@@ -15,7 +15,7 @@ from ovannot.rf100vl.fusion import fuse_dirs, fuse_image, wbf
 from ovannot.rf100vl.rescore import rescore
 
 ROOT = Path(__file__).resolve().parents[1]
-RECIPES = sorted(p.parent.name for p in (ROOT / "pipelines").glob("*/recipe.yaml"))
+RECIPES = sorted(p.parent.name for p in (ROOT / "configs" / "pipelines").glob("*/recipe.yaml"))
 
 
 def rec(boxes, scores, labels, iid="test/1"):
@@ -68,7 +68,7 @@ def test_recipe_is_consistent(pid):
         if kind == "fuse":
             assert all(":" in s for s in a["src"]), "fuse sources are DIR:WEIGHT"
             made.add(a["out"])
-    readme = (ROOT / "pipelines" / pid / "README.md").read_text()
+    readme = (ROOT / "configs" / "pipelines" / pid / "README.md").read_text()
     assert "<!-- BEGIN results" in readme and "<!-- END results -->" in readme
     assert "```mermaid" in readme
 
@@ -79,18 +79,22 @@ def test_leaderboard_rows_point_to_results_and_pipelines():
         for row in sec["rows"]:
             assert (common.METRICS / row["result"]).exists(), row["result"]
             folder, _, variant = row["pipeline"].partition(":")
-            d = ROOT / "pipelines" / folder
+            d = ROOT / "configs" / "pipelines" / folder
             assert (d / "recipe.yaml").exists() or (d / "variants.yaml").exists(), row["pipeline"]
             if variant:
-                v = yaml.safe_load((d / "variants.yaml").read_text())["variants"]
-                assert variant in v, row["pipeline"]
+                from ovannot.rf100vl.recipe import load_variants  # + variants_archive.yaml
+
+                assert variant in load_variants(d), row["pipeline"]
 
 
 @pytest.mark.parametrize("split", ["test", "valid"])
 def test_fusion_variants_compile(split):
-    """Every variant of p10_fusion compiles (sources, nesting, judge); its results files exist."""
-    folder = ROOT / "pipelines" / "p10_fusion"
-    variants = yaml.safe_load((folder / "variants.yaml").read_text())["variants"]
+    """Every variant of p10_fusion (and of its archive) compiles (sources, nesting, judge); its
+    results files exist."""
+    from ovannot.rf100vl.recipe import load_variants
+
+    folder = ROOT / "configs" / "pipelines" / "p10_fusion"
+    variants = load_variants(folder)
     ok = 0
     for name, v in variants.items():
         try:

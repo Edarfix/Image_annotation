@@ -1,0 +1,2 @@
+Image to annotate: {size_text}. Coordinates: {coords_text}.
+Classes ({n_classes}): {classes_json}

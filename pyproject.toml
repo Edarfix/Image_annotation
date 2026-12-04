@@ -1,7 +1,7 @@
 [project]
 name = "ovannot"
 version = "0.1.0"
-description = "Testbed for comparing automatic image-annotation pipelines (classification and open-vocabulary detection) on out-of-distribution datasets."
+description = "Testbed for comparing automatic image-annotation pipelines (open-vocabulary detection) on out-of-distribution datasets."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -53,6 +53,12 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 "scripts/build_report.py" = ["E501", "RUF001"]
 # frozen prompts and figure labels (changing a prompt string changes the pipeline)
 "src/ovannot/rf100vl/{agent/*,finetune,names,verify,viz,tighten_apply,mllm}.py" = ["E501", "E741", "RUF001"]
+# report sections and their figure helpers (markdown text)
+"scripts/report_sections/*.py" = ["E501", "RUF001"]
+"src/ovannot/rf100vl/viz_*.py" = ["E501", "RUF001"]
+# p40 builder harness as run and audited in the 2026-12-03 pilot (agent kit, hook, prompts): kept
+# byte-identical so that later sessions run in the same environment
+"src/ovannot/rf100vl/builder/**/*.py" = ["E501", "SIM102", "SIM105", "SIM115", "B905"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["ovannot"]

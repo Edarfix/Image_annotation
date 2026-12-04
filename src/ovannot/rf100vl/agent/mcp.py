@@ -15,14 +15,14 @@ import sys
 import traceback
 from pathlib import Path
 
-from ovannot.rf100vl.agent.tools import TOOLS, Session
+from ovannot.rf100vl.agent.tools import Session, tools_for
 
 
 def main() -> None:
     sess = Session(Path(sys.argv[1]))
     tools = [
         {"name": t["name"], "description": t["description"], "inputSchema": t["input_schema"]}
-        for t in TOOLS
+        for t in tools_for(sess.coords)
     ]
     out = sys.stdout
     for line in sys.stdin:

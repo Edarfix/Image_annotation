@@ -5,9 +5,8 @@
 # Proprietary data never reaches git in the first place (*_private/ is git-ignored; checked
 # 2026-12-03: no _private path and no key or token anywhere in the history).
 
-# Internal working files: lab notebook, open questions, agent rules tied to this cluster account
-improvement.txt
-question.txt
+# Agent rules tied to this cluster account (the lab notebook and open questions are in the
+# git-ignored logs/ since 2026-12-04)
 AGENTS.md
 
 # Cost and token logs of the API / subscription calls

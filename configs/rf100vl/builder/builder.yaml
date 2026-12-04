@@ -1,0 +1,76 @@
+# p40_builder: settings of the harness that lets Claude Code build a 10-shot pipeline per dataset
+# (src/ovannot/rf100vl/builder/). Design and residual risks: logs/question.txt Q-A2-1 (2026-12-02).
+# Everything here is shared by all datasets and frozen before the test phase (AGENTS.md rule 3).
+
+model: claude-opus-5-5
+effort: high
+
+caps:                       # per dataset (one session)
+  session_gpu_hours: 2.5    # the 1-GPU holder job runs the agent's commands; the session ends here
+  predict_minutes: 60       # the harness's run of pipeline/predict.sh on the held-out images
+  max_turns: 80
+  max_tokens: 1500000       # input + cache creation + cache read + output, summed live; process killed
+  wall_hours: 2.75          # Claude process wall clock (GPU-bound anyway)
+  run_timeout_max_min: 60   # one `run` call
+  download_gb: 60           # hf_download + download, per session
+  cpus: 32                  # memory is allocated with the cores (about 10.7 GB per core)
+
+container:
+  sif: /lustre/work/pdl16831/shared/vllm-sifs/vllm_cuda13.sif
+  hf_cache: .cache/hf_builder   # relative to $WORKING_DIR; model repos only (never the main HF cache)
+  sandbox_root: .tmp/rfvl_builder
+  eval_root: .tmp/rfvl_builder_eval
+
+# Model repos hard-linked from the main HF cache into the builder cache at setup (no dataset repo).
+seed_models:
+  - openmmlab-community/mm_grounding_dino_large_all
+  - openmmlab-community/mm_grounding_dino_large_o365v2_oiv6_goldg
+  - facebook/sam3
+  - google/siglip2-so400m-patch14-384
+  - facebook/dinov2-small
+  - facebook/dinov2-base
+  - facebook/dinov2-large
+  - facebook/dinov2-giant
+  - openai/clip-vit-base-patch32
+  - Qwen/Qwen3-VL-30B-A3B-Instruct
+  - Qwen/Qwen3.5-9B
+
+# Anti-cheating policy (hook, MCP tools, audit). Matching is case-insensitive. The hidden dataset's
+# name (and its "-" -> " " / "_" variants) is added per session.
+policy:
+  blocked_hosts:            # the host or any sub-domain
+    - roboflow.com
+    - roboflow.ai
+    - rf100-vl.org
+    - rf100.org
+    - kaggle.com
+    - datasets-server.huggingface.co
+  blocked_url_regex:
+    - "huggingface\\.co/datasets"
+    - "hf\\.co/datasets"
+    - "huggingface\\.co/api/datasets"
+    - "rf100"
+    - "rf-100"
+    - "roboflow-?100"
+    - "probicheaux"
+    - "github\\.com/roboflow/rf100"
+  blocked_query_regex:      # WebSearch queries
+    - "rf-?100"
+    - "roboflow[ -]?100"
+    - "roboflow universe"
+    - "universe\\.roboflow"
+    - "rf100-?vl"
+  blocked_pip_regex:
+    - "^roboflow"
+    - "^rf-?100"
+    - "^inference(-gpu|-sdk|-cli)?$"
+    - "^kaggle"
+  blocked_repo_regex:       # hf_download repo ids and model cards
+    - "roboflow"
+    - "rf-?100"
+    - "probicheaux"
+  audit_terms:              # reported when they appear anywhere in a transcript or log
+    - roboflow
+    - rf100
+    - rf-100
+    - universe.roboflow

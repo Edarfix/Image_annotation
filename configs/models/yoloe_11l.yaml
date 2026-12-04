@@ -1,0 +1,21 @@
+# YOLOE-11l text-prompted open-vocabulary detector (Ultralytics), checkpoint record (rule 6) of the
+# RF100-VL source yoloe_11l (ovannot.rf100vl.propose --model yoloe_11l; venv scripts/setup/yoloe_env.sh).
+kind: yoloe
+checkpoint: yoloe-11l-seg.pt
+source_url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-11l-seg.pt
+revision: "GitHub release ultralytics/assets v8.4.0, asset updated 2026-01-13T18:17:51Z, sha256 a993fb0fc7c8830939ae14e6434a925dd1179428158c2761482eb8a8d8a3699f"
+local_path: $WORKING_DIR/.cache/ultralytics/yoloe-11l-seg.pt
+text_encoder: "mobileclip_blt.ts (same release, sha256 a67804d1b0f07b8b9a20c1761ec0847f34660f5fa338ec70e8f3fce68ed95e54; MobileCLIP text encoder in TorchScript, run by Ultralytics)"
+code: ultralytics==8.4.211 (PyPI, sha256 of the wheel 4d6507f3f8de4d48db08532ee3ce2b6a7bd1b2946c99235b429ee83e1261a776) + ultralytics/CLIP@7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40 (tokenizer)
+licence: >-
+  AGPL-3.0 (GitHub licence of ultralytics/ultralytics, ultralytics/assets, THU-MIG/yoloe and
+  ultralytics/CLIP, checked 2026-12-02 via the GitHub API); Ultralytics also sells an Enterprise
+  licence. The MobileCLIP text-encoder weights come from Apple (apple/ml-mobileclip: code MIT,
+  models "Apple ML Research Model Terms of Use", LICENSE_MODELS); whether the Ultralytics
+  TorchScript re-export changes those terms is TODO(verify).
+licence_source: https://api.github.com/repos/ultralytics/assets (license agpl-3.0), checked 2026-12-02
+paper: "YOLOE: Real-Time Seeing Anything, Wang et al. (THU), arXiv 2503.07465 (LVIS minival text-prompt AP 35.2 for 11-L, github.com/THU-MIG/yoloe README); also on HF jameslahm/yoloe (revision b584da188a198a2e6aa0e013d3fef6d55b212603, licence agpl-3.0)"
+prompting: >-
+  Text prompts = the verbatim class names of the dataset (one embedding per class, set_classes);
+  end-to-end head (no NMS); conf >= 0.001, at most 500 boxes per image; image size 640 unless the
+  source says otherwise. Telemetry off (YOLO_OFFLINE=1, settings sync False), no auto-install.

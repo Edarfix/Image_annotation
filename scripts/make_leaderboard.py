@@ -1,26 +1,22 @@
-"""Regenerate the leaderboard from the runs' metrics.json files (never edit it by hand).
+"""Regenerate the leaderboard from the results JSONs (never edit it by hand).
 
 Usage::
 
     uv run python scripts/make_leaderboard.py
 
-Reads ``results/runs/*/metrics.json`` and keeps, for each (pipeline, dataset group, setting,
-subset), the latest run. Writes:
+Writes:
 
-- ``results/leaderboard.md``: one row per pipeline and dataset, plus the mean of each run;
-- the index section of ``pipelines/README.md`` (one line per pipeline: best mean mAP);
-- the results section of each pipeline README (its own rows).
-
-The RF100-VL part (published numbers and our pipelines, full test and mini-tests) is built from
-``results/leaderboard.yaml`` and the results JSONs of ``results/metrics/``; the results block of
-each recipe pipeline's README (``pipelines/<id>/recipe.yaml``) from its ``evaluate`` steps.
+- ``results/leaderboard.md``: published numbers and our pipelines (full test and mini-tests),
+  built from ``results/leaderboard.yaml`` and the results JSONs of ``results/metrics/``;
+- the index section of ``configs/pipelines/README.md`` (one line per pipeline: best mAP);
+- the results block of each pipeline README: the fusion variants of ``variants.yaml``, or the
+  ``evaluate`` steps of a recipe pipeline's ``recipe.yaml``.
 
 Settings and subsets are never mixed in one table (README, "Reading the leaderboard").
 """
 
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from pathlib import Path
@@ -33,93 +29,6 @@ sys.path.insert(0, str(ROOT / "src"))  # run as a script, the package may not be
 from ovannot.utils.io import read_json  # noqa: E402
 
 METRICS = ROOT / "results" / "metrics"
-
-RUN_NAME = re.compile(r"^(?P<date>\d{4}-\d{2}-\d{2})_(?P<pipeline>.+)_(?P<hash>[0-9a-f]{8})$")
-COLUMNS = {  # task -> (header, metrics.json key); the first one is the headline metric
-    "detection": [
-        ("mAP", "mAP"),
-        ("AP50", "AP50"),
-        ("P@0.5", "precision@0.5"),
-        ("R@0.5", "recall@0.5"),
-        ("F1@0.5", "f1@0.5"),
-    ],
-    "classification": [
-        ("Accuracy", "accuracy"),
-        ("Closed acc.", "closed_accuracy"),
-        ("Macro-F1", "macro_f1"),
-        ("None F1", "none_f1"),
-        ("AuPR", "aupr"),
-    ],
-}
-
-
-def header(task: str) -> str:
-    names = " | ".join(h for h, _ in COLUMNS[task])
-    return (
-        f"| Pipeline | Dataset | Domain | Images | {names} "
-        "| s/img mean | s/img p95 | calls/img | failures | Run |\n"
-        "|---|---|---|---:|" + "---:|" * (len(COLUMNS[task]) + 4) + "---|"
-    )
-
-
-def latest_runs(runs_root: Path) -> list[tuple[Path, dict]]:
-    by_key: dict[tuple, tuple[Path, dict]] = {}
-    for path in sorted(runs_root.glob("*/metrics.json")):
-        if not RUN_NAME.match(path.parent.name):
-            continue
-        m = read_json(path)
-        key = (m["pipeline"], m["dataset_group"], m["setting"], m["subset"])
-        if key not in by_key or _when(path.parent, m) > _when(*by_key[key]):
-            by_key[key] = (path.parent, m)
-    return [by_key[k] for k in sorted(by_key)]
-
-
-def _when(run_dir: Path, m: dict) -> tuple[str, str]:
-    return (m.get("finished", run_dir.name[:10]), run_dir.name)
-
-
-def pct(x: float) -> str:
-    return f"{100 * x:.1f}"
-
-
-def task_of(m: dict) -> str:
-    return m.get("task", "detection")  # runs before 2026-10-28 evening were all detection
-
-
-def rows(run_dir: Path, m: dict) -> list[str]:
-    cols = COLUMNS[task_of(m)]
-    out = []
-    for name, d in m["per_dataset"].items():
-        c = d["cost"]
-        values = " | ".join(pct(d[k]) for _, k in cols)
-        out.append(
-            f"| `{m['pipeline']}` | {name} | {d['domain']} | {d['n_images']} | {values} "
-            f"| {c['time_per_image_s']['mean']:.2f} | {c['time_per_image_s']['p95']:.2f} "
-            f"| {c['model_calls_per_image']:.1f} | {pct(d['failure_rate'])}% | `{run_dir.name}` |"
-        )
-    mean = m["mean"]
-    values = " | ".join(
-        f"**{pct(mean[k])}**" if i == 0 else pct(mean[k]) for i, (_, k) in enumerate(cols)
-    )
-    out.append(
-        f"| `{m['pipeline']}` | **mean of {len(m['per_dataset'])}** | | | {values} | | | | | |"
-    )
-    return out
-
-
-def tables(runs: list[tuple[Path, dict]], pipeline: str | None = None) -> str:
-    sections: dict[tuple[str, str, str], list[str]] = {}
-    for run_dir, m in runs:
-        if pipeline is None or m["pipeline"] == pipeline:
-            key = (task_of(m), m["setting"], m["subset"])
-            sections.setdefault(key, []).extend(rows(run_dir, m))
-    if not sections:
-        return "_No run yet._"
-    parts = []
-    for (task, setting, subset), lines in sorted(sections.items()):
-        parts.append(f"**{task.capitalize()}, setting `{setting}`, subset `{subset}`** (in %)\n")
-        parts.append("\n".join([header(task), *lines]) + "\n")
-    return "\n".join(parts).strip()
 
 
 def metrics(rel: str) -> dict:
@@ -138,7 +47,7 @@ def gpu_cost() -> dict[str, float]:
     }
 
 
-def link(pid: str, prefix: str = "../pipelines/") -> str:
+def link(pid: str, prefix: str = "../configs/pipelines/") -> str:
     """``p10_fusion:top`` links to the pipeline folder, shown with its variant."""
     return f"[`{pid}`]({prefix}{pid.partition(':')[0]}/)"
 
@@ -173,30 +82,50 @@ def fusion_results(folder: Path) -> str:
         lines.append(
             f"| `{name}` | {spec['setting']} | {src} | {EVAL_NAMES.get(ev, ev)} "
             f"| **{s['mAP']:.2f}** | {s['AP50']:.2f} | {f'{c:.2f}' if c else ''} "
-            f"| [`{f}`](../../results/metrics/{f}) |"
+            f"| [`{f}`](../../../results/metrics/{f}) |"
         )
     return "\n".join(lines)
 
 
+def variant_settings() -> dict[str, str]:
+    """``p10_fusion:<variant>`` -> setting, over current and archived variants (``load_variants``),
+    so that leaderboard rows naming an archived variant are still checked."""
+    from ovannot.rf100vl.recipe import load_variants
+
+    v = load_variants(ROOT / "configs" / "pipelines" / "p10_fusion")
+    return {f"p10_fusion:{k}": sp["setting"] for k, sp in v.items() if sp.get("setting")}
+
+
 def rf100vl_sections(spec: dict) -> str:
-    """One table per section of ``results/leaderboard.yaml``; sections with published numbers
-    are ranked together with them, the mini-test ones show how many images each row covers."""
+    """One ``###`` block per section (one evaluation set) of ``results/leaderboard.yaml``, then one
+    table per setting inside it (in the order of ``spec["settings"]``): settings and evaluation
+    sets are never mixed in one table. Published numbers are ranked with their setting."""
     cost = gpu_cost()
+    known = variant_settings()
+    settings = spec["settings"]
     parts = []
     for sec in spec["sections"]:
-        entries = []
+        by_setting: dict[str, list] = {k: [] for k in settings}
         for e in sec.get("published", []):
             name = e["method"] + (f" ({e['note']})" if e.get("note") else "")
-            entries.append(
+            by_setting[e["setting"]].append(
                 (
                     e["mAP"],
                     f"| {{rank}} | {name} | published | {e['mAP']:.1f} | | | | {e['source']} |",
                 )
             )
         for r in sec["rows"]:
+            st = r.get("setting") or known.get(r["pipeline"])
+            if st not in settings:
+                raise SystemExit(f"leaderboard.yaml: row {r['result']}: unknown setting {st!r}")
+            if r["pipeline"] in known and known[r["pipeline"]] != st:
+                raise SystemExit(
+                    f"leaderboard.yaml: row {r['result']}: setting {st} but variant "
+                    f"{r['pipeline']} is {known[r['pipeline']]}"
+                )
             s = metrics(r["result"])
             c = cost.get(r["result"])
-            entries.append(
+            by_setting[st].append(
                 (
                     s["mAP"],
                     f"| {{rank}} | **Ours:** {r['method']} | {link(r['pipeline'])} "
@@ -205,13 +134,20 @@ def rf100vl_sections(spec: dict) -> str:
                     f"| [`{r['result']}`](metrics/{r['result']}) |",
                 )
             )
-        entries.sort(key=lambda x: -x[0])
         head = (
             "| Rank | Method | Pipeline | mAP | AP50 | Datasets | GPU-s/img | Source |\n"
             "|---:|---|---|---:|---:|---:|---:|---|"
         )
-        lines = [line.format(rank=i) for i, (_, line) in enumerate(entries, 1)]
-        parts.append(f"### {sec['title']}\n\n{sec['about']}\n\n" + "\n".join([head, *lines]) + "\n")
+        block = [f"### {sec['title']}\n\n{sec['about']}\n"]
+        for st, entries in by_setting.items():
+            if not entries:
+                continue
+            entries.sort(key=lambda x: -x[0])
+            lines = [line.format(rank=i) for i, (_, line) in enumerate(entries, 1)]
+            block.append(
+                f"#### Setting `{st}`\n\n_{settings[st]}_\n\n" + "\n".join([head, *lines]) + "\n"
+            )
+        parts.append("\n".join(block))
     parts.append(f"_{spec['context']}_\n")
     return "\n".join(parts)
 
@@ -236,7 +172,7 @@ def recipe_results(pid: str) -> str:
         lines.append(
             f"| `{a['pred']}` | {ev} ({s['n_datasets']} datasets) | **{s['mAP']:.2f}** "
             f"| {s['AP50']:.2f} | {s['mAP_heldout']:.2f} | {f'{c:.2f}' if c else ''} "
-            f"| [`{a['expect']}`](../../results/metrics/{a['expect']}) |"
+            f"| [`{a['expect']}`](../../../results/metrics/{a['expect']}) |"
         )
     del expand
     return "\n".join(lines)
@@ -250,41 +186,19 @@ def replace_block(path: Path, name: str, body: str) -> None:
     path.write_text(pattern.sub(lambda mt: mt.group(1) + body + "\n" + mt.group(2), text))
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
-        "--private",
-        action="store_true",
-        help="proprietary runs: read results/runs_private, write results/leaderboard_private/ "
-        "only (both git-ignored); READMEs are left alone",
-    )
-    args = parser.parse_args(argv)
-    if args.private:
-        runs = latest_runs(ROOT / "results" / "runs_private")
-        out = ROOT / "results" / "leaderboard_private" / "leaderboard.md"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            "# Leaderboard (private datasets)\n\n" + tables(runs) + "\n", encoding="utf-8"
-        )
-        print(f"{len(runs)} private run(s) -> {out.relative_to(ROOT)}")
-        return 0
-    runs = latest_runs(ROOT / "results" / "runs")
+def main() -> int:
     spec = yaml.safe_load((ROOT / "results" / "leaderboard.yaml").read_text())
     board = ROOT / "results" / "leaderboard.md"
     board.write_text(
         "# Leaderboard\n\n"
-        "Generated by `scripts/make_leaderboard.py` from `results/leaderboard.yaml`, "
-        "`results/metrics/` and `results/runs/`; never edit by hand. The full story, with images, "
+        "Generated by `scripts/make_leaderboard.py` from `results/leaderboard.yaml` and "
+        "`results/metrics/`; never edit by hand. The full story, with images, "
         "is [REPORT_FULL.ipynb](REPORT_FULL.ipynb).\n\n"
-        "## Task 2: detection on RF100-VL\n\n"
-        + rf100vl_sections(spec)
-        + '\n## Task 1: classification with a "none" answer (ELEVATER open-set subset, dev)\n\n'
-        + tables(runs)
-        + "\n",
+        "## Detection on RF100-VL\n\n" + rf100vl_sections(spec),
         encoding="utf-8",
     )
     index = ["| Pipeline | Task | Setting | What | Best result |", "|---|---|---|---|---|"]
-    for folder in sorted((ROOT / "pipelines").glob("[!_]*/")):
+    for folder in sorted((ROOT / "configs" / "pipelines").glob("[!_]*/")):
         pid = folder.name
         if (folder / "variants.yaml").exists():
             rows = [(metrics(f)["mAP"], n) for n, sp, ev, f in fusion_rows(folder) if ev == "test"]
@@ -315,23 +229,8 @@ def main(argv: list[str] | None = None) -> int:
                 f"| {r['title'].strip(chr(34))} | {best} |"
             )
             replace_block(folder / "README.md", "results", recipe_results(pid))
-        elif (folder / "pipeline.py").exists():
-            mine = [(m, d) for d, m in runs if m["pipeline"] == pid]
-            if mine:
-                metric_name, key = COLUMNS[task_of(mine[0][0])][0]
-                v = max(m["mean"][key] for m, _ in mine)
-                best = f"{pct(v)} {metric_name} ({mine[0][0]['subset']})"
-            else:
-                best = ""
-            index.append(
-                f"| [`{pid}`]({pid}/) | {task_of(mine[0][0]) if mine else ''} | | | {best} |"
-            )
-            replace_block(folder / "README.md", "results", tables(runs, pid))
-    replace_block(ROOT / "pipelines" / "README.md", "pipelines-index", "\n".join(index))
-    print(
-        f"{len(runs)} run(s), {len(spec['sections'])} RF100-VL section(s) "
-        f"-> {board.relative_to(ROOT)}"
-    )
+    replace_block(ROOT / "configs" / "pipelines" / "README.md", "pipelines-index", "\n".join(index))
+    print(f"{len(spec['sections'])} RF100-VL section(s) -> {board.relative_to(ROOT)}")
     return 0
 
 

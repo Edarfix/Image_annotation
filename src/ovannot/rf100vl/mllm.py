@@ -61,7 +61,7 @@ MAX_SIDE = 1280  # images are sent at most this large (most RF100-VL images are 
 PROMPT_FILE = common.CONFIG / "prompts/mllm_detect_v1.json"
 _P = json.loads(PROMPT_FILE.read_text())
 PROMPT, COORDS = _P["user"], _P["coords"]
-# Upper-bound list prices, USD per M tokens (in, out), for api_usage.jsonl; see question.txt Q14.
+# Upper-bound list prices, USD per M tokens (in, out), for api_usage.jsonl; see logs/question.txt Q14.
 # TODO(verify) on the Mistral console: mistral.ai/pricing lists neither model (2026-11-19).
 API_PRICES = {"mistral-large-4": (1.36, 4.18), "zai-glm-5-3-flash": (0.30, 1.00)}
 CLI = ("claude_cli", "codex_cli")

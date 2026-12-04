@@ -6,8 +6,8 @@ revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
 licence: apache-2.0
 licence_source: Hugging Face model metadata (license tag), checked 2026-10-31
 source: >-
-  HF model metadata (pipeline image-text-to-text, Qwen3_5MoeForConditionalGeneration), checked
-  2026-10-31. Thinking disabled with chat_template_kwargs enable_thinking=false. Box format
+  HF model metadata (pipeline image-text-to-text, Qwen3_5ForConditionalGeneration: a dense
+  model; corrected 2026-12-03 from the HF config of this revision, it said MoE), checked 2026-10-31. Thinking disabled with chat_template_kwargs enable_thinking=false. Box format
   TODO(verify) before using it for grounding (only yes/no verification so far).
 endpoint: http://127.0.0.1:8000/v1
 endpoint_env: OVANNOT_ENDPOINT_QWEN3_5_9B

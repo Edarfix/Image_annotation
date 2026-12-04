@@ -1,0 +1,21 @@
+# YOLOE-26l text-prompted open-vocabulary detector (Ultralytics), checkpoint record (rule 6) of the
+# RF100-VL source yoloe_26l (ovannot.rf100vl.propose --model yoloe_26l; venv scripts/setup/yoloe_env.sh).
+kind: yoloe
+checkpoint: yoloe-26l-seg.pt
+source_url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yoloe-26l-seg.pt
+revision: "GitHub release ultralytics/assets v8.4.0, asset updated 2026-04-16T07:51:12Z, sha256 a612d2d505f24e14d87ec82d688b823b6cb600646664f16125ce6c84ce360da9"
+local_path: $WORKING_DIR/.cache/ultralytics/yoloe-26l-seg.pt
+text_encoder: "mobileclip2_b.ts (same release, sha256 35d7f213e4d75f38514e4656ad3cb91158bd33e3805d8ac349f23b186f66982f; MobileCLIP text encoder in TorchScript, run by Ultralytics)"
+code: ultralytics==8.4.211 (PyPI, sha256 of the wheel 4d6507f3f8de4d48db08532ee3ce2b6a7bd1b2946c99235b429ee83e1261a776) + ultralytics/CLIP@7ffa84b3bfa40c42ecc1c77147a855e69cb2dd40 (tokenizer)
+licence: >-
+  AGPL-3.0 (GitHub licence of ultralytics/ultralytics, ultralytics/assets, THU-MIG/yoloe and
+  ultralytics/CLIP, checked 2026-12-02 via the GitHub API); Ultralytics also sells an Enterprise
+  licence. The MobileCLIP text-encoder weights come from Apple (apple/ml-mobileclip: code MIT,
+  models "Apple ML Research Model Terms of Use", LICENSE_MODELS); whether the Ultralytics
+  TorchScript re-export changes those terms is TODO(verify).
+licence_source: https://api.github.com/repos/ultralytics/assets (license agpl-3.0), checked 2026-12-02
+paper: "YOLOE-26 = YOLOE (arXiv 2503.07465) on the YOLO26 detector, Ultralytics YOLO26 paper arXiv 2606.03748 (LVIS minival text-prompt AP 37.8 for 26l, docs.ultralytics.com/models/yoloe)"
+prompting: >-
+  Text prompts = the verbatim class names of the dataset (one embedding per class, set_classes);
+  end-to-end head (no NMS); conf >= 0.001, at most 500 boxes per image; image size 640 unless the
+  source says otherwise. Telemetry off (YOLO_OFFLINE=1, settings sync False), no auto-install.

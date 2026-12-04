@@ -59,8 +59,8 @@ CODEX_DISABLE = [
 CODEX_OK_ITEMS = {"agent_message", "reasoning", "mcp_tool_call", "todo_list", "error"}
 
 
-def server_address() -> str:
-    return (ROOT / "cache/rf100vl/agent/server_C.txt").read_text().split()[0]
+def server_address(path: str | Path = ROOT / "cache/rf100vl/agent/server_C.txt") -> str:
+    return Path(path).read_text().split()[0]
 
 
 def pick_example(dataset: str) -> tuple[dict, list[dict]]:
@@ -103,6 +103,7 @@ def make_session(
     prior: Path | None = None,
     prior_k: int = 40,
     shots: int = 0,
+    view: dict | None = None,
 ) -> Path:
     """Session dir with the image copy + class names only (no dataset name, no labels); for C2
     also the top-``prior_k`` boxes of the prior fusion's predictions for this image."""
@@ -113,7 +114,9 @@ def make_session(
     sdir = Path(tempfile.mkdtemp(prefix="rfvl_C_s_"))
     shutil.copyfile(src, sdir / f"image{src.suffix.lower()}")
     (sdir / "classes.json").write_text(json.dumps(names))
-    (sdir / "meta.json").write_text(json.dumps({"server": server, "max_calls": max_calls}))
+    # ``view`` (agent v4): coords, max_side, max_mp, ruler, example_crops, max_turns (tools.Session)
+    meta = {"server": server, "max_calls": max_calls, **(view or {})}
+    (sdir / "meta.json").write_text(json.dumps(meta))
     if shots:
         cats = sorted(c["categories"], key=lambda x: x["id"])
         cid = {x["id"]: k for k, x in enumerate(cats)}
@@ -138,6 +141,7 @@ def first_images(sess) -> list[str]:
     candidate overlay for C2."""
     return (
         ([sess.example_b64()] if sess.example else [])
+        + ([sess.example_crops_b64()] if sess.example and sess.example_crops else [])
         + [sess.display_image_b64()]
         + ([sess.prior_overlay_b64()] if sess.prior else [])
     )
@@ -153,6 +157,10 @@ def user_text(sess, template: str) -> str:
             n_prior=len(sess.prior),
             prior_list=sess.prior_text() if sess.prior else "(none)",
             example=sess.example_text() if sess.example else "",
+            size_text=sess.size_text(),
+            coords_text=sess.coords_text(),
+            max_calls=sess.max_calls,
+            max_turns=sess.max_turns,
         ).strip()
         + "\n"
     )
@@ -187,6 +195,8 @@ def run_claude(sdir: Path, args, system: str, template: str, tlog: Path) -> dict
         "--setting-sources", "", "--no-session-persistence", "--max-turns", str(args.max_turns),
         "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
     ]  # fmt: skip
+    if args.claude_effort:
+        cmd += ["--effort", args.claude_effort]
     t0 = time.time()
     try:
         p = subprocess.run(
@@ -364,6 +374,7 @@ def main() -> None:
         help="1: show one annotated train image of the dataset (few_shot setting)",
     )
     p.add_argument("--server", default=None, help="SAM 3 server host:port (default: server_C.txt)")
+    p.add_argument("--server-file", default=None, help="file holding the SAM 3 server host:port")
     p.add_argument("--model", default="sonnet")
     p.add_argument("--effort", default="medium", help="codex reasoning effort")
     p.add_argument("--tag", required=True)
@@ -380,13 +391,24 @@ def main() -> None:
     p.add_argument("--usage-log", default="", help="task name: append a subscription_usage line")
     p.add_argument("--prior", type=Path, default=None, help="C2: fusion predictions dir (five)")
     p.add_argument("--prior-k", type=int, default=40)
+    g = p.add_argument_group("agent v4 harness (defaults = v1-v3 behaviour)")
+    g.add_argument("--coords", choices=["pixel", "rel1000"], default="pixel", help="agent frame")
+    g.add_argument("--max-side", type=int, default=0, help="image long side shown (0: 1568)")
+    g.add_argument("--max-mp", type=float, default=0.0, help="and at most this many megapixels")
+    g.add_argument(
+        "--ruler", action="store_true", help="coordinate margins on zoom / show_boxes, clip notes"
+    )
+    g.add_argument("--example-crops", action="store_true", help="1-shot: + enlarged box crops")
+    g.add_argument("--claude-effort", default="", help="claude --effort (default: not passed)")
     from ovannot.rf100vl.agent import openloop
 
     openloop.add_args(p)
     args = p.parse_args()
 
     system, template = Path(args.system).read_text(), Path(args.user).read_text()
-    server = args.server or server_address()
+    server = args.server or (
+        server_address(args.server_file) if args.server_file else server_address()
+    )
     base = args.out / args.tag
     (base / "transcripts").mkdir(parents=True, exist_ok=True)
     (base / "run_args.json").write_text(json.dumps(vars(args), default=str, indent=1))
@@ -402,6 +424,12 @@ def main() -> None:
     ]
     if args.limit:
         todo = todo[: args.limit]
+    view = {"coords": args.coords, "ruler": args.ruler, "example_crops": args.example_crops}
+    view["max_turns"] = args.max_turns
+    if args.max_side:
+        view["max_side"] = args.max_side
+    if args.max_mp:
+        view["max_mp"] = args.max_mp
     lock = threading.Lock()
     runner = {"claude": run_claude, "codex": run_codex, "openai": openloop.run_openai}[args.agent]
     spent = [0.0]
@@ -415,7 +443,7 @@ def main() -> None:
             print(f"usd cap {args.usd_cap} reached, skipped: {ds} {iid}", flush=True)
             return
         sdir = make_session(
-            ds, args.split, iid, server, args.max_calls, args.prior, args.prior_k, args.shots
+            ds, args.split, iid, server, args.max_calls, args.prior, args.prior_k, args.shots, view
         )
         try:
             rec = runner(sdir, args, system, template, base / "transcripts" / f"{name}.jsonl")
@@ -473,7 +501,7 @@ def main() -> None:
         usd = [r.get("cost_usd") for r in new if r.get("cost_usd") is not None]
         line = {
             "date": time.strftime("%Y-%m-%d"),
-            "who": "C",
+            "who": os.environ.get("RFVL_WHO", "C"),
             "task": f"{args.usage_log} ({len(new)} images, tag {args.tag})",
             "model": new[0].get("model_id") or args.model,
             "input_tokens": tin,

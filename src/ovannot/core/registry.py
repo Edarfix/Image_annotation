@@ -1,6 +1,6 @@
 """Name -> class registries, and discovery of plugin folders by file path (decision D8).
 
-Pipelines (``pipelines/<id>/pipeline.py``) and datasets (``datasets/<name>/loader.py``) are
+Pipelines (``configs/pipelines/<id>/pipeline.py``) and datasets (``datasets/<name>/loader.py``) are
 plugin folders. Importing a plugin file runs its ``@register_*`` decorator. Plugins are
 imported by path under a private module name, so that the folders need no packaging and
 ``datasets/`` cannot clash with the Hugging Face ``datasets`` library.

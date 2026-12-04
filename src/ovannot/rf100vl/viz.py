@@ -31,7 +31,7 @@ ROOT = common.ROOT
 RES = common.METRICS
 CACHE = common.CACHE
 DATA = common.DATA / "rf100vl"
-DOMAINS = json.loads((ROOT / "datasets/rf100vl/domains.json").read_text())["domains"]
+DOMAINS = json.loads((ROOT / "configs/rf100vl/domains.json").read_text())["domains"]
 DOMAIN_ORDER = ["Aerial", "Document", "Flora/Fauna", "Industrial", "Lab Imaging", "Misc", "Sport"]
 DOMAIN_COLOR = dict(
     zip(
@@ -84,7 +84,7 @@ PIPES = {
     "Qwen 122B tight": "A/test_mllm_q122",
     "ML4 v2 tight": "A/test_mllm_B2_ml4_v2low",
     "GLM v2 tight": "A/test_mllm_B2_glm_v2",
-    # fusion pipeline variants (pipelines/p10_fusion/variants.yaml)
+    # fusion pipeline variants (configs/pipelines/p10_fusion/variants.yaml)
     "all9": "fused/all9",  # nine full-test sources, equal weights (= dev-tuned)
     "all12": "fused/all12",  # + Sonnet, GPT, Qwen3-VL (mt5 images)
     "best (28.21)": "A/five_q122_4way_tight",  # top_tight: judged five + tightened MLLM boxes
@@ -530,7 +530,7 @@ LLM rewriting of the names (`{names_model}`, written once per dataset from the l
   every entry of the table above, raw name included (a box keeps the class of its row).
 - **top**: `five`, re-scored by a crop verifier, then fused (WBF, weights 5:1:1:1) with the
   boxes of three MLLMs that each see the whole image once (sent at {ws} × {hs} px; the exact
-  Qwen3.5-122B flags were not recorded, TODO(verify) in `pipelines/p10_fusion/sources.yaml`).
+  Qwen3.5-122B flags were not recorded, TODO(verify) in `configs/pipelines/p10_fusion/sources.yaml`).
   - Verifier (Qwen3.5-122B), for each of the 30 best boxes of `five`: a crop around the box
     (margin 0.5 × the box size + 16 px) with the box drawn in red, and the question (here for the
     class `{nm[0]}`): *{q}* P(yes) is read from the first answer token; new score
@@ -544,7 +544,7 @@ LLM rewriting of the names (`{names_model}`, written once per dataset from the l
     show_text(fill(p2, "pixel"), "GLM 5.3 flash")
 
 
-FIVE_SOURCES = [  # (label, cache folder, weight) of fused/five (pipelines/p10_fusion/variants.yaml: five)
+FIVE_SOURCES = [  # (label, cache folder, weight) of fused/five (configs/pipelines/p10_fusion/variants.yaml: five)
     ("SAM 3", "proposals/sam3", 1.0),
     ("MM-GDINO-L", "proposals/mmgdino_l", 1.0),
     ("MM-GDINO-B", "proposals/mmgdino_b", 1.0),
@@ -1283,11 +1283,11 @@ def show_png(rel: str, width: int = 1400) -> None:
     display(IImage(data=buf.getvalue(), format="jpeg"))
 
 
-# ---- fusion pipeline (pipelines/p10_fusion) ------------------------------------------------
+# ---- fusion pipeline (configs/pipelines/p10_fusion) ------------------------------------------------
 def _fusion_yaml(name: str) -> dict:
     import yaml
 
-    return yaml.safe_load((ROOT / "pipelines/p10_fusion" / name).read_text())
+    return yaml.safe_load((ROOT / "configs/pipelines/p10_fusion" / name).read_text())
 
 
 def sources_table() -> None:
@@ -1329,14 +1329,16 @@ def source_calls(keys: list[str]) -> None:
     for k in keys:
         s = src[k]
         out.append(f"**`{k}`** — {s['model']}. {s.get('how', '').strip()}\n\n```bash\n"
-                   f"{s.get('call', '(see pipelines/p20_finetune)').strip()}\n```")  # fmt: skip
+                   f"{s.get('call', '(see configs/pipelines/p20_finetune)').strip()}\n```")  # fmt: skip
     md("\n\n".join(out))
 
 
 def variants_table(names: list[str], evalset: str = "test", labels: dict | None = None) -> None:
     """Variants of the fusion pipeline on one evaluation set: sources and weights, judge, mAP,
-    AP50, per-domain mAP (variants.yaml + the results JSONs)."""
-    var = _fusion_yaml("variants.yaml")["variants"]
+    AP50, per-domain mAP (current and archived variants + the results JSONs)."""
+    from ovannot.rf100vl.recipe import load_variants  # variants.yaml + variants_archive.yaml
+
+    var = load_variants(ROOT / "configs/pipelines/p10_fusion")
     lines = [
         "| Variant | Sources (weight) | mAP | AP50 | "
         + " | ".join(d[:3] for d in DOMAIN_ORDER)
@@ -1743,3 +1745,169 @@ def agent_examples(lists: list[str]) -> None:
                 f"| {len(anns)} | {len(shown)} / {len(nm)} | {', '.join(shown)} |"
             )
     md("\n".join(lines))
+
+
+# ---- worked example of the metric (frozen evaluation on a toy dataset) ---------------------------
+# Two images, two classes. Each prediction is built to show one case of the matching; the TP/FP
+# labels are read from pycocotools' own matching (COCOeval.evalImgs, the engine of
+# ovannot.eval.detection.coco_map, same parameters), the AP numbers from coco_map itself.
+TOY_GT = [  # (image, class, box x0 y0 x1 y1)
+    (1, "cat", (10, 10, 60, 60)),
+    (1, "cat", (100, 100, 160, 160)),
+    (1, "dog", (20, 120, 80, 180)),
+    (2, "cat", (40, 40, 120, 120)),
+    (2, "dog", (130, 20, 190, 80)),
+]
+TOY_PRED = [  # (image, class, box, score, what it illustrates)
+    (1, "cat", (10, 10, 60, 60), 0.95, "exact box on cat 1"),
+    (1, "cat", (12, 12, 62, 62), 0.90, "second box on cat 1 (duplicate)"),
+    (1, "cat", (20, 120, 80, 180), 0.85, "box on the dog, labelled cat (wrong class)"),
+    (1, "cat", (92, 92, 168, 168), 0.70, "loose box on cat 2 (IoU 0.62)"),
+    (2, "cat", (44, 44, 120, 120), 0.60, "slightly tight box on cat 3 (IoU 0.90)"),
+    (1, "dog", (22, 122, 80, 178), 0.80, "good box on the dog (IoU 0.90)"),
+    (2, "dog", (150, 150, 190, 190), 0.30, "box on nothing, ranked last (unmatched)"),
+]
+
+
+def _toy(preds: list | None = None) -> tuple[dict, list[dict]]:
+    cats = ["cat", "dog"]
+    coco = {
+        "images": [{"id": i, "width": 200, "height": 200, "file_name": f"{i}.jpg"} for i in (1, 2)],
+        "categories": [{"id": k + 1, "name": c} for k, c in enumerate(cats)],
+        "annotations": [
+            {"id": k + 1, "image_id": im, "category_id": cats.index(c) + 1, "iscrowd": 0,
+             "bbox": [b[0], b[1], b[2] - b[0], b[3] - b[1]], "area": (b[2] - b[0]) * (b[3] - b[1])}
+            for k, (im, c, b) in enumerate(TOY_GT)
+        ],
+    }  # fmt: skip
+    res = [
+        {"image_id": im, "category_id": cats.index(c) + 1, "score": s,
+         "bbox": [b[0], b[1], b[2] - b[0], b[3] - b[1]]}
+        for im, c, b, s, _ in (preds or TOY_PRED)
+    ]  # fmt: skip
+    return coco, res
+
+
+def _toy_eval(coco: dict, res: list[dict]):
+    import contextlib
+    import io
+    from copy import deepcopy
+
+    from pycocotools.coco import COCO
+    from pycocotools.cocoeval import COCOeval
+
+    from ovannot.eval.detection import MAX_DETS
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        g = COCO()
+        g.dataset = deepcopy(coco)
+        g.createIndex()
+        d = g.loadRes(deepcopy(res))
+        ev = COCOeval(g, d, "bbox")
+        ev.params.maxDets = list(MAX_DETS)
+        ev.evaluate()
+        ev.accumulate()
+    return ev
+
+
+def metric_walkthrough() -> None:
+    """The metric on a toy dataset, step by step: each prediction's IoU and TP/FP status at
+    t = 0.50 and 0.75 (pycocotools' matching), the PR curve of one class, AP per class and per
+    threshold, mAP, and what moving one false positive to the top of the ranking costs."""
+    from ovannot.eval.detection import coco_map
+
+    coco, res = _toy()
+    ev = _toy_eval(coco, res)
+    thr = list(np.round(ev.params.iouThrs, 2))
+    gt_by = {(a["image_id"], a["category_id"]): [] for a in coco["annotations"]}
+    for a in coco["annotations"]:
+        gt_by[(a["image_id"], a["category_id"])].append(a)
+    allgt = coco["annotations"]
+    dt_status: dict[tuple, dict] = {}  # (image, class, score) -> {t: matched gt id or 0}
+    for e in ev.evalImgs:
+        if e is None or e["aRng"] != ev.params.areaRng[0]:
+            continue
+        for j, sc in enumerate(e["dtScores"]):
+            dt_status[(e["image_id"], e["category_id"], sc)] = {
+                t: int(e["dtMatches"][k, j]) for k, t in enumerate(thr)
+            }
+
+    def xyxy(b):
+        return np.array([[b[0], b[1], b[0] + b[2], b[1] + b[3]]], float)
+
+    def why(r, t, st):
+        if st[t]:
+            return "TP"
+        same = gt_by.get((r["image_id"], r["category_id"]), [])
+        ious = [float(iou(xyxy(r["bbox"]), xyxy(a["bbox"]))[0, 0]) for a in same]
+        if ious and max(ious) >= t:
+            return "FP: duplicate"
+        if ious and max(ious) > 0.1:
+            return "FP: loose / misplaced"
+        other = [
+            a
+            for a in allgt
+            if a["image_id"] == r["image_id"] and a["category_id"] != r["category_id"]
+        ]
+        if any(float(iou(xyxy(r["bbox"]), xyxy(a["bbox"]))[0, 0]) >= t for a in other):
+            return "FP: wrong class"
+        return "FP: unmatched"
+
+    cats = {c["id"]: c["name"] for c in coco["categories"]}
+    lines = [
+        "| rank in its class | image | class | score | best IoU, same class | at t = 0.50 | at t = 0.75 | built as |",
+        "|---:|---:|---|---:|---:|---|---|---|",
+    ]
+    for cid in cats:
+        rows = sorted([(r, p) for r, p in zip(res, TOY_PRED, strict=True) if r["category_id"] == cid],
+                      key=lambda x: -x[0]["score"])  # fmt: skip
+        for k, (r, p) in enumerate(rows, 1):
+            st = dt_status[(r["image_id"], cid, r["score"])]
+            same = gt_by.get((r["image_id"], cid), [])
+            bi = max(
+                (float(iou(xyxy(r["bbox"]), xyxy(a["bbox"]))[0, 0]) for a in same), default=0.0
+            )
+            lines.append(
+                f"| {k} | {r['image_id']} | {cats[cid]} | {r['score']:.2f} | {bi:.2f} "
+                f"| {why(r, 0.5, st)} | {why(r, 0.75, st)} | {p[4]} |"
+            )
+    md("**Step 1: match each prediction** (per class, highest score first; pycocotools' matching):\n\n"
+       + "\n".join(lines)
+       + f"\n\nGround truth: {sum(a['category_id'] == 1 for a in allgt)} cats, "
+       f"{sum(a['category_id'] == 2 for a in allgt)} dogs, on 2 images. The dog of image 2 has no "
+       "box at all (a **missed object**): the recall of class dog stops at 1/2, and the precision "
+       "counts as 0 beyond it. The loose box is a TP up to t = 0.60 and an FP above: tightness "
+       "alone moves it.")  # fmt: skip
+
+    prec = ev.eval["precision"][:, :, :, 0, -1]  # [T, R, K]
+    rec_pts = ev.params.recThrs
+    _, ax = plt.subplots(figsize=(5.2, 3.2))
+    for ti, ls in ((0, "-"), (5, "--")):
+        ax.step(rec_pts, np.clip(prec[ti, :, 0], 0, None), where="post", ls=ls, lw=2,
+                color=IOU_COLORS[ti // 5], label=f"cat, t = {thr[ti]:.2f}: AP {prec[ti, :, 0].mean() * 100:.1f}")  # fmt: skip
+    ax.set_xlabel("recall")
+    ax.set_ylabel("interpolated precision")
+    ax.set_ylim(0, 1.05)
+    ax.legend(fontsize=8, frameon=False)
+    ax.set_title("Step 2: precision-recall curve of class cat", fontsize=9)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    plt.show()
+
+    head = "| class | " + " | ".join(f"{t:.2f}" for t in thr) + " | mean = AP@[.50:.95] |"
+    lines = [head, "|---|" + "---:|" * (len(thr) + 1)]
+    for k, cid in enumerate(ev.params.catIds):
+        ap = [float(prec[i, :, k].mean()) * 100 for i in range(len(thr))]
+        lines.append(
+            f"| {cats[cid]} | " + " | ".join(f"{a:.1f}" for a in ap) + f" | **{np.mean(ap):.1f}** |"
+        )
+    m = coco_map(coco, res)
+    m2 = coco_map(coco, [dict(r, score=0.99) if r["score"] == 0.30 else r for r in res])
+    md("**Step 3: AP per class at each IoU threshold t**, then the mean over thresholds and classes:\n\n"
+       + "\n".join(lines)
+       + f"\n\n`ovannot.eval.detection.coco_map` on this toy dataset: **mAP = {m['mAP'] * 100:.1f}**, "
+       f"AP50 = {m['AP50'] * 100:.1f} (= mean of the two class rows). "
+       f"**Same predictions, but the dog box on nothing scored 0.99 instead of 0.30:** mAP "
+       f"{m2['mAP'] * 100:.1f}, AP50 {m2['AP50'] * 100:.1f}: a false positive costs only when it "
+       "outranks true positives. On RF100-VL this per-dataset mAP is then averaged over the 100 "
+       "datasets, each with the same weight.")  # fmt: skip
